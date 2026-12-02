@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<!--
+  Plan del curso intensivo de preparación para el GED (10 semanas) · St. Augustine College
+  Autor: José M. Fernández, ABE/ASE Math Master Teacher
+  Licencia: CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Plan del curso intensivo de preparación para el GED · 10 semanas</title>
+<meta name="author" content="José M. Fernández" />
+<meta name="license" content="CC BY-NC-SA 4.0" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<style>
+  :root{
+    --tinta:#1a1d24; --suave:#4a4f5a; --papel:#ffffff; --fondo:#f5f6f8; --linea:#d5d9e0;
+    --math:#1e3a8a; --math-c:#e8eefc;
+    --lang:#7a1f2b; --lang-c:#fbeaec;
+    --sci:#166534;  --sci-c:#e7f5ec;
+    --soc:#5C3900;  --soc-c:#fbf1e2;
+    --radio:12px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:1.05rem;line-height:1.6;color:var(--tinta);background:var(--fondo)}
+  .saltar{position:absolute;left:-999px;top:0;background:var(--math);color:#fff;padding:8px 14px;border-radius:0 0 8px 0;z-index:10}
+  .saltar:focus{left:0}
+  header.portada{background:var(--math);color:#fff;padding:36px 20px 30px}
+  header.portada .env{max-width:1040px;margin:0 auto}
+  header.portada p{margin:.2rem 0}
+  header.portada h1{font-size:clamp(1.6rem,3.6vw,2.3rem);line-height:1.2;margin:.4rem 0 .6rem}
+  .idioma a{color:#fff;font-weight:700}
+  .sobre{font-size:.95rem;letter-spacing:.04em;text-transform:uppercase;opacity:.95}
+  main{max-width:1040px;margin:0 auto;padding:24px 20px 40px}
+  section{background:var(--papel);border:1px solid var(--linea);border-radius:var(--radio);padding:22px 26px;margin:0 0 22px}
+  h2{font-size:1.45rem;margin:0 0 .8rem;color:var(--math);scroll-margin-top:16px}
+  h3{font-size:1.12rem;margin:1.3rem 0 .5rem}
+  a{color:#1d4ed8}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+  nav.indice ol{columns:2;column-gap:32px;margin:.3rem 0 0;padding-left:1.3rem}
+  nav.indice li{margin:.25rem 0;break-inside:avoid}
+  .vistazo{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:.6rem 0 0;padding:0;list-style:none}
+  .vistazo li{background:var(--fondo);border-radius:10px;padding:12px 14px;border-left:5px solid var(--math)}
+  .vistazo strong{display:block;font-size:1.15rem}
+  .tabla-caja{overflow-x:auto;margin:.6rem 0}
+  table{border-collapse:collapse;width:100%;font-size:.97rem}
+  caption{text-align:left;font-weight:700;padding:0 0 .4rem;color:var(--suave)}
+  th,td{border:1px solid var(--linea);padding:8px 10px;vertical-align:top;text-align:left}
+  thead th{background:#eef1f5}
+  tbody th{background:#fafbfc;white-space:nowrap}
+  td.num,th.num{text-align:right;white-space:nowrap}
+  .crono{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:.8rem 0 .4rem}
+  .crono div{border-radius:8px;padding:8px 4px;text-align:center;font-size:.85rem;line-height:1.25;color:#fff}
+  .crono b{display:block;font-size:1rem}
+  .c-lang{background:var(--lang)} .c-sci{background:var(--sci)} .c-soc{background:var(--soc)} .c-math{background:var(--math)}
+  .leyenda{display:flex;flex-wrap:wrap;gap:14px;font-size:.92rem;color:var(--suave);margin:.2rem 0 0;padding:0;list-style:none}
+  .leyenda span{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+  .razon{border-left:5px solid var(--math);background:var(--math-c);padding:12px 16px;border-radius:0 10px 10px 0;margin:.8rem 0}
+  .razon h3{margin:0 0 .3rem;font-size:1.05rem}
+  .razon p{margin:.2rem 0}
+  .nota{background:#fff8e6;border:1px solid #e7c873;border-radius:10px;padding:12px 16px;margin:.8rem 0}
+  .botones{display:flex;gap:10px;margin:.4rem 0 1rem;flex-wrap:wrap}
+  .botones button{font:inherit;font-size:.95rem;border:1px solid var(--math);background:#fff;color:var(--math);border-radius:8px;padding:6px 14px;cursor:pointer}
+  .botones button:hover{background:var(--math-c)}
+  details.semana{border:1px solid var(--linea);border-radius:var(--radio);margin:0 0 12px;background:#fff;scroll-margin-top:12px}
+  details.semana summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:var(--radio);font-weight:700}
+  details.semana summary::-webkit-details-marker{display:none}
+  details.semana .num{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:1rem}
+  details.semana .stit{flex:1}
+  details.semana .chev{transition:transform .2s}
+  details.semana[open] .chev{transform:rotate(180deg)}
+  details.semana .cuerpo{padding:0 18px 16px}
+  details.lang summary{background:var(--lang-c)} details.lang .num{background:var(--lang)}
+  details.sci summary{background:var(--sci-c)}  details.sci .num{background:var(--sci)}
+  details.soc summary{background:var(--soc-c)}  details.soc .num{background:var(--soc)}
+  details.math summary{background:var(--math-c)} details.math .num{background:var(--math)}
+  details[open] summary{border-radius:var(--radio) var(--radio) 0 0}
+  .pasos{counter-reset:p;list-style:none;padding:0;margin:.4rem 0}
+  .pasos li{counter-increment:p;position:relative;padding:6px 0 6px 46px;border-bottom:1px dashed var(--linea)}
+  .pasos li::before{content:counter(p);position:absolute;left:0;top:6px;width:32px;height:32px;border-radius:50%;background:var(--math);color:#fff;display:grid;place-items:center;font-weight:700}
+  footer{max-width:1040px;margin:0 auto;padding:0 20px 40px;color:var(--suave);font-size:.92rem}
+  @media (max-width:700px){nav.indice ol{columns:1}.crono{grid-template-columns:repeat(5,1fr)}section{padding:18px}}
+  @media print{
+    body{background:#fff}.saltar,.botones{display:none}
+    section,details.semana{break-inside:avoid-page;border-color:#999}
+    header.portada{background:#fff;color:#000;border-bottom:3px solid #000}
+    a{color:#000}
+  }
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="portada">
+  <div class="env">
+    <p class="sobre">St. Augustine College · Educación de adultos</p>
+    <h1>Plan del curso intensivo de preparación para el GED</h1>
+    <p>10 semanas · lunes a viernes · 3 h 30 min diarias · materiales de LearnGED</p>
+    <p class="idioma"><a href="plan-en.html" lang="en" hreflang="en">English version</a></p>
+  </div>
+</header>
+
+<main id="contenido">
+
+<section aria-labelledby="t-indice">
+  <h2 id="t-indice">Contenido</h2>
+  <nav class="indice" aria-label="Contenido del plan">
+    <ol>
+      <li><a href="#vistazo">De un vistazo</a></li>
+      <li><a href="#tiempo">Distribución del tiempo</a></li>
+      <li><a href="#fundamentacion">Fundamentación del orden</a></li>
+      <li><a href="#principios">Principios de trabajo</a></li>
+      <li><a href="#clase">Estructura de un bloque de clase</a></li>
+      <li><a href="#secuencia">Secuencia semana a semana</a></li>
+      <li><a href="#evaluacion">Evaluación y seguimiento</a></li>
+      <li><a href="#autoestudio">Lo que queda para el autoestudio</a></li>
+      <li><a href="#alternativa">Variante: Estudios sociales antes que Ciencias</a></li>
+    </ol>
+  </nav>
+</section>
+
+<section aria-labelledby="vistazo">
+  <h2 id="vistazo">De un vistazo</h2>
+  <ul class="vistazo">
+    <li>Duración<strong>10 semanas</strong>50 días de clase</li>
+    <li>Horario<strong>3 h 30 min</strong>lunes a viernes</li>
+    <li>Total<strong>175 horas</strong>de contacto</li>
+    <li>Matemáticas<strong>todos los días</strong>siempre en el primer bloque</li>
+    <li>Materiales<strong>LearnGED</strong>español e inglés · <a href="https://www.learnged.com" target="_blank" rel="noopener noreferrer">learnged.com</a></li>
+  </ul>
+  <p style="margin-top:1rem"><strong>A quién va dirigido.</strong> Adultos que no terminaron la escuela secundaria (<i lang="en">high school</i>) y quieren obtener el certificado GED. Muchos llegan con un nivel bajo; el curso no pretende cubrir todo el temario, sino asentar lo esencial de cada prueba y dejar a cada estudiante con un camino claro para seguir por su cuenta. Quien no apruebe puede volver a cursarlo, y la segunda vez parte con lo ya ganado.</p>
+</section>
+
+<section aria-labelledby="tiempo">
+  <h2 id="tiempo">Distribución del tiempo</h2>
+  <div class="crono" role="img" aria-label="Cronograma: semanas 1 a 4, Matemáticas y Artes del lenguaje; semanas 5 y 6, Matemáticas y Ciencias; semanas 7 y 8, Matemáticas y Estudios sociales; semanas 9 y 10, solo Matemáticas.">
+    <div class="c-lang"><b>S1</b>Mat + Leng</div><div class="c-lang"><b>S2</b>Mat + Leng</div><div class="c-lang"><b>S3</b>Mat + Leng</div><div class="c-lang"><b>S4</b>Mat + Leng</div>
+    <div class="c-sci"><b>S5</b>Mat + Cien</div><div class="c-sci"><b>S6</b>Mat + Cien</div>
+    <div class="c-soc"><b>S7</b>Mat + Soc</div><div class="c-soc"><b>S8</b>Mat + Soc</div>
+    <div class="c-math"><b>S9</b>Mat</div><div class="c-math"><b>S10</b>Mat</div>
+  </div>
+  <ul class="leyenda">
+    <li><span class="c-lang"></span>Artes del lenguaje</li><li><span class="c-sci"></span>Ciencias</li><li><span class="c-soc"></span>Estudios sociales</li><li><span class="c-math"></span>Solo Matemáticas</li>
+  </ul>
+
+  <h3>Horario de un día</h3>
+  <div class="tabla-caja"><table>
+    <caption>Reparto de las 3 h 30 min diarias</caption>
+    <thead><tr><th scope="col">Momento</th><th scope="col">Semanas 1 a 8</th><th scope="col">Semanas 9 y 10</th><th scope="col" class="num">Duración</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Bloque 1</th><td>Matemáticas</td><td>Matemáticas: tema nuevo</td><td class="num">100 min</td></tr>
+      <tr><th scope="row">Pausa</th><td colspan="2">Descanso</td><td class="num">10 min</td></tr>
+      <tr><th scope="row">Bloque 2</th><td>Artes del lenguaje, Ciencias o Estudios sociales</td><td>Matemáticas: taller de problemas tipo GED</td><td class="num">100 min</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Horas por materia</h3>
+  <div class="tabla-caja"><table>
+    <caption>Horas de clase de cada materia en las 10 semanas</caption>
+    <thead><tr><th scope="col">Materia</th><th scope="col">Semanas</th><th scope="col" class="num">Bloques</th><th scope="col" class="num">Horas</th><th scope="col" class="num">% del curso</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Matemáticas</th><td>1 a 10</td><td class="num">60</td><td class="num">100 h</td><td class="num">57 %</td></tr>
+      <tr><th scope="row">Artes del lenguaje</th><td>1 a 4</td><td class="num">20</td><td class="num">33 h 20 min</td><td class="num">19 %</td></tr>
+      <tr><th scope="row">Ciencias</th><td>5 y 6</td><td class="num">10</td><td class="num">16 h 40 min</td><td class="num">10 %</td></tr>
+      <tr><th scope="row">Estudios sociales</th><td>7 y 8</td><td class="num">10</td><td class="num">16 h 40 min</td><td class="num">10 %</td></tr>
+      <tr><th scope="row">Pausas</th><td>1 a 10</td><td class="num">50</td><td class="num">8 h 20 min</td><td class="num">5 %</td></tr>
+      <tr><th scope="row">Total</th><td></td><td class="num"></td><td class="num"><strong>175 h</strong></td><td class="num">100 %</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="fundamentacion">
+  <h2 id="fundamentacion">Fundamentación del orden</h2>
+  <p>La idea central es sencilla: <strong>primero se forja la base y después se aplica</strong>. Matemáticas y Artes del lenguaje no son dos materias más, sino las herramientas con las que se resuelven también las pruebas de Ciencias y de Estudios sociales.</p>
+
+  <div class="razon">
+    <h3>1. Ciencias y Estudios sociales se leen y se calculan</h3>
+    <p>En estas dos pruebas casi todas las preguntas parten de un estímulo: un texto, una tabla, una gráfica, un mapa o un documento histórico. Lo que se mide son sobre todo destrezas de razonamiento (leer con atención, inferir, distinguir un hecho de una opinión, interpretar datos), más que la memoria de contenidos. Un estudiante que no localiza la idea principal o no entiende un porcentaje fallará esas preguntas aunque conozca el tema.</p>
+  </div>
+  <div class="razon">
+    <h3>2. La propia secuencia de LearnGED lo confirma</h3>
+    <p>Las lecciones de Ciencias y de Estudios sociales de LearnGED dan por sabidas destrezas de las otras dos materias: la Lección 2.3 de Ciencias usa estadística y probabilidad; la 2.1 y la 2.3 de Estudios sociales trabajan con promedios, porcentajes, tasas y escalas de mapas; la 1.2 de Estudios sociales parte del análisis de fuentes que se ve en Artes del lenguaje. En este plan, cuando el estudiante llega a esas lecciones ya ha visto esas matemáticas (semanas 3 a 5) y esa lectura (semanas 1 a 4).</p>
+  </div>
+  <div class="razon">
+    <h3>3. Dos materias por día, no tres</h3>
+    <p>En el esquema original, las semanas 1 y 2 reparten 3 h 30 min entre tres materias. Con un grupo de nivel bajo, cada cambio de materia cuesta tiempo de arranque y atención. Con dos materias por día cada bloque dura 100 minutos, lo bastante para explicar, practicar y comprobar lo aprendido en la misma sesión.</p>
+  </div>
+  <div class="razon">
+    <h3>4. Matemáticas cada día y en primer lugar</h3>
+    <p>Matemáticas suele ser la prueba que más cuesta aprobar y la que más se beneficia de la práctica diaria y espaciada. Ponerla al inicio aprovecha el momento de mayor atención del grupo. Las semanas 9 y 10, dedicadas solo a ella, permiten consolidar el álgebra que el GED exige y hacer el examen de práctica completo con su análisis.</p>
+  </div>
+  <div class="razon">
+    <h3>5. Las matemáticas de cada bloque acompañan a la otra materia</h3>
+    <p>El orden de los temas de Matemáticas no es arbitrario: en las semanas 5 y 6 se estudian datos, estadística, probabilidad, notación científica y despeje de fórmulas, exactamente lo que se usa en la clase de Ciencias de esos días (gráficas experimentales, cuadros de Punnett, densidad, energía).</p>
+  </div>
+
+  <h3>Comparación con el esquema original</h3>
+  <div class="tabla-caja"><table>
+    <caption>Esquema original frente al orden propuesto</caption>
+    <thead><tr><th scope="col">Semanas</th><th scope="col">Esquema original</th><th scope="col">Orden propuesto</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1 y 2</th><td>Matemáticas, Ciencias y Lenguaje</td><td>Matemáticas y Artes del lenguaje</td></tr>
+      <tr><th scope="row">3 y 4</th><td>Matemáticas y Lenguaje</td><td>Matemáticas y Artes del lenguaje</td></tr>
+      <tr><th scope="row">5 y 6</th><td>Matemáticas y Estudios sociales</td><td>Matemáticas y Ciencias</td></tr>
+      <tr><th scope="row">7 y 8</th><td>Matemáticas</td><td>Matemáticas y Estudios sociales</td></tr>
+      <tr><th scope="row">9 y 10</th><td>Matemáticas</td><td>Matemáticas</td></tr>
+    </tbody>
+  </table></div>
+  <p>El tiempo total de Ciencias y de Estudios sociales es prácticamente el mismo en los dos esquemas; lo que cambia es el momento en que se dan: al final, cuando el estudiante ya tiene las herramientas para aprovecharlas.</p>
+</section>
+
+<section aria-labelledby="principios">
+  <h2 id="principios">Principios de trabajo</h2>
+  <h3>Lo esencial en clase; el resto, en LearnGED</h3>
+  <p>Con 10 semanas no se puede profundizar en todo. En clase se trabaja la parte central de cada lección (la que el GED evalúa con más frecuencia) y la lección completa, con su práctica, queda disponible en LearnGED para repasarla o ampliarla en casa. LearnGED es gratuito y no se cierra al terminar el curso, así que el estudiante que repita el curso o se presente más tarde al examen conserva todo su material.</p>
+  <h3>Diseño universal para el aprendizaje (DUA)</h3>
+  <ul>
+    <li><strong>Varias formas de presentar.</strong> Cada tema se ve en la explicación del profesor, en la lección escrita, en su interactivo y con ejemplos de la vida diaria.</li>
+    <li><strong>Varias formas de responder.</strong> Ejercicios con dos intentos (pista al primer error, solución al segundo), trabajo en parejas, respuesta oral y escrita.</li>
+    <li><strong>Varias formas de implicarse.</strong> Problemas del trabajo, el hogar y la comunidad; metas cortas por semana; el estudiante ve su progreso en las prácticas.</li>
+    <li><strong>Accesibilidad.</strong> Las lecciones se leen en el teléfono, admiten ampliación del texto y tienen lectura en voz alta en los temas que la necesitan.</li>
+  </ul>
+  <h3>Dos idiomas, un mismo contenido</h3>
+  <p>Cada lección de Matemáticas, Ciencias y Estudios sociales tiene su equivalente en inglés en LearnGED, con el mismo método. En Artes del lenguaje la ruta en inglés es propia (no es una traducción), por eso la <a href="plan-en.html#week-1">versión en inglés de este plan</a> asigna sus propias lecciones en las semanas 1 a 4.</p>
+</section>
+
+<section aria-labelledby="clase">
+  <h2 id="clase">Estructura de un bloque de clase (100 min)</h2>
+  <ol class="pasos">
+    <li><strong>Calentamiento (10 min).</strong> Un ejercicio de rapidez o una pregunta del día anterior.</li>
+    <li><strong>Explicación (30 min).</strong> Lo esencial del tema, con la lección de LearnGED proyectada.</li>
+    <li><strong>Práctica guiada (40 min).</strong> Interactivo y práctica de la lección, en parejas o de forma individual; el profesor circula y corrige al momento.</li>
+    <li><strong>Pregunta tipo GED (15 min).</strong> Uno o dos ítems con el formato del examen (y la calculadora TI-30XS cuando corresponda).</li>
+    <li><strong>Boleto de salida (5 min).</strong> Una pregunta breve para saber quién necesita refuerzo al día siguiente.</li>
+  </ol>
+</section>
+
+<section aria-labelledby="secuencia">
+  <h2 id="secuencia">Secuencia semana a semana</h2>
+  <p>Cada enlace abre la lección en LearnGED. «N1», «N2», «N3» y «N4» indican el nivel de Matemáticas o de Artes del lenguaje. Cuando una casilla tiene dos lecciones, se da lo esencial de ambas.</p>
+  <div class="botones">
+    <button type="button" id="abrirTodo">Abrir todo</button>
+    <button type="button" id="cerrarTodo">Cerrar todo</button>
+  </div>
+  <p><strong>Ir a:</strong> <a href="#semana-1">S1</a> · <a href="#semana-2">S2</a> · <a href="#semana-3">S3</a> · <a href="#semana-4">S4</a> · <a href="#semana-5">S5</a> · <a href="#semana-6">S6</a> · <a href="#semana-7">S7</a> · <a href="#semana-8">S8</a> · <a href="#semana-9">S9</a> · <a href="#semana-10">S10</a></p>
+
+<details class="semana lang" id="semana-1">
+  <summary><span class="num" aria-hidden="true">1</span><span class="stit">Semana 1 · Bases numéricas · Comprender lo que se lee</span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p>Se toma el pulso al grupo con las pruebas de ubicación y se arranca por lo que más se usa en las cuatro pruebas: operar con soltura y encontrar la idea principal de un texto.</p>
+    <div class="tabla-caja"><table>
+      <caption>Semana 1: secuencia diaria</caption>
+      <thead><tr><th scope="col">Día</th><th scope="col">Bloque 1 · Matemáticas</th><th scope="col">Bloque 2 · Artes del lenguaje</th></tr></thead>
+      <tbody><tr><th scope="row">Lunes</th><td><a href="https://www.learnged.com/es/ubicacion/matematicas.html" target="_blank" rel="noopener noreferrer">Prueba de ubicación de matemáticas</a><br /><a href="https://www.learnged.com/es/matematicas/nivel-1/leccion-1-1.html" target="_blank" rel="noopener noreferrer">N1 · 1.1 Valor posicional y números enteros</a></td><td><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-1/bienvenida.html" target="_blank" rel="noopener noreferrer">Bienvenida: qué es el GED y cómo se estudia</a><br /><a href="https://www.learnged.com/es/ubicacion/lectura-y-escritura.html" target="_blank" rel="noopener noreferrer">Prueba de ubicación de lectura y escritura</a></td></tr><tr><th scope="row">Martes</th><td><a href="https://www.learnged.com/es/matematicas/nivel-1/leccion-1-3.html" target="_blank" rel="noopener noreferrer">N1 · 1.3 Suma y resta en problemas verbales</a><br /><a href="https://www.learnged.com/es/matematicas/nivel-1/leccion-2-3.html" target="_blank" rel="noopener noreferrer">N1 · 2.3 Multiplicación y división en problemas verbales</a></td><td><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-2/leccion-4-1.html" target="_blank" rel="noopener noreferrer">N2 · 4.1 Idea principal en varios párrafos y detalles de apoyo</a></td></tr><tr><th scope="row">Miércoles</th><td><a href="https://www.learnged.com/es/matematicas/nivel-1/leccion-3-1.html" target="_blank" rel="noopener noreferrer">N1 · 3.1 Decimales: leer, escribir, comparar y redondear</a><br /><a href="https://www.learnged.com/es/matematicas/nivel-1/leccion-3-2.html" target="_blank" rel="noopener noreferrer">N1 · 3.2 Operaciones con decimales</a></td><td><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-3/leccion-3-1.html" target="_blank" rel="noopener noreferrer">N3 · 3.1 Tema central, ideas principales y resumen objetivo</a></td></tr><tr><th scope="row">Jueves</th><td><a href="https://www.learnged.com/es/matematicas/nivel-1/leccion-3-3.html" target="_blank" rel="noopener noreferrer">N1 · 3.3 Decimales en contexto y formas equivalentes</a></td><td><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-3/leccion-3-2.html" target="_blank" rel="noopener noreferrer">N3 · 3.2 Citar detalles: lo explícito y lo inferido</a><br /><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-3/leccion-3-3.html" target="_blank" rel="noopener noreferrer">N3 · 3.3 Hacer inferencias con evidencia del texto</a></td></tr><tr><th scope="row">Viernes</th><td><a href="https://www.learnged.com/es/matematicas/nivel-1/leccion-4-1.html" target="_blank" rel="noopener noreferrer">N1 · 4.1 Fracciones equivalentes: simplificar y comparar</a><br /><a href="https://www.learnged.com/es/matematicas/nivel-1/leccion-4-1-mcd-mcm.html" target="_blank" rel="noopener noreferrer">N1 · 4.1 (complemento) Factores, múltiplos, MCD y MCM</a></td><td><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-2/leccion-5-2.html" target="_blank" rel="noopener noreferrer">N2 · 5.2 Vocabulario por contexto: pistas, afijos y raíces</a></td></tr></tbody>
+    </table></div>
+  </div>
+</details>
+<details class="semana lang" id="semana-2">
+  <summary><span class="num" aria-hidden="true">2</span><span class="stit">Semana 2 · Fracciones y enteros · Estructura y argumento</span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p>Las fracciones y los números con signo son la puerta del álgebra. En lectura se pasa de «qué dice» a «cómo está construido» y «qué defiende» el texto.</p>
+    <div class="tabla-caja"><table>
+      <caption>Semana 2: secuencia diaria</caption>
+      <thead><tr><th scope="col">Día</th><th scope="col">Bloque 1 · Matemáticas</th><th scope="col">Bloque 2 · Artes del lenguaje</th></tr></thead>
+      <tbody><tr><th scope="row">Lunes</th><td><a href="https://www.learnged.com/es/matematicas/nivel-1/leccion-4-2.html" target="_blank" rel="noopener noreferrer">N1 · 4.2 Suma y resta de fracciones</a></td><td><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-3/leccion-4-1.html" target="_blank" rel="noopener noreferrer">N3 · 4.1 Estructuras del texto: cronología, comparación y causa-efecto</a></td></tr><tr><th scope="row">Martes</th><td><a href="https://www.learnged.com/es/matematicas/nivel-1/leccion-4-3.html" target="_blank" rel="noopener noreferrer">N1 · 4.3 Multiplicación y división de fracciones</a></td><td><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-2/leccion-4-2.html" target="_blank" rel="noopener noreferrer">N2 · 4.2 Estructura de la historia y propósito del autor</a><br /><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-4/leccion-4-3.html" target="_blank" rel="noopener noreferrer">N4 · 4.3 Punto de vista y técnicas de persuasión</a></td></tr><tr><th scope="row">Miércoles</th><td><a href="https://www.learnged.com/es/matematicas/nivel-1/leccion-4-4.html" target="_blank" rel="noopener noreferrer">N1 · 4.4 Operaciones con números mixtos</a></td><td><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-3/leccion-5-1.html" target="_blank" rel="noopener noreferrer">N3 · 5.1 Razones y evidencias del autor</a></td></tr><tr><th scope="row">Jueves</th><td><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-1-1.html" target="_blank" rel="noopener noreferrer">N2 · 1.1 La recta numérica, el valor absoluto y los opuestos</a><br /><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-1-2.html" target="_blank" rel="noopener noreferrer">N2 · 1.2 Suma y resta de enteros con signo</a></td><td><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-4/leccion-5-1.html" target="_blank" rel="noopener noreferrer">N4 · 5.1 Validez, relevancia y suficiencia de un argumento</a></td></tr><tr><th scope="row">Viernes</th><td><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-1-3.html" target="_blank" rel="noopener noreferrer">N2 · 1.3 Multiplicación y división de enteros; aplicaciones</a></td><td><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-3/leccion-5-2.html" target="_blank" rel="noopener noreferrer">N3 · 5.2 Integrar información de dos textos</a></td></tr></tbody>
+    </table></div>
+  </div>
+</details>
+<details class="semana lang" id="semana-3">
+  <summary><span class="num" aria-hidden="true">3</span><span class="stit">Semana 3 · Potencias, proporciones y porcentajes · Convenciones del idioma</span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p>Razones, proporciones y porcentajes aparecen después en Ciencias y en Estudios Sociales. En lenguaje se trabajan los errores de redacción que el examen pide corregir.</p>
+    <div class="tabla-caja"><table>
+      <caption>Semana 3: secuencia diaria</caption>
+      <thead><tr><th scope="col">Día</th><th scope="col">Bloque 1 · Matemáticas</th><th scope="col">Bloque 2 · Artes del lenguaje</th></tr></thead>
+      <tbody><tr><th scope="row">Lunes</th><td><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-2-2.html" target="_blank" rel="noopener noreferrer">N2 · 2.2 Exponentes enteros positivos y potencias de base 10</a><br /><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-2-3.html" target="_blank" rel="noopener noreferrer">N2 · 2.3 Raíces cuadradas de cuadrados perfectos</a></td><td><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-3/leccion-1-3.html" target="_blank" rel="noopener noreferrer">N3 · 1.3 Corregir fragmentos y oraciones corridas</a></td></tr><tr><th scope="row">Martes</th><td><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-3-1.html" target="_blank" rel="noopener noreferrer">N2 · 3.1 Orden de operaciones: repaso y paréntesis anidados</a><br /><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-3-2.html" target="_blank" rel="noopener noreferrer">N2 · 3.2 PEMDAS con potencias, raíces, fracciones y signos</a></td><td><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-3/leccion-1-1.html" target="_blank" rel="noopener noreferrer">N3 · 1.1 Pronombres relativos y conjunciones subordinantes</a><br /><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-1/leccion-3-2.html" target="_blank" rel="noopener noreferrer">N1 · 3.2 La regla de oro: la concordancia</a></td></tr><tr><th scope="row">Miércoles</th><td><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-4-1.html" target="_blank" rel="noopener noreferrer">N2 · 4.1 Razones y tasas unitarias</a></td><td><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-4/leccion-1-2.html" target="_blank" rel="noopener noreferrer">N4 · 1.2 Estructura paralela y control de las convenciones</a></td></tr><tr><th scope="row">Jueves</th><td><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-4-2.html" target="_blank" rel="noopener noreferrer">N2 · 4.2 Proporciones directas: regla de tres y resolver proporciones</a></td><td><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-3/leccion-2-1.html" target="_blank" rel="noopener noreferrer">N3 · 2.1 Comillas, cursiva, dos puntos y punto y coma</a><br /><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-2/leccion-3-2.html" target="_blank" rel="noopener noreferrer">N2 · 3.2 La tilde y la ortografía convencional</a></td></tr><tr><th scope="row">Viernes</th><td><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-5-1.html" target="_blank" rel="noopener noreferrer">N2 · 5.1 El porcentaje: conversiones y los tres casos fundamentales</a></td><td><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-4/leccion-8-2.html" target="_blank" rel="noopener noreferrer">N4 · 8.2 Estrategias y formatos de preguntas del GED</a></td></tr></tbody>
+    </table></div>
+  </div>
+</details>
+<details class="semana lang" id="semana-4">
+  <summary><span class="num" aria-hidden="true">4</span><span class="stit">Semana 4 · Porcentajes aplicados y medidas · Respuesta extendida</span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p>Cierre del primer bloque. En matemáticas, aplicaciones de la vida diaria y una evaluación de las cuatro semanas; en lenguaje, el ensayo argumentativo y el examen de práctica.</p>
+    <div class="tabla-caja"><table>
+      <caption>Semana 4: secuencia diaria</caption>
+      <thead><tr><th scope="col">Día</th><th scope="col">Bloque 1 · Matemáticas</th><th scope="col">Bloque 2 · Artes del lenguaje</th></tr></thead>
+      <tbody><tr><th scope="row">Lunes</th><td><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-5-2.html" target="_blank" rel="noopener noreferrer">N2 · 5.2 Cambio porcentual: aumento y disminución</a></td><td><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-3/leccion-7-1.html" target="_blank" rel="noopener noreferrer">N3 · 7.1 Texto argumentado: tesis, razones con hechos y transiciones</a></td></tr><tr><th scope="row">Martes</th><td><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-5-3.html" target="_blank" rel="noopener noreferrer">N2 · 5.3 Descuento, impuesto, propina y aplicaciones mixtas</a></td><td><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-4/leccion-7-1.html" target="_blank" rel="noopener noreferrer">N4 · 7.1 Ensayo argumentativo: afirmación, contrargumento y refutación</a></td></tr><tr><th scope="row">Miércoles</th><td><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-6-1.html" target="_blank" rel="noopener noreferrer">N2 · 6.1 Interés simple: la fórmula I = P × r × t</a></td><td><a href="https://www.learnged.com/es/artes-del-lenguaje/evaluador.html" target="_blank" rel="noopener noreferrer">Respuesta extendida guiada con el evaluador</a></td></tr><tr><th scope="row">Jueves</th><td><a href="https://www.learnged.com/es/matematicas/nivel-1/leccion-6-1.html" target="_blank" rel="noopener noreferrer">N1 · 6.1 Sistema inglés: longitud, peso y capacidad</a><br /><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-6-3.html" target="_blank" rel="noopener noreferrer">N2 · 6.3 Conversiones entre el sistema inglés y el métrico</a></td><td><a href="https://www.learnged.com/es/artes-del-lenguaje/examen.html" target="_blank" rel="noopener noreferrer">Examen de práctica de Artes del lenguaje (parte 1)</a></td></tr><tr><th scope="row">Viernes</th><td><strong>Repaso y evaluación de las semanas 1 a 4</strong></td><td><a href="https://www.learnged.com/es/artes-del-lenguaje/examen.html" target="_blank" rel="noopener noreferrer">Examen de práctica de Artes del lenguaje (parte 2)</a><br />Plan personal de repaso</td></tr></tbody>
+    </table></div>
+  </div>
+</details>
+<details class="semana sci" id="semana-5">
+  <summary><span class="num" aria-hidden="true">5</span><span class="stit">Semana 5 · Datos, estadística y probabilidad · Prácticas científicas</span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p>Las matemáticas de esta semana son exactamente las que usa la clase de Ciencias: tablas, gráficas, promedios, probabilidad y notación científica.</p>
+    <div class="tabla-caja"><table>
+      <caption>Semana 5: secuencia diaria</caption>
+      <thead><tr><th scope="col">Día</th><th scope="col">Bloque 1 · Matemáticas</th><th scope="col">Bloque 2 · Ciencias</th></tr></thead>
+      <tbody><tr><th scope="row">Lunes</th><td><a href="https://www.learnged.com/es/matematicas/nivel-1/leccion-8-1.html" target="_blank" rel="noopener noreferrer">N1 · 8.1 Leer e interpretar tablas de datos</a><br /><a href="https://www.learnged.com/es/matematicas/nivel-1/leccion-8-2.html" target="_blank" rel="noopener noreferrer">N1 · 8.2 Gráficas de barras y de líneas</a></td><td><a href="https://www.learnged.com/es/ciencias/leccion-1-1.html" target="_blank" rel="noopener noreferrer">1.1 Del fenómeno a la hipótesis: la anatomía de una investigación</a><br /><a href="https://www.learnged.com/es/ciencias/leccion-1-2.html" target="_blank" rel="noopener noreferrer">1.2 Variables, grupos de control y fuentes de error</a></td></tr><tr><th scope="row">Martes</th><td><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-8-1.html" target="_blank" rel="noopener noreferrer">N2 · 8.1 Media, mediana, moda, rango y media ponderada</a></td><td><a href="https://www.learnged.com/es/ciencias/leccion-2-2.html" target="_blank" rel="noopener noreferrer">2.2 De la tabla a la gráfica y de la gráfica al texto</a></td></tr><tr><th scope="row">Miércoles</th><td><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-8-2.html" target="_blank" rel="noopener noreferrer">N2 · 8.2 Gráficos circulares: leer, interpretar y construir</a></td><td><a href="https://www.learnged.com/es/ciencias/leccion-2-3.html" target="_blank" rel="noopener noreferrer">2.3 Estadística y probabilidad de datos experimentales</a></td></tr><tr><th scope="row">Jueves</th><td><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-8-3.html" target="_blank" rel="noopener noreferrer">N2 · 8.3 Probabilidad simple</a></td><td><a href="https://www.learnged.com/es/ciencias/leccion-3-3.html" target="_blank" rel="noopener noreferrer">3.3 Sistemas del cuerpo humano, homeostasis y salud</a></td></tr><tr><th scope="row">Viernes</th><td><a href="https://www.learnged.com/es/matematicas/nivel-3/leccion-2-1.html" target="_blank" rel="noopener noreferrer">N3 · 2.1 Conversión decimal ↔ científica y órdenes de magnitud</a></td><td><a href="https://www.learnged.com/es/ciencias/leccion-4-2.html" target="_blank" rel="noopener noreferrer">4.2 Meiosis, cuadros de Punnett y probabilidad genética</a></td></tr></tbody>
+    </table></div>
+  </div>
+</details>
+<details class="semana sci" id="semana-6">
+  <summary><span class="num" aria-hidden="true">6</span><span class="stit">Semana 6 · Ecuaciones y fórmulas · Contenidos de ciencias</span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p>Resolver ecuaciones y despejar fórmulas es lo que permite usar la densidad, la velocidad o la energía en Ciencias. La semana termina con el examen de práctica de Ciencias.</p>
+    <div class="tabla-caja"><table>
+      <caption>Semana 6: secuencia diaria</caption>
+      <thead><tr><th scope="col">Día</th><th scope="col">Bloque 1 · Matemáticas</th><th scope="col">Bloque 2 · Ciencias</th></tr></thead>
+      <tbody><tr><th scope="row">Lunes</th><td><a href="https://www.learnged.com/es/matematicas/nivel-3/leccion-4-1.html" target="_blank" rel="noopener noreferrer">N3 · 4.1 Variables, expresiones algebraicas y traducción</a></td><td><a href="https://www.learnged.com/es/ciencias/leccion-4-3.html" target="_blank" rel="noopener noreferrer">4.3 Selección natural, evidencia evolutiva y ecosistemas</a></td></tr><tr><th scope="row">Martes</th><td><a href="https://www.learnged.com/es/matematicas/nivel-3/leccion-4-2.html" target="_blank" rel="noopener noreferrer">N3 · 4.2 Resolver ecuaciones lineales: propiedades de igualdad y variables en ambos lados</a></td><td><a href="https://www.learnged.com/es/ciencias/leccion-5-2.html" target="_blank" rel="noopener noreferrer">5.2 Estados de la materia, densidad y disoluciones</a></td></tr><tr><th scope="row">Miércoles</th><td><a href="https://www.learnged.com/es/matematicas/nivel-3/leccion-4-3.html" target="_blank" rel="noopener noreferrer">N3 · 4.3 Ecuaciones con coeficientes fraccionarios, decimales y casos especiales</a></td><td><a href="https://www.learnged.com/es/ciencias/leccion-6-2.html" target="_blank" rel="noopener noreferrer">6.2 Trabajo, energía y conservación</a></td></tr><tr><th scope="row">Jueves</th><td><a href="https://www.learnged.com/es/matematicas/nivel-3/leccion-5-1.html" target="_blank" rel="noopener noreferrer">N3 · 5.1 Resolver inecuaciones lineales y graficar en la recta numérica</a></td><td><a href="https://www.learnged.com/es/ciencias/leccion-7-2.html" target="_blank" rel="noopener noreferrer">7.2 La atmósfera, el tiempo y el clima</a></td></tr><tr><th scope="row">Viernes</th><td><a href="https://www.learnged.com/es/matematicas/nivel-3/leccion-5-3.html" target="_blank" rel="noopener noreferrer">N3 · 5.3 Despeje de fórmulas literales y estrategia general de resolución</a></td><td><a href="https://www.learnged.com/es/ciencias/examen.html" target="_blank" rel="noopener noreferrer">Examen de práctica de Ciencias</a></td></tr></tbody>
+    </table></div>
+  </div>
+</details>
+<details class="semana soc" id="semana-7">
+  <summary><span class="num" aria-hidden="true">7</span><span class="stit">Semana 7 · Geometría plana · Fuentes y gobierno</span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p>La geometría pasa a primer plano (vocabulario, fórmulas y la hoja de fórmulas del GED, con π = 3.14). En Sociales se leen fuentes reales y se estudian la Declaración y la Constitución.</p>
+    <div class="tabla-caja"><table>
+      <caption>Semana 7: secuencia diaria</caption>
+      <thead><tr><th scope="col">Día</th><th scope="col">Bloque 1 · Matemáticas</th><th scope="col">Bloque 2 · Estudios sociales</th></tr></thead>
+      <tbody><tr><th scope="row">Lunes</th><td><a href="https://www.learnged.com/es/matematicas/nivel-1/leccion-7-2.html" target="_blank" rel="noopener noreferrer">N1 · 7.2 Perímetro de polígonos</a><br /><a href="https://www.learnged.com/es/matematicas/nivel-1/leccion-7-3.html" target="_blank" rel="noopener noreferrer">N1 · 7.3 Área de rectángulos y triángulos</a></td><td><a href="https://www.learnged.com/es/estudios-sociales/leccion-1-2.html" target="_blank" rel="noopener noreferrer">1.2 Fuentes primarias y secundarias: origen, propósito y contexto</a></td></tr><tr><th scope="row">Martes</th><td><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-7-1.html" target="_blank" rel="noopener noreferrer">N2 · 7.1 Área de figuras compuestas</a></td><td><a href="https://www.learnged.com/es/estudios-sociales/leccion-1-3.html" target="_blank" rel="noopener noreferrer">1.3 Sesgo, punto de vista y lenguaje persuasivo</a></td></tr><tr><th scope="row">Miércoles</th><td><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-7-2.html" target="_blank" rel="noopener noreferrer">N2 · 7.2 Circunferencia del círculo</a><br /><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-7-3.html" target="_blank" rel="noopener noreferrer">N2 · 7.3 Área del círculo y figuras compuestas con semicírculos</a></td><td><a href="https://www.learnged.com/es/estudios-sociales/leccion-2-1.html" target="_blank" rel="noopener noreferrer">2.1 Gráficas, tablas y la calculadora TI-30XS</a><br /><a href="https://www.learnged.com/es/estudios-sociales/leccion-2-3.html" target="_blank" rel="noopener noreferrer">2.3 Porcentajes, tasas, escalas de mapas y densidad de población</a></td></tr><tr><th scope="row">Jueves</th><td><a href="https://www.learnged.com/es/matematicas/nivel-3/leccion-6-2.html" target="_blank" rel="noopener noreferrer">N3 · 6.2 Teorema de Pitágoras: demostración, aplicaciones y converso</a></td><td><a href="https://www.learnged.com/es/estudios-sociales/leccion-3-1.html" target="_blank" rel="noopener noreferrer">3.1 Del contrato social a la Declaración de Independencia</a></td></tr><tr><th scope="row">Viernes</th><td><a href="https://www.learnged.com/es/matematicas/nivel-3/leccion-7-1.html" target="_blank" rel="noopener noreferrer">N3 · 7.1 Volumen de prismas y cilindros</a></td><td><a href="https://www.learnged.com/es/estudios-sociales/leccion-3-2.html" target="_blank" rel="noopener noreferrer">3.2 La Constitución: estructura y principios</a></td></tr></tbody>
+    </table></div>
+  </div>
+</details>
+<details class="semana soc" id="semana-8">
+  <summary><span class="num" aria-hidden="true">8</span><span class="stit">Semana 8 · Volumen y plano cartesiano · Gobierno, historia y economía</span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p>Se entra en la recta y la pendiente, base de las dos últimas semanas. Sociales cierra con economía, geografía y su examen de práctica.</p>
+    <div class="tabla-caja"><table>
+      <caption>Semana 8: secuencia diaria</caption>
+      <thead><tr><th scope="col">Día</th><th scope="col">Bloque 1 · Matemáticas</th><th scope="col">Bloque 2 · Estudios sociales</th></tr></thead>
+      <tbody><tr><th scope="row">Lunes</th><td><a href="https://www.learnged.com/es/matematicas/nivel-4/leccion-2-1.html" target="_blank" rel="noopener noreferrer">N4 · 2.1 Volumen de esferas, conos y pirámides</a></td><td><a href="https://www.learnged.com/es/estudios-sociales/leccion-3-3.html" target="_blank" rel="noopener noreferrer">3.3 El federalismo en la práctica</a><br /><a href="https://www.learnged.com/es/estudios-sociales/leccion-4-1.html" target="_blank" rel="noopener noreferrer">4.1 El poder legislativo: del proyecto a la ley</a></td></tr><tr><th scope="row">Martes</th><td><a href="https://www.learnged.com/es/matematicas/nivel-4/leccion-1-1.html" target="_blank" rel="noopener noreferrer">N4 · 1.1 El plano cartesiano: pares ordenados, distancia y punto medio</a></td><td><a href="https://www.learnged.com/es/estudios-sociales/leccion-5-1.html" target="_blank" rel="noopener noreferrer">5.1 La Carta de Derechos y la expansión de la ciudadanía</a></td></tr><tr><th scope="row">Miércoles</th><td><a href="https://www.learnged.com/es/matematicas/nivel-4/leccion-1-2.html" target="_blank" rel="noopener noreferrer">N4 · 1.2 La pendiente: concepto, fórmula e interpretación</a></td><td><a href="https://www.learnged.com/es/estudios-sociales/leccion-6-1.html" target="_blank" rel="noopener noreferrer">6.1 Colonias, Revolución y construcción de la nación</a><br /><a href="https://www.learnged.com/es/estudios-sociales/leccion-6-2.html" target="_blank" rel="noopener noreferrer">6.2 Expansión, esclavitud, Guerra Civil y Reconstrucción</a><br /><a href="https://www.learnged.com/es/estudios-sociales/leccion-6-3.html" target="_blank" rel="noopener noreferrer">6.3 Del siglo XX a hoy: industrialización, guerras y derechos civiles</a></td></tr><tr><th scope="row">Jueves</th><td><a href="https://www.learnged.com/es/matematicas/nivel-4/leccion-1-3.html" target="_blank" rel="noopener noreferrer">N4 · 1.3 Ecuaciones de la recta: pendiente-intercepto, punto-pendiente y forma estándar</a></td><td><a href="https://www.learnged.com/es/estudios-sociales/leccion-7-1.html" target="_blank" rel="noopener noreferrer">7.1 Oferta, demanda, mercados y el consumidor</a><br /><a href="https://www.learnged.com/es/estudios-sociales/leccion-7-2.html" target="_blank" rel="noopener noreferrer">7.2 Población, migración y geografía humana</a></td></tr><tr><th scope="row">Viernes</th><td><strong>Repaso y evaluación de las semanas 5 a 8</strong></td><td><a href="https://www.learnged.com/es/estudios-sociales/examen.html" target="_blank" rel="noopener noreferrer">Examen de práctica de Estudios sociales</a></td></tr></tbody>
+    </table></div>
+  </div>
+</details>
+<details class="semana math" id="semana-9">
+  <summary><span class="num" aria-hidden="true">9</span><span class="stit">Semana 9 · Álgebra del GED</span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p>Solo matemáticas. El primer bloque presenta el tema; el segundo lo practica con problemas tipo GED, la calculadora TI-30XS y la hoja de fórmulas.</p>
+    <div class="tabla-caja"><table>
+      <caption>Semana 9: secuencia diaria</caption>
+      <thead><tr><th scope="col">Día</th><th scope="col">Bloque 1 · Matemáticas</th><th scope="col">Bloque 2 · Matemáticas (taller)</th></tr></thead>
+      <tbody><tr><th scope="row">Lunes</th><td><a href="https://www.learnged.com/es/matematicas/nivel-4/leccion-7-2.html" target="_blank" rel="noopener noreferrer">N4 · 7.2 Relaciones y funciones, notación f(x), dominio y rango</a></td><td><a href="https://www.learnged.com/es/matematicas/nivel-4/leccion-7-3.html" target="_blank" rel="noopener noreferrer">N4 · 7.3 Tasa de cambio promedio e identificar tipos de funciones</a></td></tr><tr><th scope="row">Martes</th><td><a href="https://www.learnged.com/es/matematicas/nivel-4/leccion-6-1.html" target="_blank" rel="noopener noreferrer">N4 · 6.1 Resolver sistemas de ecuaciones por sustitución</a></td><td><a href="https://www.learnged.com/es/matematicas/nivel-4/leccion-6-2.html" target="_blank" rel="noopener noreferrer">N4 · 6.2 Resolver sistemas por eliminación y clasificar sistemas</a></td></tr><tr><th scope="row">Miércoles</th><td><a href="https://www.learnged.com/es/matematicas/nivel-4/leccion-2-3.html" target="_blank" rel="noopener noreferrer">N4 · 2.3 Polinomios: clasificación, suma, resta y multiplicación básica</a></td><td><a href="https://www.learnged.com/es/matematicas/nivel-4/leccion-3-1.html" target="_blank" rel="noopener noreferrer">N4 · 3.1 Multiplicación de binomios: FOIL e identidades notables</a></td></tr><tr><th scope="row">Jueves</th><td><a href="https://www.learnged.com/es/matematicas/nivel-4/leccion-3-2.html" target="_blank" rel="noopener noreferrer">N4 · 3.2 Factorización: factor común y diferencia de cuadrados</a></td><td><a href="https://www.learnged.com/es/matematicas/nivel-4/leccion-3-3.html" target="_blank" rel="noopener noreferrer">N4 · 3.3 Factorización de trinomios (a = 1 y a ≠ 1)</a><br />(solo a = 1)</td></tr><tr><th scope="row">Viernes</th><td><a href="https://www.learnged.com/es/matematicas/nivel-4/leccion-4-1.html" target="_blank" rel="noopener noreferrer">N4 · 4.1 Resolver ecuaciones cuadráticas por factorización</a></td><td>Taller: calculadora TI-30XS y hoja de fórmulas<br />Evaluación de la semana</td></tr></tbody>
+    </table></div>
+  </div>
+</details>
+<details class="semana math" id="semana-10">
+  <summary><span class="num" aria-hidden="true">10</span><span class="stit">Semana 10 · Integración y examen de práctica</span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p>Últimos temas de alto rendimiento, el examen de práctica completo y un repaso dirigido por su informe. El curso cierra con un plan personal para seguir en LearnGED.</p>
+    <div class="tabla-caja"><table>
+      <caption>Semana 10: secuencia diaria</caption>
+      <thead><tr><th scope="col">Día</th><th scope="col">Bloque 1 · Matemáticas</th><th scope="col">Bloque 2 · Matemáticas (taller)</th></tr></thead>
+      <tbody><tr><th scope="row">Lunes</th><td><a href="https://www.learnged.com/es/matematicas/nivel-3/leccion-8-1.html" target="_blank" rel="noopener noreferrer">N3 · 8.1 Principio fundamental del conteo, permutaciones y combinaciones</a><br /><a href="https://www.learnged.com/es/matematicas/nivel-3/leccion-8-2.html" target="_blank" rel="noopener noreferrer">N3 · 8.2 Probabilidad compuesta: con y sin reemplazo</a></td><td><a href="https://www.learnged.com/es/matematicas/nivel-3/leccion-7-2.html" target="_blank" rel="noopener noreferrer">N3 · 7.2 Diagramas de caja y bigotes</a></td></tr><tr><th scope="row">Martes</th><td><a href="https://www.learnged.com/es/matematicas/nivel-4/leccion-8-1.html" target="_blank" rel="noopener noreferrer">N4 · 8.1 Funciones cuadráticas: la parábola, el vértice y los interceptos</a></td><td><a href="https://www.learnged.com/es/matematicas/nivel-3/leccion-5-2.html" target="_blank" rel="noopener noreferrer">N3 · 5.2 Inecuaciones que requieren simplificación y problemas verbales</a></td></tr><tr><th scope="row">Miércoles</th><td><a href="https://www.learnged.com/es/matematicas/examen.html" target="_blank" rel="noopener noreferrer">Examen de práctica de Matemáticas</a></td><td><a href="https://www.learnged.com/es/matematicas/examen.html" target="_blank" rel="noopener noreferrer">Examen de práctica de Matemáticas (continuación)</a><br />Análisis del informe</td></tr><tr><th scope="row">Jueves</th><td><strong>Repaso dirigido por el informe</strong><br />(estaciones por tema según los errores del grupo)</td><td>Repaso dirigido (continuación)</td></tr><tr><th scope="row">Viernes</th><td><a href="https://www.learnged.com/es/matematicas/nivel-4/leccion-8-3.html" target="_blank" rel="noopener noreferrer">N4 · 8.3 Proyecto final integrador y examen de prueba del GED</a></td><td>Cierre: plan personal de estudio y próximos pasos<br /><a href="https://www.learnged.com/es/rumbo-al-college/index.html" target="_blank" rel="noopener noreferrer">Rumbo al college</a></td></tr></tbody>
+    </table></div>
+  </div>
+</details>
+</section>
+
+<section aria-labelledby="evaluacion">
+  <h2 id="evaluacion">Evaluación y seguimiento</h2>
+  <div class="tabla-caja"><table>
+    <caption>Momentos de evaluación del curso</caption>
+    <thead><tr><th scope="col">Cuándo</th><th scope="col">Qué</th><th scope="col">Para qué</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Semana 1</th><td>Pruebas de ubicación de matemáticas y de lectura y escritura</td><td>Conocer el punto de partida y formar parejas de trabajo equilibradas</td></tr>
+      <tr><th scope="row">Cada día</th><td>Boleto de salida</td><td>Decidir qué se refuerza en el calentamiento siguiente</td></tr>
+      <tr><th scope="row">Semana 4</th><td>Evaluación de matemáticas (semanas 1 a 4) y examen de práctica de Artes del lenguaje</td><td>Cierre del bloque de base</td></tr>
+      <tr><th scope="row">Semana 6</th><td>Examen de práctica de Ciencias</td><td>Ver si el estudiante está listo para presentarse a esa prueba</td></tr>
+      <tr><th scope="row">Semana 8</th><td>Evaluación de matemáticas (semanas 5 a 8) y examen de práctica de Estudios sociales</td><td>Ídem</td></tr>
+      <tr><th scope="row">Semana 10</th><td>Examen de práctica de Matemáticas y repaso dirigido por su informe</td><td>Detectar en qué temas falla el grupo y reforzarlos antes del cierre</td></tr>
+    </tbody>
+  </table></div>
+  <p>Los exámenes de práctica de LearnGED reproducen la interfaz del examen oficial y generan un informe con enlaces a las lecciones que explican cada error. Si el profesor escribe su código de clase, recibe también una copia del informe para analizar al grupo en conjunto. Cuando un examen de práctica no cabe en un bloque, se divide en dos sesiones.</p>
+  <p class="nota">El GED se aprueba por pruebas separadas. Conviene animar a cada estudiante a presentarse a la prueba que tenga lista (por ejemplo, Artes del lenguaje o Ciencias) sin esperar a terminar el curso.</p>
+</section>
+
+<section aria-labelledby="autoestudio">
+  <h2 id="autoestudio">Lo que queda para el autoestudio</h2>
+  <p>Por falta de tiempo, estos temas no se dan en clase. Están completos en LearnGED y se recomiendan como tarea o para quien repita el curso:</p>
+  <ul>
+    <li><strong>Matemáticas:</strong> <a href="https://www.learnged.com/es/matematicas/nivel-3/index.html" target="_blank" rel="noopener noreferrer">reglas de exponentes y radicales (Nivel 3, Temas 1 y 3)</a>, <a href="https://www.learnged.com/es/matematicas/nivel-4/index.html" target="_blank" rel="noopener noreferrer">completar el cuadrado, fórmula cuadrática, expresiones racionales y funciones exponenciales (Nivel 4, Temas 4, 5 y 8)</a>.</li>
+    <li><strong>Artes del lenguaje:</strong> géneros literarios, lenguaje figurado y las lecciones de comunicación oral de los cuatro niveles (<a href="https://www.learnged.com/es/artes-del-lenguaje/index.html" target="_blank" rel="noopener noreferrer">índice</a>).</li>
+    <li><strong>Ciencias:</strong> célula, fotosíntesis, ADN, química y Tierra dinámica (<a href="https://www.learnged.com/es/ciencias/index.html" target="_blank" rel="noopener noreferrer">índice</a>).</li>
+    <li><strong>Estudios sociales:</strong> el proceso electoral, la política fiscal, el medio ambiente y los escenarios de varias fuentes (<a href="https://www.learnged.com/es/estudios-sociales/index.html" target="_blank" rel="noopener noreferrer">índice</a> y <a href="https://www.learnged.com/es/estudios-sociales/fuentes/index.html" target="_blank" rel="noopener noreferrer">Archivo de fuentes</a>).</li>
+  </ul>
+</section>
+
+<section aria-labelledby="alternativa">
+  <h2 id="alternativa">Variante: Estudios sociales antes que Ciencias</h2>
+  <p>El orden de las semanas 5 a 8 puede invertirse sin romper la lógica del plan, porque las dos materias se apoyan en la misma base. Se recomienda:</p>
+  <ul>
+    <li><strong>Ciencias primero</strong> (como en este plan) cuando el grupo avanza bien en matemáticas: aprovecha que la estadística y la probabilidad de la semana 5 están recientes.</li>
+    <li><strong>Estudios sociales primero</strong> cuando al grupo le cuesta más la parte numérica: Sociales pide sobre todo lectura y análisis de fuentes, recién trabajados en Artes del lenguaje, y da dos semanas más de matemáticas antes de llegar a Ciencias.</li>
+  </ul>
+  <p>Si se invierte, basta con intercambiar la columna del bloque 2 de las semanas 5 y 6 con la de las semanas 7 y 8; la secuencia de Matemáticas se mantiene igual.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>Elaborado por José M. Fernández, ABE/ASE Math Master Teacher · Materiales: <a href="https://www.learnged.com" target="_blank" rel="noopener noreferrer">LearnGED</a></p>
+  <p>Este documento se distribuye con la licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="license noopener noreferrer">CC BY-NC-SA 4.0</a>. GED® es una marca registrada del American Council on Education; este plan no está afiliado ni respaldado por GED Testing Service.</p>
+</footer>
+
+<script>
+  (function(){
+    var sem = document.querySelectorAll('details.semana');
+    document.getElementById('abrirTodo').addEventListener('click', function(){ sem.forEach(function(d){ d.open = true; }); });
+    document.getElementById('cerrarTodo').addEventListener('click', function(){ sem.forEach(function(d){ d.open = false; }); });
+    function abrirHash(){
+      var h = location.hash.slice(1); if(!h) return;
+      var el = document.getElementById(h);
+      if(el && el.tagName === 'DETAILS'){ el.open = true; el.scrollIntoView(); }
+    }
+    window.addEventListener('hashchange', abrirHash); abrirHash();
+    window.addEventListener('beforeprint', function(){ sem.forEach(function(d){ d.open = true; }); });
+    if(sem[0]) sem[0].open = true;
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<!--
+  Intensive GED preparation course plan (10 weeks) · St. Augustine College
+  Author: José M. Fernández, ABE/ASE Math Master Teacher
+  License: CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Intensive GED preparation course plan · 10 weeks</title>
+<meta name="author" content="José M. Fernández" />
+<meta name="license" content="CC BY-NC-SA 4.0" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<style>
+  :root{
+    --tinta:#1a1d24; --suave:#4a4f5a; --papel:#ffffff; --fondo:#f5f6f8; --linea:#d5d9e0;
+    --math:#1e3a8a; --math-c:#e8eefc;
+    --lang:#7a1f2b; --lang-c:#fbeaec;
+    --sci:#166534;  --sci-c:#e7f5ec;
+    --soc:#5C3900;  --soc-c:#fbf1e2;
+    --radio:12px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:1.05rem;line-height:1.6;color:var(--tinta);background:var(--fondo)}
+  .saltar{position:absolute;left:-999px;top:0;background:var(--math);color:#fff;padding:8px 14px;border-radius:0 0 8px 0;z-index:10}
+  .saltar:focus{left:0}
+  header.portada{background:var(--math);color:#fff;padding:36px 20px 30px}
+  header.portada .env{max-width:1040px;margin:0 auto}
+  header.portada p{margin:.2rem 0}
+  header.portada h1{font-size:clamp(1.6rem,3.6vw,2.3rem);line-height:1.2;margin:.4rem 0 .6rem}
+  .idioma a{color:#fff;font-weight:700}
+  .sobre{font-size:.95rem;letter-spacing:.04em;text-transform:uppercase;opacity:.95}
+  main{max-width:1040px;margin:0 auto;padding:24px 20px 40px}
+  section{background:var(--papel);border:1px solid var(--linea);border-radius:var(--radio);padding:22px 26px;margin:0 0 22px}
+  h2{font-size:1.45rem;margin:0 0 .8rem;color:var(--math);scroll-margin-top:16px}
+  h3{font-size:1.12rem;margin:1.3rem 0 .5rem}
+  a{color:#1d4ed8}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+  nav.indice ol{columns:2;column-gap:32px;margin:.3rem 0 0;padding-left:1.3rem}
+  nav.indice li{margin:.25rem 0;break-inside:avoid}
+  .vistazo{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:.6rem 0 0;padding:0;list-style:none}
+  .vistazo li{background:var(--fondo);border-radius:10px;padding:12px 14px;border-left:5px solid var(--math)}
+  .vistazo strong{display:block;font-size:1.15rem}
+  .tabla-caja{overflow-x:auto;margin:.6rem 0}
+  table{border-collapse:collapse;width:100%;font-size:.97rem}
+  caption{text-align:left;font-weight:700;padding:0 0 .4rem;color:var(--suave)}
+  th,td{border:1px solid var(--linea);padding:8px 10px;vertical-align:top;text-align:left}
+  thead th{background:#eef1f5}
+  tbody th{background:#fafbfc;white-space:nowrap}
+  td.num,th.num{text-align:right;white-space:nowrap}
+  .crono{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:.8rem 0 .4rem}
+  .crono div{border-radius:8px;padding:8px 4px;text-align:center;font-size:.85rem;line-height:1.25;color:#fff}
+  .crono b{display:block;font-size:1rem}
+  .c-lang{background:var(--lang)} .c-sci{background:var(--sci)} .c-soc{background:var(--soc)} .c-math{background:var(--math)}
+  .leyenda{display:flex;flex-wrap:wrap;gap:14px;font-size:.92rem;color:var(--suave);margin:.2rem 0 0;padding:0;list-style:none}
+  .leyenda span{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+  .razon{border-left:5px solid var(--math);background:var(--math-c);padding:12px 16px;border-radius:0 10px 10px 0;margin:.8rem 0}
+  .razon h3{margin:0 0 .3rem;font-size:1.05rem}
+  .razon p{margin:.2rem 0}
+  .nota{background:#fff8e6;border:1px solid #e7c873;border-radius:10px;padding:12px 16px;margin:.8rem 0}
+  .botones{display:flex;gap:10px;margin:.4rem 0 1rem;flex-wrap:wrap}
+  .botones button{font:inherit;font-size:.95rem;border:1px solid var(--math);background:#fff;color:var(--math);border-radius:8px;padding:6px 14px;cursor:pointer}
+  .botones button:hover{background:var(--math-c)}
+  details.semana{border:1px solid var(--linea);border-radius:var(--radio);margin:0 0 12px;background:#fff;scroll-margin-top:12px}
+  details.semana summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:var(--radio);font-weight:700}
+  details.semana summary::-webkit-details-marker{display:none}
+  details.semana .num{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:1rem}
+  details.semana .stit{flex:1}
+  details.semana .chev{transition:transform .2s}
+  details.semana[open] .chev{transform:rotate(180deg)}
+  details.semana .cuerpo{padding:0 18px 16px}
+  details.lang summary{background:var(--lang-c)} details.lang .num{background:var(--lang)}
+  details.sci summary{background:var(--sci-c)}  details.sci .num{background:var(--sci)}
+  details.soc summary{background:var(--soc-c)}  details.soc .num{background:var(--soc)}
+  details.math summary{background:var(--math-c)} details.math .num{background:var(--math)}
+  details[open] summary{border-radius:var(--radio) var(--radio) 0 0}
+  .pasos{counter-reset:p;list-style:none;padding:0;margin:.4rem 0}
+  .pasos li{counter-increment:p;position:relative;padding:6px 0 6px 46px;border-bottom:1px dashed var(--linea)}
+  .pasos li::before{content:counter(p);position:absolute;left:0;top:6px;width:32px;height:32px;border-radius:50%;background:var(--math);color:#fff;display:grid;place-items:center;font-weight:700}
+  footer{max-width:1040px;margin:0 auto;padding:0 20px 40px;color:var(--suave);font-size:.92rem}
+  @media (max-width:700px){nav.indice ol{columns:1}.crono{grid-template-columns:repeat(5,1fr)}section{padding:18px}}
+  @media print{
+    body{background:#fff}.saltar,.botones{display:none}
+    section,details.semana{break-inside:avoid-page;border-color:#999}
+    header.portada{background:#fff;color:#000;border-bottom:3px solid #000}
+    a{color:#000}
+  }
+</style>
+</head>
+<body>
+<a class="saltar" href="#content">Skip to content</a>
+
+<header class="portada">
+  <div class="env">
+    <p class="sobre">St. Augustine College · Adult Education</p>
+    <h1>Intensive GED preparation course plan</h1>
+    <p>10 weeks · Monday to Friday · 3 hours 30 minutes a day · LearnGED materials</p>
+    <p class="idioma"><a href="plan-es.html" lang="es" hreflang="es">Versión en español</a></p>
+  </div>
+</header>
+
+<main id="content">
+
+<section aria-labelledby="t-contents">
+  <h2 id="t-contents">Contents</h2>
+  <nav class="indice" aria-label="Plan contents">
+    <ol>
+      <li><a href="#overview">At a glance</a></li>
+      <li><a href="#time">Time allocation</a></li>
+      <li><a href="#rationale">Rationale for the sequence</a></li>
+      <li><a href="#principles">Guiding principles</a></li>
+      <li><a href="#block">Structure of a class block</a></li>
+      <li><a href="#sequence">Week-by-week sequence</a></li>
+      <li><a href="#assessment">Assessment and progress monitoring</a></li>
+      <li><a href="#selfstudy">Topics left for independent study</a></li>
+      <li><a href="#alternative">Option: Social Studies before Science</a></li>
+    </ol>
+  </nav>
+</section>
+
+<section aria-labelledby="overview">
+  <h2 id="overview">At a glance</h2>
+  <ul class="vistazo">
+    <li>Length<strong>10 weeks</strong>50 class days</li>
+    <li>Schedule<strong>3 h 30 min</strong>Monday to Friday</li>
+    <li>Total<strong>175 hours</strong>of instruction</li>
+    <li>Math<strong>every day</strong>always in the first block</li>
+    <li>Materials<strong>LearnGED</strong>English and Spanish · <a href="https://www.learnged.com" target="_blank" rel="noopener noreferrer">learnged.com</a></li>
+  </ul>
+  <p style="margin-top:1rem"><strong>Who it is for.</strong> Adults who did not finish high school and want to earn the GED credential. Many start at a low skill level. The course does not try to cover the whole curriculum; it builds the essentials of each test and leaves every student with a clear path to keep studying on their own. Students who do not pass may take the course again, and the second time they start from what they have already gained.</p>
+</section>
+
+<section aria-labelledby="time">
+  <h2 id="time">Time allocation</h2>
+  <div class="crono" role="img" aria-label="Timeline: weeks 1 to 4, Math and Language Arts; weeks 5 and 6, Math and Science; weeks 7 and 8, Math and Social Studies; weeks 9 and 10, Math only.">
+    <div class="c-lang"><b>W1</b>Math + RLA</div><div class="c-lang"><b>W2</b>Math + RLA</div><div class="c-lang"><b>W3</b>Math + RLA</div><div class="c-lang"><b>W4</b>Math + RLA</div>
+    <div class="c-sci"><b>W5</b>Math + Sci</div><div class="c-sci"><b>W6</b>Math + Sci</div>
+    <div class="c-soc"><b>W7</b>Math + SS</div><div class="c-soc"><b>W8</b>Math + SS</div>
+    <div class="c-math"><b>W9</b>Math</div><div class="c-math"><b>W10</b>Math</div>
+  </div>
+  <ul class="leyenda">
+    <li><span class="c-lang"></span>Reasoning Through Language Arts (RLA)</li><li><span class="c-sci"></span>Science</li><li><span class="c-soc"></span>Social Studies</li><li><span class="c-math"></span>Math only</li>
+  </ul>
+
+  <h3>Daily schedule</h3>
+  <div class="tabla-caja"><table>
+    <caption>How the 3 h 30 min are divided each day</caption>
+    <thead><tr><th scope="col">Segment</th><th scope="col">Weeks 1 to 8</th><th scope="col">Weeks 9 and 10</th><th scope="col" class="num">Length</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Block 1</th><td>Math</td><td>Math: new topic</td><td class="num">100 min</td></tr>
+      <tr><th scope="row">Break</th><td colspan="2">Rest</td><td class="num">10 min</td></tr>
+      <tr><th scope="row">Block 2</th><td>RLA, Science, or Social Studies</td><td>Math: GED-style problem-solving workshop</td><td class="num">100 min</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Hours per subject</h3>
+  <div class="tabla-caja"><table>
+    <caption>Instructional hours per subject over the 10 weeks</caption>
+    <thead><tr><th scope="col">Subject</th><th scope="col">Weeks</th><th scope="col" class="num">Blocks</th><th scope="col" class="num">Hours</th><th scope="col" class="num">% of course</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Math</th><td>1 to 10</td><td class="num">60</td><td class="num">100 h</td><td class="num">57%</td></tr>
+      <tr><th scope="row">RLA</th><td>1 to 4</td><td class="num">20</td><td class="num">33 h 20 min</td><td class="num">19%</td></tr>
+      <tr><th scope="row">Science</th><td>5 and 6</td><td class="num">10</td><td class="num">16 h 40 min</td><td class="num">10%</td></tr>
+      <tr><th scope="row">Social Studies</th><td>7 and 8</td><td class="num">10</td><td class="num">16 h 40 min</td><td class="num">10%</td></tr>
+      <tr><th scope="row">Breaks</th><td>1 to 10</td><td class="num">50</td><td class="num">8 h 20 min</td><td class="num">5%</td></tr>
+      <tr><th scope="row">Total</th><td></td><td class="num"></td><td class="num"><strong>175 h</strong></td><td class="num">100%</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="rationale">
+  <h2 id="rationale">Rationale for the sequence</h2>
+  <p>The central idea is simple: <strong>build the foundation first, then apply it</strong>. Math and Language Arts are not just two more subjects; they are the tools students also need to answer the Science and Social Studies tests.</p>
+
+  <div class="razon">
+    <h3>1. Science and Social Studies are read and calculated</h3>
+    <p>On these two tests, almost every question starts from a stimulus: a passage, a table, a graph, a map, or a historical document. What they measure is mostly reasoning (careful reading, inference, telling fact from opinion, interpreting data) rather than memorized content. A student who cannot find the main idea or understand a percent will miss those questions even if they know the topic.</p>
+  </div>
+  <div class="razon">
+    <h3>2. The LearnGED sequence itself confirms it</h3>
+    <p>LearnGED's Science and Social Studies lessons assume skills from the other two subjects: Science Lesson 2.3 uses statistics and probability; Social Studies Lessons 2.1 and 2.3 work with averages, percents, rates, and map scales; Social Studies Lesson 1.2 builds on the source analysis taught in Language Arts. In this plan, students reach those lessons after they have already studied that math (weeks 3 to 5) and that reading (weeks 1 to 4).</p>
+  </div>
+  <div class="razon">
+    <h3>3. Two subjects a day, not three</h3>
+    <p>In the original outline, weeks 1 and 2 split 3 hours 30 minutes among three subjects. With low-level learners, every change of subject costs warm-up time and attention. With two subjects a day, each block lasts 100 minutes, enough to explain, practice, and check learning in the same session.</p>
+  </div>
+  <div class="razon">
+    <h3>4. Math every day, and first</h3>
+    <p>Math is usually the hardest test to pass and the one that benefits most from daily, spaced practice. Placing it first takes advantage of the group's highest attention. Weeks 9 and 10, devoted to math only, consolidate the algebra the GED requires and allow a full practice test with its analysis.</p>
+  </div>
+  <div class="razon">
+    <h3>5. The math in each block supports the other subject</h3>
+    <p>The order of the math topics is deliberate: weeks 5 and 6 cover data, statistics, probability, scientific notation, and solving formulas, exactly what the Science class uses on those days (experimental graphs, Punnett squares, density, energy).</p>
+  </div>
+
+  <h3>Comparison with the original outline</h3>
+  <div class="tabla-caja"><table>
+    <caption>Original outline compared with the proposed sequence</caption>
+    <thead><tr><th scope="col">Weeks</th><th scope="col">Original outline</th><th scope="col">Proposed sequence</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1 and 2</th><td>Math, Science, and Language Arts</td><td>Math and Language Arts</td></tr>
+      <tr><th scope="row">3 and 4</th><td>Math and Language Arts</td><td>Math and Language Arts</td></tr>
+      <tr><th scope="row">5 and 6</th><td>Math and Social Studies</td><td>Math and Science</td></tr>
+      <tr><th scope="row">7 and 8</th><td>Math</td><td>Math and Social Studies</td></tr>
+      <tr><th scope="row">9 and 10</th><td>Math</td><td>Math</td></tr>
+    </tbody>
+  </table></div>
+  <p>Total time for Science and Social Studies is practically the same in both outlines; what changes is when they are taught: at the end, when students already have the tools to benefit from them.</p>
+</section>
+
+<section aria-labelledby="principles">
+  <h2 id="principles">Guiding principles</h2>
+  <h3>The essentials in class; the rest in LearnGED</h3>
+  <p>Ten weeks are not enough to go deep into everything. Class time covers the core of each lesson (what the GED tests most often), and the full lesson, with its practice, stays available in LearnGED for review or extension at home. LearnGED is free and does not close when the course ends, so students who repeat the course or test later keep all their materials.</p>
+  <h3>Universal Design for Learning (UDL)</h3>
+  <ul>
+    <li><strong>Multiple means of representation.</strong> Every topic is presented through the teacher's explanation, the written lesson, its interactive, and everyday examples.</li>
+    <li><strong>Multiple means of action and expression.</strong> Exercises with two attempts (a hint after the first error, the solution after the second), pair work, oral and written answers.</li>
+    <li><strong>Multiple means of engagement.</strong> Problems from work, home, and the community; short weekly goals; students see their progress in the practice sets.</li>
+    <li><strong>Accessibility.</strong> Lessons work on a phone, allow larger text, and include read-aloud where it is needed.</li>
+  </ul>
+  <h3>Two languages, the same content</h3>
+  <p>Every Math, Science, and Social Studies lesson in LearnGED has a Spanish counterpart that teaches the same method. Language Arts is different: the English path is its own course, not a translation, so weeks 1 to 4 of this plan use English lessons chosen for that path. The <a href="plan-es.html#semana-1" lang="es">Spanish version of this plan</a> assigns the Spanish lessons.</p>
+</section>
+
+<section aria-labelledby="block">
+  <h2 id="block">Structure of a class block (100 min)</h2>
+  <ol class="pasos">
+    <li><strong>Warm-up (10 min).</strong> A speed drill or a question from the day before.</li>
+    <li><strong>Direct instruction (30 min).</strong> The essentials of the topic, with the LearnGED lesson on screen.</li>
+    <li><strong>Guided practice (40 min).</strong> The lesson's interactive and practice, in pairs or individually; the teacher circulates and gives immediate feedback.</li>
+    <li><strong>GED-style item (15 min).</strong> One or two items in the test format (with the TI-30XS calculator when appropriate).</li>
+    <li><strong>Exit ticket (5 min).</strong> A short question to see who needs reinforcement the next day.</li>
+  </ol>
+</section>
+
+<section aria-labelledby="sequence">
+  <h2 id="sequence">Week-by-week sequence</h2>
+  <p>Each link opens the lesson in LearnGED. "L1", "L2", "L3", and "L4" indicate the Math or RLA level. When a cell lists two lessons, the essentials of both are covered.</p>
+  <div class="botones">
+    <button type="button" id="abrirTodo">Expand all</button>
+    <button type="button" id="cerrarTodo">Collapse all</button>
+  </div>
+  <p><strong>Go to:</strong> <a href="#week-1">W1</a> · <a href="#week-2">W2</a> · <a href="#week-3">W3</a> · <a href="#week-4">W4</a> · <a href="#week-5">W5</a> · <a href="#week-6">W6</a> · <a href="#week-7">W7</a> · <a href="#week-8">W8</a> · <a href="#week-9">W9</a> · <a href="#week-10">W10</a></p>
+
+<details class="semana lang" id="week-1">
+  <summary><span class="num" aria-hidden="true">1</span><span class="stit">Week 1 · Number foundations · Understanding what you read</span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p>The placement tests show where the group stands, and the course starts with what all four tests use most: computing fluently and finding the main idea of a text.</p>
+    <div class="tabla-caja"><table>
+      <caption>Week 1: daily sequence</caption>
+      <thead><tr><th scope="col">Day</th><th scope="col">Block 1 · Math</th><th scope="col">Block 2 · RLA</th></tr></thead>
+      <tbody><tr><th scope="row">Monday</th><td><a href="https://www.learnged.com/placement/math.html" target="_blank" rel="noopener noreferrer">Math placement test</a><br /><a href="https://www.learnged.com/math/level-1/lesson-1-1.html" target="_blank" rel="noopener noreferrer">L1 · 1.1 Place value and whole numbers</a></td><td><a href="https://www.learnged.com/rla/index.html" target="_blank" rel="noopener noreferrer">RLA in LearnGED: how the course is organized</a><br /><a href="https://www.learnged.com/placement/reading-writing.html" target="_blank" rel="noopener noreferrer">Reading and writing placement test</a></td></tr><tr><th scope="row">Tuesday</th><td><a href="https://www.learnged.com/math/level-1/lesson-1-3.html" target="_blank" rel="noopener noreferrer">L1 · 1.3 Adding and subtracting in word problems</a><br /><a href="https://www.learnged.com/math/level-1/lesson-2-3.html" target="_blank" rel="noopener noreferrer">L1 · 2.3 Multiplication and division in word problems</a></td><td><a href="https://www.learnged.com/rla/level-2/lesson-5-1.html" target="_blank" rel="noopener noreferrer">L2 · 5.1 The main idea of a paragraph</a><br /><a href="https://www.learnged.com/rla/level-2/lesson-5-2.html" target="_blank" rel="noopener noreferrer">L2 · 5.2 Supporting details</a></td></tr><tr><th scope="row">Wednesday</th><td><a href="https://www.learnged.com/math/level-1/lesson-3-1.html" target="_blank" rel="noopener noreferrer">L1 · 3.1 Decimals: read, write, compare, and round</a><br /><a href="https://www.learnged.com/math/level-1/lesson-3-2.html" target="_blank" rel="noopener noreferrer">L1 · 3.2 Operations with decimals</a></td><td><a href="https://www.learnged.com/rla/level-3/lesson-4-1.html" target="_blank" rel="noopener noreferrer">L3 · 4.1 Making inferences</a></td></tr><tr><th scope="row">Thursday</th><td><a href="https://www.learnged.com/math/level-1/lesson-3-3.html" target="_blank" rel="noopener noreferrer">L1 · 3.3 Decimals in context and equivalent forms</a></td><td><a href="https://www.learnged.com/rla/level-3/lesson-4-2.html" target="_blank" rel="noopener noreferrer">L3 · 4.2 Citing text evidence</a><br /><a href="https://www.learnged.com/rla/level-3/lesson-4-3.html" target="_blank" rel="noopener noreferrer">L3 · 4.3 Drawing conclusions and making generalizations</a></td></tr><tr><th scope="row">Friday</th><td><a href="https://www.learnged.com/math/level-1/lesson-4-1.html" target="_blank" rel="noopener noreferrer">L1 · 4.1 Equivalent fractions: simplify and compare</a><br /><a href="https://www.learnged.com/math/level-1/lesson-4-1-gcf-lcm.html" target="_blank" rel="noopener noreferrer">L1 · 4.1 (complement) Factors, multiples, GCF, and LCM</a></td><td><a href="https://www.learnged.com/rla/level-2/lesson-2-1.html" target="_blank" rel="noopener noreferrer">L2 · 2.1 Context clues: figure out new words</a></td></tr></tbody>
+    </table></div>
+  </div>
+</details>
+<details class="semana lang" id="week-2">
+  <summary><span class="num" aria-hidden="true">2</span><span class="stit">Week 2 · Fractions and integers · Structure and argument</span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p>Fractions and signed numbers are the gateway to algebra. In reading, students move from "what it says" to "how it is built" and "what it argues."</p>
+    <div class="tabla-caja"><table>
+      <caption>Week 2: daily sequence</caption>
+      <thead><tr><th scope="col">Day</th><th scope="col">Block 1 · Math</th><th scope="col">Block 2 · RLA</th></tr></thead>
+      <tbody><tr><th scope="row">Monday</th><td><a href="https://www.learnged.com/math/level-1/lesson-4-2.html" target="_blank" rel="noopener noreferrer">L1 · 4.2 Adding and subtracting fractions</a></td><td><a href="https://www.learnged.com/rla/level-3/lesson-5-1.html" target="_blank" rel="noopener noreferrer">L3 · 5.1 Patterns of organization</a></td></tr><tr><th scope="row">Tuesday</th><td><a href="https://www.learnged.com/math/level-1/lesson-4-3.html" target="_blank" rel="noopener noreferrer">L1 · 4.3 Multiplying and dividing fractions</a></td><td><a href="https://www.learnged.com/rla/level-3/lesson-5-2.html" target="_blank" rel="noopener noreferrer">L3 · 5.2 Author&#x27;s purpose and point of view</a></td></tr><tr><th scope="row">Wednesday</th><td><a href="https://www.learnged.com/math/level-1/lesson-4-4.html" target="_blank" rel="noopener noreferrer">L1 · 4.4 Operations with mixed numbers</a></td><td><a href="https://www.learnged.com/rla/level-3/lesson-7-1.html" target="_blank" rel="noopener noreferrer">L3 · 7.1 Claims, reasons, and evidence</a></td></tr><tr><th scope="row">Thursday</th><td><a href="https://www.learnged.com/math/level-2/lesson-1-1.html" target="_blank" rel="noopener noreferrer">L2 · 1.1 The number line, absolute value, and opposites</a><br /><a href="https://www.learnged.com/math/level-2/lesson-1-2.html" target="_blank" rel="noopener noreferrer">L2 · 1.2 Adding and subtracting integers</a></td><td><a href="https://www.learnged.com/rla/level-3/lesson-7-2.html" target="_blank" rel="noopener noreferrer">L3 · 7.2 Strong and weak evidence: facts and opinions</a><br /><a href="https://www.learnged.com/rla/level-3/lesson-7-3.html" target="_blank" rel="noopener noreferrer">L3 · 7.3 Faulty reasoning: common fallacies</a></td></tr><tr><th scope="row">Friday</th><td><a href="https://www.learnged.com/math/level-2/lesson-1-3.html" target="_blank" rel="noopener noreferrer">L2 · 1.3 Multiplying and dividing integers; applications</a></td><td><a href="https://www.learnged.com/rla/level-4/lesson-6-1.html" target="_blank" rel="noopener noreferrer">L4 · 6.1 Paired passages: same topic, different views</a></td></tr></tbody>
+    </table></div>
+  </div>
+</details>
+<details class="semana lang" id="week-3">
+  <summary><span class="num" aria-hidden="true">3</span><span class="stit">Week 3 · Powers, proportions, and percents · Language conventions</span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p>Ratios, proportions, and percents reappear later in Science and Social Studies. In RLA, students work on the writing errors the test asks them to correct.</p>
+    <div class="tabla-caja"><table>
+      <caption>Week 3: daily sequence</caption>
+      <thead><tr><th scope="col">Day</th><th scope="col">Block 1 · Math</th><th scope="col">Block 2 · RLA</th></tr></thead>
+      <tbody><tr><th scope="row">Monday</th><td><a href="https://www.learnged.com/math/level-2/lesson-2-2.html" target="_blank" rel="noopener noreferrer">L2 · 2.2 Positive integer exponents and powers of 10</a><br /><a href="https://www.learnged.com/math/level-2/lesson-2-3.html" target="_blank" rel="noopener noreferrer">L2 · 2.3 Square roots of perfect squares</a></td><td><a href="https://www.learnged.com/rla/level-3/lesson-1-2.html" target="_blank" rel="noopener noreferrer">L3 · 1.2 Fragments and how to fix them</a><br /><a href="https://www.learnged.com/rla/level-3/lesson-1-3.html" target="_blank" rel="noopener noreferrer">L3 · 1.3 Run-ons and comma splices</a></td></tr><tr><th scope="row">Tuesday</th><td><a href="https://www.learnged.com/math/level-2/lesson-3-1.html" target="_blank" rel="noopener noreferrer">L2 · 3.1 Order of operations: review and nested parentheses</a><br /><a href="https://www.learnged.com/math/level-2/lesson-3-2.html" target="_blank" rel="noopener noreferrer">L2 · 3.2 PEMDAS with powers, roots, fractions, and signs</a></td><td><a href="https://www.learnged.com/rla/level-3/lesson-1-1.html" target="_blank" rel="noopener noreferrer">L3 · 1.1 Clauses: independent and dependent</a><br /><a href="https://www.learnged.com/rla/level-2/lesson-3-1.html" target="_blank" rel="noopener noreferrer">L2 · 3.1 Subject–verb agreement</a></td></tr><tr><th scope="row">Wednesday</th><td><a href="https://www.learnged.com/math/level-2/lesson-4-1.html" target="_blank" rel="noopener noreferrer">L2 · 4.1 Ratios and unit rates</a></td><td><a href="https://www.learnged.com/rla/level-4/lesson-1-2.html" target="_blank" rel="noopener noreferrer">L4 · 1.2 Parallel structure</a><br /><a href="https://www.learnged.com/rla/level-4/lesson-1-1.html" target="_blank" rel="noopener noreferrer">L4 · 1.1 Misplaced and dangling modifiers</a></td></tr><tr><th scope="row">Thursday</th><td><a href="https://www.learnged.com/math/level-2/lesson-4-2.html" target="_blank" rel="noopener noreferrer">L2 · 4.2 Direct proportions: the rule of three</a></td><td><a href="https://www.learnged.com/rla/level-3/lesson-2-1.html" target="_blank" rel="noopener noreferrer">L3 · 2.1 Commas in series, introductions, and compound sentences</a><br /><a href="https://www.learnged.com/rla/level-3/lesson-2-3.html" target="_blank" rel="noopener noreferrer">L3 · 2.3 Capital letters, apostrophes, and other punctuation traps</a></td></tr><tr><th scope="row">Friday</th><td><a href="https://www.learnged.com/math/level-2/lesson-5-1.html" target="_blank" rel="noopener noreferrer">L2 · 5.1 Percent: conversions and the three basic cases</a></td><td><a href="https://www.learnged.com/rla/level-4/lesson-8-1.html" target="_blank" rel="noopener noreferrer">L4 · 8.1 GED item types and strategies</a></td></tr></tbody>
+    </table></div>
+  </div>
+</details>
+<details class="semana lang" id="week-4">
+  <summary><span class="num" aria-hidden="true">4</span><span class="stit">Week 4 · Applied percents and measurement · Extended response</span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p>End of the first block. In math, everyday applications and a four-week check; in RLA, the extended response and the practice test.</p>
+    <div class="tabla-caja"><table>
+      <caption>Week 4: daily sequence</caption>
+      <thead><tr><th scope="col">Day</th><th scope="col">Block 1 · Math</th><th scope="col">Block 2 · RLA</th></tr></thead>
+      <tbody><tr><th scope="row">Monday</th><td><a href="https://www.learnged.com/math/level-2/lesson-5-2.html" target="_blank" rel="noopener noreferrer">L2 · 5.2 Percent change: increase and decrease</a></td><td><a href="https://www.learnged.com/rla/level-4/lesson-7-1.html" target="_blank" rel="noopener noreferrer">L4 · 7.1 The extended response: the prompt and the two texts</a></td></tr><tr><th scope="row">Tuesday</th><td><a href="https://www.learnged.com/math/level-2/lesson-5-3.html" target="_blank" rel="noopener noreferrer">L2 · 5.3 Discount, tax, tip, and mixed applications</a></td><td><a href="https://www.learnged.com/rla/level-4/lesson-7-2.html" target="_blank" rel="noopener noreferrer">L4 · 7.2 Planning and writing the response</a></td></tr><tr><th scope="row">Wednesday</th><td><a href="https://www.learnged.com/math/level-2/lesson-6-1.html" target="_blank" rel="noopener noreferrer">L2 · 6.1 Simple interest: I = P × r × t</a></td><td><a href="https://www.learnged.com/rla/level-4/lesson-7-3.html" target="_blank" rel="noopener noreferrer">L4 · 7.3 Revising and scoring with the rubric</a><br /><a href="https://www.learnged.com/rla/evaluator.html" target="_blank" rel="noopener noreferrer">Extended response evaluator</a></td></tr><tr><th scope="row">Thursday</th><td><a href="https://www.learnged.com/math/level-1/lesson-6-1.html" target="_blank" rel="noopener noreferrer">L1 · 6.1 U.S. customary units: length, weight, and capacity</a><br /><a href="https://www.learnged.com/math/level-2/lesson-6-3.html" target="_blank" rel="noopener noreferrer">L2 · 6.3 Converting between U.S. customary and metric units</a></td><td><a href="https://www.learnged.com/rla/practice-exam.html" target="_blank" rel="noopener noreferrer">RLA practice test (part 1)</a></td></tr><tr><th scope="row">Friday</th><td><strong>Review and check, weeks 1 to 4</strong></td><td><a href="https://www.learnged.com/rla/practice-exam.html" target="_blank" rel="noopener noreferrer">RLA practice test (part 2)</a><br />Personal review plan</td></tr></tbody>
+    </table></div>
+  </div>
+</details>
+<details class="semana sci" id="week-5">
+  <summary><span class="num" aria-hidden="true">5</span><span class="stit">Week 5 · Data, statistics, and probability · Science practices</span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p>This week's math is exactly what the Science class uses: tables, graphs, averages, probability, and scientific notation.</p>
+    <div class="tabla-caja"><table>
+      <caption>Week 5: daily sequence</caption>
+      <thead><tr><th scope="col">Day</th><th scope="col">Block 1 · Math</th><th scope="col">Block 2 · Science</th></tr></thead>
+      <tbody><tr><th scope="row">Monday</th><td><a href="https://www.learnged.com/math/level-1/lesson-8-1.html" target="_blank" rel="noopener noreferrer">L1 · 8.1 Reading and understanding data tables</a><br /><a href="https://www.learnged.com/math/level-1/lesson-8-2.html" target="_blank" rel="noopener noreferrer">L1 · 8.2 Bar graphs and line graphs</a></td><td><a href="https://www.learnged.com/science/lesson-1-1.html" target="_blank" rel="noopener noreferrer">1.1 From a phenomenon to a hypothesis: the anatomy of an investigation</a><br /><a href="https://www.learnged.com/science/lesson-1-2.html" target="_blank" rel="noopener noreferrer">1.2 Variables, control groups, and sources of error</a></td></tr><tr><th scope="row">Tuesday</th><td><a href="https://www.learnged.com/math/level-2/lesson-8-1.html" target="_blank" rel="noopener noreferrer">L2 · 8.1 Mean, median, mode, range, and weighted mean</a></td><td><a href="https://www.learnged.com/science/lesson-2-2.html" target="_blank" rel="noopener noreferrer">2.2 From the table to the graph, and from the graph to the text</a></td></tr><tr><th scope="row">Wednesday</th><td><a href="https://www.learnged.com/math/level-2/lesson-8-2.html" target="_blank" rel="noopener noreferrer">L2 · 8.2 Circle graphs: read, interpret, and make</a></td><td><a href="https://www.learnged.com/science/lesson-2-3.html" target="_blank" rel="noopener noreferrer">2.3 Statistics and probability with experimental data</a></td></tr><tr><th scope="row">Thursday</th><td><a href="https://www.learnged.com/math/level-2/lesson-8-3.html" target="_blank" rel="noopener noreferrer">L2 · 8.3 Simple probability</a></td><td><a href="https://www.learnged.com/science/lesson-3-3.html" target="_blank" rel="noopener noreferrer">3.3 Human body systems, homeostasis, and health</a></td></tr><tr><th scope="row">Friday</th><td><a href="https://www.learnged.com/math/level-3/lesson-2-1.html" target="_blank" rel="noopener noreferrer">L3 · 2.1 Scientific notation and orders of magnitude</a></td><td><a href="https://www.learnged.com/science/lesson-4-2.html" target="_blank" rel="noopener noreferrer">4.2 Meiosis, Punnett squares, and genetic probability</a></td></tr></tbody>
+    </table></div>
+  </div>
+</details>
+<details class="semana sci" id="week-6">
+  <summary><span class="num" aria-hidden="true">6</span><span class="stit">Week 6 · Equations and formulas · Science content</span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p>Solving equations and rearranging formulas is what lets students use density, speed, or energy in Science. The week ends with the Science practice test.</p>
+    <div class="tabla-caja"><table>
+      <caption>Week 6: daily sequence</caption>
+      <thead><tr><th scope="col">Day</th><th scope="col">Block 1 · Math</th><th scope="col">Block 2 · Science</th></tr></thead>
+      <tbody><tr><th scope="row">Monday</th><td><a href="https://www.learnged.com/math/level-3/lesson-4-1.html" target="_blank" rel="noopener noreferrer">L3 · 4.1 Variables, algebraic expressions, and translating</a></td><td><a href="https://www.learnged.com/science/lesson-4-3.html" target="_blank" rel="noopener noreferrer">4.3 Natural selection, evidence for evolution, and ecosystems</a></td></tr><tr><th scope="row">Tuesday</th><td><a href="https://www.learnged.com/math/level-3/lesson-4-2.html" target="_blank" rel="noopener noreferrer">L3 · 4.2 Solving linear equations: properties of equality and variables on both sides</a></td><td><a href="https://www.learnged.com/science/lesson-5-2.html" target="_blank" rel="noopener noreferrer">5.2 States of matter, density, and solutions</a></td></tr><tr><th scope="row">Wednesday</th><td><a href="https://www.learnged.com/math/level-3/lesson-4-3.html" target="_blank" rel="noopener noreferrer">L3 · 4.3 Equations with fractions, decimals, and special cases</a></td><td><a href="https://www.learnged.com/science/lesson-6-2.html" target="_blank" rel="noopener noreferrer">6.2 Work, energy, and conservation</a></td></tr><tr><th scope="row">Thursday</th><td><a href="https://www.learnged.com/math/level-3/lesson-5-1.html" target="_blank" rel="noopener noreferrer">L3 · 5.1 Solving linear inequalities and graphing them on the number line</a></td><td><a href="https://www.learnged.com/science/lesson-7-2.html" target="_blank" rel="noopener noreferrer">7.2 The atmosphere, weather, and climate</a></td></tr><tr><th scope="row">Friday</th><td><a href="https://www.learnged.com/math/level-3/lesson-5-3.html" target="_blank" rel="noopener noreferrer">L3 · 5.3 Solving literal formulas, and a general strategy</a></td><td><a href="https://www.learnged.com/science/practice-exam.html" target="_blank" rel="noopener noreferrer">Science practice test</a></td></tr></tbody>
+    </table></div>
+  </div>
+</details>
+<details class="semana soc" id="week-7">
+  <summary><span class="num" aria-hidden="true">7</span><span class="stit">Week 7 · Plane geometry · Sources and government</span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p>Geometry moves to the front (vocabulary, formulas, and the GED formula sheet, with π = 3.14). In Social Studies, students read real sources and study the Declaration and the Constitution.</p>
+    <div class="tabla-caja"><table>
+      <caption>Week 7: daily sequence</caption>
+      <thead><tr><th scope="col">Day</th><th scope="col">Block 1 · Math</th><th scope="col">Block 2 · Social Studies</th></tr></thead>
+      <tbody><tr><th scope="row">Monday</th><td><a href="https://www.learnged.com/math/level-1/lesson-7-2.html" target="_blank" rel="noopener noreferrer">L1 · 7.2 Perimeter of polygons</a><br /><a href="https://www.learnged.com/math/level-1/lesson-7-3.html" target="_blank" rel="noopener noreferrer">L1 · 7.3 Area of rectangles and triangles</a></td><td><a href="https://www.learnged.com/social-studies/lesson-1-2.html" target="_blank" rel="noopener noreferrer">1.2 Primary and secondary sources: origin, purpose, and context</a></td></tr><tr><th scope="row">Tuesday</th><td><a href="https://www.learnged.com/math/level-2/lesson-7-1.html" target="_blank" rel="noopener noreferrer">L2 · 7.1 Area of composite figures</a></td><td><a href="https://www.learnged.com/social-studies/lesson-1-3.html" target="_blank" rel="noopener noreferrer">1.3 Bias, point of view, and persuasive language</a></td></tr><tr><th scope="row">Wednesday</th><td><a href="https://www.learnged.com/math/level-2/lesson-7-2.html" target="_blank" rel="noopener noreferrer">L2 · 7.2 Circumference of a circle</a><br /><a href="https://www.learnged.com/math/level-2/lesson-7-3.html" target="_blank" rel="noopener noreferrer">L2 · 7.3 Area of a circle and figures with semicircles</a></td><td><a href="https://www.learnged.com/social-studies/lesson-2-1.html" target="_blank" rel="noopener noreferrer">2.1 Graphs, tables, and the TI-30XS calculator</a><br /><a href="https://www.learnged.com/social-studies/lesson-2-3.html" target="_blank" rel="noopener noreferrer">2.3 Percents, rates, map scales, and population density</a></td></tr><tr><th scope="row">Thursday</th><td><a href="https://www.learnged.com/math/level-3/lesson-6-2.html" target="_blank" rel="noopener noreferrer">L3 · 6.2 The Pythagorean theorem: proof, applications, and converse</a></td><td><a href="https://www.learnged.com/social-studies/lesson-3-1.html" target="_blank" rel="noopener noreferrer">3.1 From the social contract to the Declaration of Independence</a></td></tr><tr><th scope="row">Friday</th><td><a href="https://www.learnged.com/math/level-3/lesson-7-1.html" target="_blank" rel="noopener noreferrer">L3 · 7.1 Volume of prisms and cylinders</a></td><td><a href="https://www.learnged.com/social-studies/lesson-3-2.html" target="_blank" rel="noopener noreferrer">3.2 The Constitution: structure and principles</a></td></tr></tbody>
+    </table></div>
+  </div>
+</details>
+<details class="semana soc" id="week-8">
+  <summary><span class="num" aria-hidden="true">8</span><span class="stit">Week 8 · Volume and the coordinate plane · Government, history, and economics</span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p>Students begin lines and slope, the basis for the last two weeks. Social Studies closes with economics, geography, and its practice test.</p>
+    <div class="tabla-caja"><table>
+      <caption>Week 8: daily sequence</caption>
+      <thead><tr><th scope="col">Day</th><th scope="col">Block 1 · Math</th><th scope="col">Block 2 · Social Studies</th></tr></thead>
+      <tbody><tr><th scope="row">Monday</th><td><a href="https://www.learnged.com/math/level-4/lesson-2-1.html" target="_blank" rel="noopener noreferrer">L4 · 2.1 Volume of spheres, cones, and pyramids</a></td><td><a href="https://www.learnged.com/social-studies/lesson-3-3.html" target="_blank" rel="noopener noreferrer">3.3 Federalism in practice</a><br /><a href="https://www.learnged.com/social-studies/lesson-4-1.html" target="_blank" rel="noopener noreferrer">4.1 The legislative branch: how a bill becomes a law</a></td></tr><tr><th scope="row">Tuesday</th><td><a href="https://www.learnged.com/math/level-4/lesson-1-1.html" target="_blank" rel="noopener noreferrer">L4 · 1.1 The coordinate plane: ordered pairs, distance, and midpoint</a></td><td><a href="https://www.learnged.com/social-studies/lesson-5-1.html" target="_blank" rel="noopener noreferrer">5.1 The Bill of Rights and the expansion of citizenship</a></td></tr><tr><th scope="row">Wednesday</th><td><a href="https://www.learnged.com/math/level-4/lesson-1-2.html" target="_blank" rel="noopener noreferrer">L4 · 1.2 Slope: idea, formula, and meaning</a></td><td><a href="https://www.learnged.com/social-studies/lesson-6-1.html" target="_blank" rel="noopener noreferrer">6.1 Colonies, the Revolution, and building a nation</a><br /><a href="https://www.learnged.com/social-studies/lesson-6-2.html" target="_blank" rel="noopener noreferrer">6.2 Expansion, slavery, the Civil War, and Reconstruction</a><br /><a href="https://www.learnged.com/social-studies/lesson-6-3.html" target="_blank" rel="noopener noreferrer">6.3 From the 20th century to today: industrialization, wars, and civil rights</a></td></tr><tr><th scope="row">Thursday</th><td><a href="https://www.learnged.com/math/level-4/lesson-1-3.html" target="_blank" rel="noopener noreferrer">L4 · 1.3 Equations of a line: slope-intercept, point-slope, and standard form</a></td><td><a href="https://www.learnged.com/social-studies/lesson-7-1.html" target="_blank" rel="noopener noreferrer">7.1 Supply, demand, markets, and the consumer</a><br /><a href="https://www.learnged.com/social-studies/lesson-7-2.html" target="_blank" rel="noopener noreferrer">7.2 Population, migration, and human geography</a></td></tr><tr><th scope="row">Friday</th><td><strong>Review and check, weeks 5 to 8</strong></td><td><a href="https://www.learnged.com/social-studies/practice-exam.html" target="_blank" rel="noopener noreferrer">Social Studies practice test</a></td></tr></tbody>
+    </table></div>
+  </div>
+</details>
+<details class="semana math" id="week-9">
+  <summary><span class="num" aria-hidden="true">9</span><span class="stit">Week 9 · GED algebra</span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p>Math only. The first block introduces the topic; the second practices it with GED-style problems, the TI-30XS calculator, and the formula sheet.</p>
+    <div class="tabla-caja"><table>
+      <caption>Week 9: daily sequence</caption>
+      <thead><tr><th scope="col">Day</th><th scope="col">Block 1 · Math</th><th scope="col">Block 2 · Math (workshop)</th></tr></thead>
+      <tbody><tr><th scope="row">Monday</th><td><a href="https://www.learnged.com/math/level-4/lesson-7-2.html" target="_blank" rel="noopener noreferrer">L4 · 7.2 Relations and functions, f(x) notation, and domain and range</a></td><td><a href="https://www.learnged.com/math/level-4/lesson-7-3.html" target="_blank" rel="noopener noreferrer">L4 · 7.3 Average rate of change and kinds of functions</a></td></tr><tr><th scope="row">Tuesday</th><td><a href="https://www.learnged.com/math/level-4/lesson-6-1.html" target="_blank" rel="noopener noreferrer">L4 · 6.1 Solving systems of equations by substitution</a></td><td><a href="https://www.learnged.com/math/level-4/lesson-6-2.html" target="_blank" rel="noopener noreferrer">L4 · 6.2 Solving systems by elimination and classifying systems</a></td></tr><tr><th scope="row">Wednesday</th><td><a href="https://www.learnged.com/math/level-4/lesson-2-3.html" target="_blank" rel="noopener noreferrer">L4 · 2.3 Polynomials: types, adding, subtracting, and multiplying</a></td><td><a href="https://www.learnged.com/math/level-4/lesson-3-1.html" target="_blank" rel="noopener noreferrer">L4 · 3.1 Multiplying binomials: FOIL and special products</a></td></tr><tr><th scope="row">Thursday</th><td><a href="https://www.learnged.com/math/level-4/lesson-3-2.html" target="_blank" rel="noopener noreferrer">L4 · 3.2 Factoring: common factor and difference of squares</a></td><td><a href="https://www.learnged.com/math/level-4/lesson-3-3.html" target="_blank" rel="noopener noreferrer">L4 · 3.3 Factoring trinomials (a = 1 and a ≠ 1)</a><br />(a = 1 only)</td></tr><tr><th scope="row">Friday</th><td><a href="https://www.learnged.com/math/level-4/lesson-4-1.html" target="_blank" rel="noopener noreferrer">L4 · 4.1 Solving quadratic equations by factoring</a></td><td>Workshop: TI-30XS calculator and formula sheet<br />Weekly check</td></tr></tbody>
+    </table></div>
+  </div>
+</details>
+<details class="semana math" id="week-10">
+  <summary><span class="num" aria-hidden="true">10</span><span class="stit">Week 10 · Integration and practice test</span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p>Final high-yield topics, the full practice test, and a review guided by its report. The course ends with a personal plan to keep going in LearnGED.</p>
+    <div class="tabla-caja"><table>
+      <caption>Week 10: daily sequence</caption>
+      <thead><tr><th scope="col">Day</th><th scope="col">Block 1 · Math</th><th scope="col">Block 2 · Math (workshop)</th></tr></thead>
+      <tbody><tr><th scope="row">Monday</th><td><a href="https://www.learnged.com/math/level-3/lesson-8-1.html" target="_blank" rel="noopener noreferrer">L3 · 8.1 The counting principle, permutations, and combinations</a><br /><a href="https://www.learnged.com/math/level-3/lesson-8-2.html" target="_blank" rel="noopener noreferrer">L3 · 8.2 Compound probability: with and without replacement</a></td><td><a href="https://www.learnged.com/math/level-3/lesson-7-2.html" target="_blank" rel="noopener noreferrer">L3 · 7.2 Box plots</a></td></tr><tr><th scope="row">Tuesday</th><td><a href="https://www.learnged.com/math/level-4/lesson-8-1.html" target="_blank" rel="noopener noreferrer">L4 · 8.1 Quadratic functions: the parabola, the vertex, and the intercepts</a></td><td><a href="https://www.learnged.com/math/level-3/lesson-5-2.html" target="_blank" rel="noopener noreferrer">L3 · 5.2 Inequalities that need simplifying, and word problems</a></td></tr><tr><th scope="row">Wednesday</th><td><a href="https://www.learnged.com/math/practice-exam.html" target="_blank" rel="noopener noreferrer">Math practice test</a></td><td><a href="https://www.learnged.com/math/practice-exam.html" target="_blank" rel="noopener noreferrer">Math practice test (continued)</a><br />Report analysis</td></tr><tr><th scope="row">Thursday</th><td><strong>Targeted review based on the report</strong><br />(stations by topic, based on the group's errors)</td><td>Targeted review (continued)</td></tr><tr><th scope="row">Friday</th><td><a href="https://www.learnged.com/math/level-4/lesson-8-3.html" target="_blank" rel="noopener noreferrer">L4 · 8.3 Final project and practice GED math test</a></td><td>Closing: personal study plan and next steps<br /><a href="https://www.learnged.com/college/index.html" target="_blank" rel="noopener noreferrer">Road to college</a></td></tr></tbody>
+    </table></div>
+  </div>
+</details>
+</section>
+
+<section aria-labelledby="assessment">
+  <h2 id="assessment">Assessment and progress monitoring</h2>
+  <div class="tabla-caja"><table>
+    <caption>Assessment points in the course</caption>
+    <thead><tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Purpose</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Week 1</th><td>Math and reading/writing placement tests</td><td>Know each student's starting point and form balanced pairs</td></tr>
+      <tr><th scope="row">Every day</th><td>Exit ticket</td><td>Decide what to reinforce in the next warm-up</td></tr>
+      <tr><th scope="row">Week 4</th><td>Math check (weeks 1 to 4) and RLA practice test</td><td>Close the foundation block</td></tr>
+      <tr><th scope="row">Week 6</th><td>Science practice test</td><td>See whether the student is ready to take that test</td></tr>
+      <tr><th scope="row">Week 8</th><td>Math check (weeks 5 to 8) and Social Studies practice test</td><td>Same</td></tr>
+      <tr><th scope="row">Week 10</th><td>Math practice test and targeted review based on its report</td><td>Find where the group is struggling and reinforce it before the end</td></tr>
+    </tbody>
+  </table></div>
+  <p>LearnGED practice tests reproduce the interface of the official test and produce a report with links to the lessons that explain each error. If the teacher enters a class code, the teacher also receives a copy of the report to analyze the group as a whole. When a practice test does not fit in one block, it is split into two sessions.</p>
+  <p class="nota">The GED is passed one test at a time. Encourage each student to take any test they are ready for (for example, RLA or Science) without waiting for the course to end.</p>
+</section>
+
+<section aria-labelledby="selfstudy">
+  <h2 id="selfstudy">Topics left for independent study</h2>
+  <p>Because of time, these topics are not taught in class. They are complete in LearnGED and recommended as homework or for students repeating the course:</p>
+  <ul>
+    <li><strong>Math:</strong> <a href="https://www.learnged.com/math/level-3/index.html" target="_blank" rel="noopener noreferrer">exponent rules and radicals (Level 3, Topics 1 and 3)</a>; <a href="https://www.learnged.com/math/level-4/index.html" target="_blank" rel="noopener noreferrer">completing the square, the quadratic formula, rational expressions, and exponential functions (Level 4, Topics 4, 5, and 8)</a>.</li>
+    <li><strong>RLA:</strong> phonics and word study (Levels 1 and 2), stories, poems, and drama, and workplace documents (<a href="https://www.learnged.com/rla/index.html" target="_blank" rel="noopener noreferrer">index</a>).</li>
+    <li><strong>Science:</strong> cells, photosynthesis, DNA, chemistry, and the dynamic Earth (<a href="https://www.learnged.com/science/index.html" target="_blank" rel="noopener noreferrer">index</a>).</li>
+    <li><strong>Social Studies:</strong> elections, fiscal policy, the environment, and multi-source scenarios (<a href="https://www.learnged.com/social-studies/index.html" target="_blank" rel="noopener noreferrer">index</a> and <a href="https://www.learnged.com/social-studies/sources/index.html" target="_blank" rel="noopener noreferrer">source archive</a>).</li>
+  </ul>
+</section>
+
+<section aria-labelledby="alternative">
+  <h2 id="alternative">Option: Social Studies before Science</h2>
+  <p>Weeks 5 to 8 can be swapped without breaking the logic of the plan, because both subjects rest on the same foundation. Recommendations:</p>
+  <ul>
+    <li><strong>Science first</strong> (as in this plan) when the group is doing well in math: it takes advantage of the statistics and probability just studied in week 5.</li>
+    <li><strong>Social Studies first</strong> when the group finds the numerical work harder: Social Studies relies mainly on reading and source analysis, just practiced in Language Arts, and it gives two more weeks of math before Science.</li>
+  </ul>
+  <p>To swap them, exchange the Block 2 column of weeks 5 and 6 with that of weeks 7 and 8; the Math sequence stays the same.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>Prepared by José M. Fernández, ABE/ASE Math Master Teacher · Materials: <a href="https://www.learnged.com" target="_blank" rel="noopener noreferrer">LearnGED</a></p>
+  <p>This document is licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener noreferrer">CC BY-NC-SA 4.0</a>. GED® is a registered trademark of the American Council on Education; this plan is not affiliated with or endorsed by GED Testing Service.</p>
+</footer>
+
+<script>
+  (function(){
+    var sem = document.querySelectorAll('details.semana');
+    document.getElementById('abrirTodo').addEventListener('click', function(){ sem.forEach(function(d){ d.open = true; }); });
+    document.getElementById('cerrarTodo').addEventListener('click', function(){ sem.forEach(function(d){ d.open = false; }); });
+    function abrirHash(){
+      var h = location.hash.slice(1); if(!h) return;
+      var el = document.getElementById(h);
+      if(el && el.tagName === 'DETAILS'){ el.open = true; el.scrollIntoView(); }
+    }
+    window.addEventListener('hashchange', abrirHash); abrirHash();
+    window.addEventListener('beforeprint', function(){ sem.forEach(function(d){ d.open = true; }); });
+    if(sem[0]) sem[0].open = true;
+  })();
+</script>
+</body>
+</html>
