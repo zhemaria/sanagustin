@@ -30,6 +30,9 @@
   header.portada p{margin:.2rem 0}
   header.portada h1{font-size:clamp(1.6rem,3.6vw,2.3rem);line-height:1.2;margin:.4rem 0 .6rem}
   .idioma a{color:#fff;font-weight:700}
+  .con-logo{display:flex;align-items:center;gap:22px}
+  .con-logo .logo{flex:0 0 auto}
+  @media (max-width:560px){.con-logo{flex-direction:column;align-items:flex-start}}
   .sobre{font-size:.95rem;letter-spacing:.04em;text-transform:uppercase;opacity:.95}
   main{max-width:1040px;margin:0 auto;padding:24px 20px 40px}
   section{background:var(--papel);border:1px solid var(--linea);border-radius:var(--radio);padding:22px 26px;margin:0 0 22px}
@@ -92,11 +95,14 @@
 <a class="saltar" href="#content">Skip to content</a>
 
 <header class="portada">
-  <div class="env">
+  <div class="env con-logo">
+    <img class="logo" src="logo-sta.png" width="96" height="96" alt="St. Augustine at Lewis University" />
+    <div>
     <p class="sobre">St. Augustine College · Adult Education</p>
     <h1>Intensive GED preparation course plan</h1>
     <p>10 weeks · Monday to Friday · 3 hours 30 minutes a day · LearnGED materials</p>
     <p class="idioma"><a href="plan-es.html" lang="es" hreflang="es">Versión en español</a></p>
+    </div>
   </div>
 </header>
 
