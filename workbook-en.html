@@ -36,6 +36,10 @@
   .tip{background:var(--math-c);border-radius:10px;padding:10px 14px;margin:.6rem 0 0}
   a{color:#1d4ed8}
   a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+  .atencion{background:#fff4d6;border:2px solid #b7791f;border-left-width:8px;border-radius:12px;padding:14px 20px;margin:0 0 18px;color:#3d2a00}
+  .atencion .at-tit{font-weight:800;font-size:1.12rem;margin:0 0 .3rem;color:#5C3900}
+  .atencion ul{margin:.3rem 0 0;padding-left:1.3rem}
+  .atencion li{margin:.2rem 0}
   .barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
   .barra button{font:inherit;font-size:.95rem;border:1px solid var(--math);background:#fff;color:var(--math);border-radius:8px;padding:6px 14px;cursor:pointer}
   .barra button:hover{background:var(--math-c)}
@@ -126,6 +130,18 @@
       <p class="tip">Every lesson is also available in Spanish. To see a lesson in the other language, use the LearnGED language button.</p>
     </section>
   </div>
+
+  <aside class="atencion" role="note" aria-labelledby="t-atencion">
+    <p class="at-tit" id="t-atencion"><span aria-hidden="true">⚠️</span> Important: how not to lose your checkmarks and notes</p>
+    <p>Your "Done" checkmarks and your notes are saved in the browser you use, not on the internet.</p>
+<ul>
+<li><strong>Always open the workbook from the website</strong> and save it as a bookmark or on your phone's home screen.</li>
+<li><strong>Always use the same device and the same browser.</strong> What you check on your phone does not appear on your computer, and the other way around.</li>
+<li><strong>Do not use a private or incognito window:</strong> everything is erased when you close it.</li>
+<li><strong>If you clear your browsing history or data,</strong> your checkmarks and notes are erased too.</li>
+<li>If you download the workbook to your computer, that copy keeps its own checkmarks, separate from the website.</li>
+</ul>
+  </aside>
 
   <div class="barra">
     <button type="button" id="abrir">Expand all</button>

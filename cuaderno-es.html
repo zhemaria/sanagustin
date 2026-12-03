@@ -36,6 +36,10 @@
   .tip{background:var(--math-c);border-radius:10px;padding:10px 14px;margin:.6rem 0 0}
   a{color:#1d4ed8}
   a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+  .atencion{background:#fff4d6;border:2px solid #b7791f;border-left-width:8px;border-radius:12px;padding:14px 20px;margin:0 0 18px;color:#3d2a00}
+  .atencion .at-tit{font-weight:800;font-size:1.12rem;margin:0 0 .3rem;color:#5C3900}
+  .atencion ul{margin:.3rem 0 0;padding-left:1.3rem}
+  .atencion li{margin:.2rem 0}
   .barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
   .barra button{font:inherit;font-size:.95rem;border:1px solid var(--math);background:#fff;color:var(--math);border-radius:8px;padding:6px 14px;cursor:pointer}
   .barra button:hover{background:var(--math-c)}
@@ -126,6 +130,18 @@
       <p class="tip">Todas las lecciones existen también en inglés. Si quiere ver una lección en el otro idioma, use el botón de idioma de LearnGED.</p>
     </section>
   </div>
+
+  <aside class="atencion" role="note" aria-labelledby="t-atencion">
+    <p class="at-tit" id="t-atencion"><span aria-hidden="true">⚠️</span> Importante: cómo no perder sus marcas y notas</p>
+    <p>Sus marcas de «Estudiado» y sus notas se guardan en el navegador que usa, no en internet.</p>
+<ul>
+<li><strong>Abra siempre el cuaderno desde la página web</strong> y guárdelo en favoritos o en la pantalla de inicio del teléfono.</li>
+<li><strong>Use siempre el mismo aparato y el mismo navegador.</strong> Lo que marque en el teléfono no aparece en la computadora, ni al revés.</li>
+<li><strong>No use la ventana privada o de incógnito:</strong> al cerrarla se borra todo.</li>
+<li><strong>Si borra el historial o los datos de navegación,</strong> también se borran sus marcas y notas.</li>
+<li>Si descarga el cuaderno a su computadora, esa copia guarda sus propias marcas, separadas de las de la página web.</li>
+</ul>
+  </aside>
 
   <div class="barra">
     <button type="button" id="abrir">Abrir todo</button>
