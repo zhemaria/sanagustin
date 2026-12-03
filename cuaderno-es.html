@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<!--
+  Cuaderno de trabajo · Curso intensivo de preparación para el GED · St. Augustine at Lewis University
+  José M. Fernández, ABE/ASE Math Master Teacher
+  CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cuaderno de trabajo · Curso intensivo de preparación para el GED</title>
+<meta name="author" content="José M. Fernández" />
+<meta name="license" content="CC BY-NC-SA 4.0" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<style>
+  :root{
+    --tinta:#1a1d24; --suave:#4a4f5a; --papel:#fff; --fondo:#f5f6f8; --linea:#d5d9e0;
+    --math:#1e3a8a; --math-c:#e8eefc; --lang:#7a1f2b; --lang-c:#fbeaec;
+    --sci:#166534; --sci-c:#e7f5ec; --soc:#5C3900; --soc-c:#fbf1e2; --ok:#166534; --radio:12px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:1.05rem;line-height:1.6;color:var(--tinta);background:var(--fondo)}
+  .saltar{position:absolute;left:-999px;top:0;background:var(--math);color:#fff;padding:8px 14px;z-index:10}
+  .saltar:focus{left:0}
+  header{background:var(--math);color:#fff;padding:26px 20px}
+  .env{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:22px}
+  .env img{flex:0 0 auto}
+  header p{margin:.15rem 0}
+  header h1{font-size:clamp(1.7rem,4vw,2.4rem);margin:.2rem 0;line-height:1.15}
+  .sobre{font-size:.92rem;letter-spacing:.04em;text-transform:uppercase}
+  header a{color:#fff;font-weight:700}
+  main{max-width:1000px;margin:0 auto;padding:22px 20px 36px}
+  section.caja{background:var(--papel);border:1px solid var(--linea);border-radius:var(--radio);padding:18px 24px;margin:0 0 18px}
+  section.caja h2{font-size:1.3rem;margin:0 0 .5rem;color:var(--math)}
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .tip{background:var(--math-c);border-radius:10px;padding:10px 14px;margin:.6rem 0 0}
+  a{color:#1d4ed8}
+  a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+  .barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+  .barra button{font:inherit;font-size:.95rem;border:1px solid var(--math);background:#fff;color:var(--math);border-radius:8px;padding:6px 14px;cursor:pointer}
+  .barra button:hover{background:var(--math-c)}
+  .barra .ir{margin-left:auto}
+  .barra .ir a{display:inline-block;min-width:1.9em;text-align:center}
+  .aviso{display:none;width:100%;background:#fff8e6;border:1px solid #e7c873;border-radius:8px;padding:8px 12px}
+  .aviso.ver{display:block}
+  details.semana{border:1px solid var(--linea);border-radius:var(--radio);margin:0 0 12px;background:#fff;scroll-margin-top:10px}
+  details.semana summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:var(--radio);font-weight:700}
+  details.semana summary::-webkit-details-marker{display:none}
+  details[open] summary{border-radius:var(--radio) var(--radio) 0 0}
+  .num{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff}
+  .stit{flex:1}
+  .prog{font-weight:600;font-size:.9rem;color:var(--suave);white-space:nowrap}
+  .prog.lleno{color:var(--ok)}
+  .chev{transition:transform .2s} details[open] .chev{transform:rotate(180deg)}
+  details.lang summary{background:var(--lang-c)} details.lang .num{background:var(--lang)}
+  details.sci summary{background:var(--sci-c)} details.sci .num{background:var(--sci)}
+  details.soc summary{background:var(--soc-c)} details.soc .num{background:var(--soc)}
+  details.math summary{background:var(--math-c)} details.math .num{background:var(--math)}
+  .cuerpo{padding:4px 18px 16px}
+  .intro{margin:.6rem 0 .8rem}
+  .dia{border-top:1px solid var(--linea);padding:10px 0;scroll-margin-top:10px}
+  .dia h3{margin:.2rem 0 .5rem;font-size:1.08rem}
+  .bloques{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .bloque{border-radius:10px;padding:8px 12px;border-left:5px solid}
+  .bloque h4{margin:0 0 .3rem;font-size:.95rem;text-transform:uppercase;letter-spacing:.03em}
+  .b-math{background:var(--math-c);border-color:var(--math)} .b-math h4{color:var(--math)}
+  .b-lang{background:var(--lang-c);border-color:var(--lang)} .b-lang h4{color:var(--lang)}
+  .b-sci{background:var(--sci-c);border-color:var(--sci)} .b-sci h4{color:var(--sci)}
+  .b-soc{background:var(--soc-c);border-color:var(--soc)} .b-soc h4{color:var(--soc)}
+  .bloque ul{list-style:none;margin:0;padding:0}
+  .bloque li{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:5px 0}
+  .bloque li + li{border-top:1px dashed rgba(0,0,0,.15)}
+  .marca{flex:0 0 auto;font-size:.88rem;color:var(--suave);white-space:nowrap;display:flex;align-items:center;gap:4px}
+  .marca input{width:20px;height:20px;accent-color:var(--ok);cursor:pointer;margin:0}
+  .marca label{cursor:pointer}
+  li.hecho .txt{opacity:.75}
+  li.hecho .marca{color:var(--ok);font-weight:700}
+  .aclara{color:var(--suave)}
+  .notas{margin-top:12px}
+  .notas label{display:block;font-weight:700;margin-bottom:4px}
+  .notas textarea{width:100%;font:inherit;font-size:1rem;border:1px solid var(--linea);border-radius:8px;padding:8px 10px;resize:vertical}
+  footer{max-width:1000px;margin:0 auto;padding:0 20px 36px;color:var(--suave);font-size:.9rem}
+  @media (max-width:720px){.dos,.bloques{grid-template-columns:1fr}.env{flex-direction:column;align-items:flex-start}.barra .ir{margin-left:0}}
+  @media print{
+    body{background:#fff}.saltar,.barra{display:none}
+    header{background:#fff;color:#000;border-bottom:3px solid #000} header a{color:#000}
+    details.semana,.dia{break-inside:avoid-page}
+    a{color:#000}
+  }
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header>
+  <div class="env">
+    <img src="logo-sta.png" width="90" height="90" alt="St. Augustine at Lewis University" />
+    <div>
+      <p class="sobre">St. Augustine at Lewis University</p>
+      <h1>Cuaderno de trabajo</h1>
+      <p>Curso intensivo de preparación para el GED · 10 semanas</p>
+      <p><a href="workbook-en.html" lang="en" hreflang="en">English version</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+  <div class="dos">
+    <section class="caja" aria-labelledby="t-como">
+      <h2 id="t-como">Cómo usar este cuaderno</h2>
+      <p>Este cuaderno es su bitácora de estudio. Tiene, semana por semana y día por día, lo que se estudia en clase y el enlace directo a cada lección de LearnGED.</p>
+<ul>
+<li><strong>Cada día hay dos bloques:</strong> primero Matemáticas y después la otra materia de esas semanas. En las semanas 9 y 10 los dos bloques son de Matemáticas.</li>
+<li><strong>Marque «Estudiado»</strong> cuando termine una lección. Así verá cuánto lleva de cada semana.</li>
+<li><strong>Escriba sus notas</strong> al final de cada semana: dudas, palabras nuevas o lo que quiera repasar.</li>
+<li>Las marcas y las notas se guardan <strong>solo en este dispositivo y en este navegador</strong>. Si cambia de teléfono o de computadora, no aparecerán allí.</li>
+</ul>
+    </section>
+    <section class="caja" aria-labelledby="t-falta">
+      <h2 id="t-falta">Si un día no puede venir a clase</h2>
+      <ol>
+<li>Busque en este cuaderno la semana y el día que faltó.</li>
+<li>Abra las lecciones de ese día y estúdielas en orden: primero Matemáticas y después la otra materia.</li>
+<li>Haga la práctica de cada lección. Si se equivoca, la lección le da una pista y luego la solución.</li>
+<li>Anote sus dudas en «Mis notas de la semana» y pregúntelas en la clase siguiente.</li>
+</ol>
+      <p class="tip">Todas las lecciones existen también en inglés. Si quiere ver una lección en el otro idioma, use el botón de idioma de LearnGED.</p>
+    </section>
+  </div>
+
+  <div class="barra">
+    <button type="button" id="abrir">Abrir todo</button>
+    <button type="button" id="cerrar">Cerrar todo</button>
+    <button type="button" id="imprimir">Imprimir</button>
+    <button type="button" id="borrar">Borrar mis marcas</button>
+    <nav class="ir" aria-label="Ir a la semana:"><strong>Ir a la semana:</strong> <a href="#semana-1">1</a> · <a href="#semana-2">2</a> · <a href="#semana-3">3</a> · <a href="#semana-4">4</a> · <a href="#semana-5">5</a> · <a href="#semana-6">6</a> · <a href="#semana-7">7</a> · <a href="#semana-8">8</a> · <a href="#semana-9">9</a> · <a href="#semana-10">10</a></nav>
+    <p class="aviso" id="aviso" role="status">¿Seguro que quiere borrar todas sus marcas y notas de este cuaderno? Pulse otra vez para confirmar.</p>
+  </div>
+
+<details class="semana lang" id="semana-1" data-sem="1">
+  <summary><span class="num" aria-hidden="true">1</span><span class="stit">Semana 1 · Bases numéricas · Comprender lo que se lee</span><span class="prog" aria-live="polite"></span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p class="intro">Empezamos por lo que más se usa en las cuatro pruebas: operar con números enteros y decimales y encontrar la idea principal de un texto. El primer día hará dos pruebas de ubicación; no se preocupe por la nota: sirven para saber desde dónde parte.</p>
+    
+    <article class="dia" id="semana-1-dia-1">
+      <h3>Día 1</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/ubicacion/matematicas.html" target="_blank" rel="noopener noreferrer">Prueba de ubicación de matemáticas</a></span><span class="marca"><input type="checkbox" id="s1d1a-1" data-k="s1d1a-1" /> <label for="s1d1a-1">Estudiado</label></span></li><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-1/leccion-1-1.html" target="_blank" rel="noopener noreferrer">N1 · 1.1 Valor posicional y números enteros</a></span><span class="marca"><input type="checkbox" id="s1d1a-2" data-k="s1d1a-2" /> <label for="s1d1a-2">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>Artes del lenguaje</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-1/bienvenida.html" target="_blank" rel="noopener noreferrer">Bienvenida: qué es el GED y cómo se estudia</a></span><span class="marca"><input type="checkbox" id="s1d1b-1" data-k="s1d1b-1" /> <label for="s1d1b-1">Estudiado</label></span></li><li><span class="txt"><a href="https://www.learnged.com/es/ubicacion/lectura-y-escritura.html" target="_blank" rel="noopener noreferrer">Prueba de ubicación de lectura y escritura</a></span><span class="marca"><input type="checkbox" id="s1d1b-2" data-k="s1d1b-2" /> <label for="s1d1b-2">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-1-dia-2">
+      <h3>Día 2</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-1/leccion-1-3.html" target="_blank" rel="noopener noreferrer">N1 · 1.3 Suma y resta en problemas verbales</a></span><span class="marca"><input type="checkbox" id="s1d2a-1" data-k="s1d2a-1" /> <label for="s1d2a-1">Estudiado</label></span></li><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-1/leccion-2-3.html" target="_blank" rel="noopener noreferrer">N1 · 2.3 Multiplicación y división en problemas verbales</a></span><span class="marca"><input type="checkbox" id="s1d2a-2" data-k="s1d2a-2" /> <label for="s1d2a-2">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>Artes del lenguaje</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-2/leccion-4-1.html" target="_blank" rel="noopener noreferrer">N2 · 4.1 Idea principal en varios párrafos y detalles de apoyo</a></span><span class="marca"><input type="checkbox" id="s1d2b-1" data-k="s1d2b-1" /> <label for="s1d2b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-1-dia-3">
+      <h3>Día 3</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-1/leccion-3-1.html" target="_blank" rel="noopener noreferrer">N1 · 3.1 Decimales: leer, escribir, comparar y redondear</a></span><span class="marca"><input type="checkbox" id="s1d3a-1" data-k="s1d3a-1" /> <label for="s1d3a-1">Estudiado</label></span></li><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-1/leccion-3-2.html" target="_blank" rel="noopener noreferrer">N1 · 3.2 Operaciones con decimales</a></span><span class="marca"><input type="checkbox" id="s1d3a-2" data-k="s1d3a-2" /> <label for="s1d3a-2">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>Artes del lenguaje</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-3/leccion-3-1.html" target="_blank" rel="noopener noreferrer">N3 · 3.1 Tema central, ideas principales y resumen objetivo</a></span><span class="marca"><input type="checkbox" id="s1d3b-1" data-k="s1d3b-1" /> <label for="s1d3b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-1-dia-4">
+      <h3>Día 4</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-1/leccion-3-3.html" target="_blank" rel="noopener noreferrer">N1 · 3.3 Decimales en contexto y formas equivalentes</a></span><span class="marca"><input type="checkbox" id="s1d4a-1" data-k="s1d4a-1" /> <label for="s1d4a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>Artes del lenguaje</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-3/leccion-3-2.html" target="_blank" rel="noopener noreferrer">N3 · 3.2 Citar detalles: lo explícito y lo inferido</a></span><span class="marca"><input type="checkbox" id="s1d4b-1" data-k="s1d4b-1" /> <label for="s1d4b-1">Estudiado</label></span></li><li><span class="txt"><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-3/leccion-3-3.html" target="_blank" rel="noopener noreferrer">N3 · 3.3 Hacer inferencias con evidencia del texto</a></span><span class="marca"><input type="checkbox" id="s1d4b-2" data-k="s1d4b-2" /> <label for="s1d4b-2">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-1-dia-5">
+      <h3>Día 5</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-1/leccion-4-1.html" target="_blank" rel="noopener noreferrer">N1 · 4.1 Fracciones equivalentes: simplificar y comparar</a></span><span class="marca"><input type="checkbox" id="s1d5a-1" data-k="s1d5a-1" /> <label for="s1d5a-1">Estudiado</label></span></li><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-1/leccion-4-1-mcd-mcm.html" target="_blank" rel="noopener noreferrer">N1 · 4.1 (complemento) Factores, múltiplos, MCD y MCM</a></span><span class="marca"><input type="checkbox" id="s1d5a-2" data-k="s1d5a-2" /> <label for="s1d5a-2">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>Artes del lenguaje</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-2/leccion-5-2.html" target="_blank" rel="noopener noreferrer">N2 · 5.2 Vocabulario por contexto: pistas, afijos y raíces</a></span><span class="marca"><input type="checkbox" id="s1d5b-1" data-k="s1d5b-1" /> <label for="s1d5b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <div class="notas"><label for="notas-1">Mis notas de la semana</label><textarea id="notas-1" data-n="notas-1" rows="4" placeholder="Escriba aquí dudas, palabras nuevas o lo que quiera repasar."></textarea></div>
+  </div>
+</details>
+<details class="semana lang" id="semana-2" data-sem="2">
+  <summary><span class="num" aria-hidden="true">2</span><span class="stit">Semana 2 · Fracciones y enteros · Estructura y argumento</span><span class="prog" aria-live="polite"></span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p class="intro">Fracciones y números con signo, la puerta del álgebra. En lectura aprenderá a ver cómo está organizado un texto y qué defiende su autor.</p>
+    
+    <article class="dia" id="semana-2-dia-1">
+      <h3>Día 1</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-1/leccion-4-2.html" target="_blank" rel="noopener noreferrer">N1 · 4.2 Suma y resta de fracciones</a></span><span class="marca"><input type="checkbox" id="s2d1a-1" data-k="s2d1a-1" /> <label for="s2d1a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>Artes del lenguaje</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-3/leccion-4-1.html" target="_blank" rel="noopener noreferrer">N3 · 4.1 Estructuras del texto: cronología, comparación y causa-efecto</a></span><span class="marca"><input type="checkbox" id="s2d1b-1" data-k="s2d1b-1" /> <label for="s2d1b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-2-dia-2">
+      <h3>Día 2</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-1/leccion-4-3.html" target="_blank" rel="noopener noreferrer">N1 · 4.3 Multiplicación y división de fracciones</a></span><span class="marca"><input type="checkbox" id="s2d2a-1" data-k="s2d2a-1" /> <label for="s2d2a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>Artes del lenguaje</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-2/leccion-4-2.html" target="_blank" rel="noopener noreferrer">N2 · 4.2 Estructura de la historia y propósito del autor</a></span><span class="marca"><input type="checkbox" id="s2d2b-1" data-k="s2d2b-1" /> <label for="s2d2b-1">Estudiado</label></span></li><li><span class="txt"><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-4/leccion-4-3.html" target="_blank" rel="noopener noreferrer">N4 · 4.3 Punto de vista y técnicas de persuasión</a></span><span class="marca"><input type="checkbox" id="s2d2b-2" data-k="s2d2b-2" /> <label for="s2d2b-2">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-2-dia-3">
+      <h3>Día 3</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-1/leccion-4-4.html" target="_blank" rel="noopener noreferrer">N1 · 4.4 Operaciones con números mixtos</a></span><span class="marca"><input type="checkbox" id="s2d3a-1" data-k="s2d3a-1" /> <label for="s2d3a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>Artes del lenguaje</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-3/leccion-5-1.html" target="_blank" rel="noopener noreferrer">N3 · 5.1 Razones y evidencias del autor</a></span><span class="marca"><input type="checkbox" id="s2d3b-1" data-k="s2d3b-1" /> <label for="s2d3b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-2-dia-4">
+      <h3>Día 4</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-1-1.html" target="_blank" rel="noopener noreferrer">N2 · 1.1 La recta numérica, el valor absoluto y los opuestos</a></span><span class="marca"><input type="checkbox" id="s2d4a-1" data-k="s2d4a-1" /> <label for="s2d4a-1">Estudiado</label></span></li><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-1-2.html" target="_blank" rel="noopener noreferrer">N2 · 1.2 Suma y resta de enteros con signo</a></span><span class="marca"><input type="checkbox" id="s2d4a-2" data-k="s2d4a-2" /> <label for="s2d4a-2">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>Artes del lenguaje</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-4/leccion-5-1.html" target="_blank" rel="noopener noreferrer">N4 · 5.1 Validez, relevancia y suficiencia de un argumento</a></span><span class="marca"><input type="checkbox" id="s2d4b-1" data-k="s2d4b-1" /> <label for="s2d4b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-2-dia-5">
+      <h3>Día 5</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-1-3.html" target="_blank" rel="noopener noreferrer">N2 · 1.3 Multiplicación y división de enteros; aplicaciones</a></span><span class="marca"><input type="checkbox" id="s2d5a-1" data-k="s2d5a-1" /> <label for="s2d5a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>Artes del lenguaje</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-3/leccion-5-2.html" target="_blank" rel="noopener noreferrer">N3 · 5.2 Integrar información de dos textos</a></span><span class="marca"><input type="checkbox" id="s2d5b-1" data-k="s2d5b-1" /> <label for="s2d5b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <div class="notas"><label for="notas-2">Mis notas de la semana</label><textarea id="notas-2" data-n="notas-2" rows="4" placeholder="Escriba aquí dudas, palabras nuevas o lo que quiera repasar."></textarea></div>
+  </div>
+</details>
+<details class="semana lang" id="semana-3" data-sem="3">
+  <summary><span class="num" aria-hidden="true">3</span><span class="stit">Semana 3 · Potencias, proporciones y porcentajes · Convenciones del idioma</span><span class="prog" aria-live="polite"></span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p class="intro">Potencias, razones, proporciones y porcentajes: los verá otra vez en Ciencias y en Estudios sociales. En lenguaje, los errores de redacción que el examen le pedirá corregir.</p>
+    
+    <article class="dia" id="semana-3-dia-1">
+      <h3>Día 1</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-2-2.html" target="_blank" rel="noopener noreferrer">N2 · 2.2 Exponentes enteros positivos y potencias de base 10</a></span><span class="marca"><input type="checkbox" id="s3d1a-1" data-k="s3d1a-1" /> <label for="s3d1a-1">Estudiado</label></span></li><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-2-3.html" target="_blank" rel="noopener noreferrer">N2 · 2.3 Raíces cuadradas de cuadrados perfectos</a></span><span class="marca"><input type="checkbox" id="s3d1a-2" data-k="s3d1a-2" /> <label for="s3d1a-2">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>Artes del lenguaje</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-3/leccion-1-3.html" target="_blank" rel="noopener noreferrer">N3 · 1.3 Corregir fragmentos y oraciones corridas</a></span><span class="marca"><input type="checkbox" id="s3d1b-1" data-k="s3d1b-1" /> <label for="s3d1b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-3-dia-2">
+      <h3>Día 2</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-3-1.html" target="_blank" rel="noopener noreferrer">N2 · 3.1 Orden de operaciones: repaso y paréntesis anidados</a></span><span class="marca"><input type="checkbox" id="s3d2a-1" data-k="s3d2a-1" /> <label for="s3d2a-1">Estudiado</label></span></li><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-3-2.html" target="_blank" rel="noopener noreferrer">N2 · 3.2 PEMDAS con potencias, raíces, fracciones y signos</a></span><span class="marca"><input type="checkbox" id="s3d2a-2" data-k="s3d2a-2" /> <label for="s3d2a-2">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>Artes del lenguaje</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-3/leccion-1-1.html" target="_blank" rel="noopener noreferrer">N3 · 1.1 Pronombres relativos y conjunciones subordinantes</a></span><span class="marca"><input type="checkbox" id="s3d2b-1" data-k="s3d2b-1" /> <label for="s3d2b-1">Estudiado</label></span></li><li><span class="txt"><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-1/leccion-3-2.html" target="_blank" rel="noopener noreferrer">N1 · 3.2 La regla de oro: la concordancia</a></span><span class="marca"><input type="checkbox" id="s3d2b-2" data-k="s3d2b-2" /> <label for="s3d2b-2">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-3-dia-3">
+      <h3>Día 3</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-4-1.html" target="_blank" rel="noopener noreferrer">N2 · 4.1 Razones y tasas unitarias</a></span><span class="marca"><input type="checkbox" id="s3d3a-1" data-k="s3d3a-1" /> <label for="s3d3a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>Artes del lenguaje</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-4/leccion-1-2.html" target="_blank" rel="noopener noreferrer">N4 · 1.2 Estructura paralela y control de las convenciones</a></span><span class="marca"><input type="checkbox" id="s3d3b-1" data-k="s3d3b-1" /> <label for="s3d3b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-3-dia-4">
+      <h3>Día 4</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-4-2.html" target="_blank" rel="noopener noreferrer">N2 · 4.2 Proporciones directas: regla de tres y resolver proporciones</a></span><span class="marca"><input type="checkbox" id="s3d4a-1" data-k="s3d4a-1" /> <label for="s3d4a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>Artes del lenguaje</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-3/leccion-2-1.html" target="_blank" rel="noopener noreferrer">N3 · 2.1 Comillas, cursiva, dos puntos y punto y coma</a></span><span class="marca"><input type="checkbox" id="s3d4b-1" data-k="s3d4b-1" /> <label for="s3d4b-1">Estudiado</label></span></li><li><span class="txt"><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-2/leccion-3-2.html" target="_blank" rel="noopener noreferrer">N2 · 3.2 La tilde y la ortografía convencional</a></span><span class="marca"><input type="checkbox" id="s3d4b-2" data-k="s3d4b-2" /> <label for="s3d4b-2">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-3-dia-5">
+      <h3>Día 5</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-5-1.html" target="_blank" rel="noopener noreferrer">N2 · 5.1 El porcentaje: conversiones y los tres casos fundamentales</a></span><span class="marca"><input type="checkbox" id="s3d5a-1" data-k="s3d5a-1" /> <label for="s3d5a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>Artes del lenguaje</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-4/leccion-8-2.html" target="_blank" rel="noopener noreferrer">N4 · 8.2 Estrategias y formatos de preguntas del GED</a></span><span class="marca"><input type="checkbox" id="s3d5b-1" data-k="s3d5b-1" /> <label for="s3d5b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <div class="notas"><label for="notas-3">Mis notas de la semana</label><textarea id="notas-3" data-n="notas-3" rows="4" placeholder="Escriba aquí dudas, palabras nuevas o lo que quiera repasar."></textarea></div>
+  </div>
+</details>
+<details class="semana lang" id="semana-4" data-sem="4">
+  <summary><span class="num" aria-hidden="true">4</span><span class="stit">Semana 4 · Porcentajes aplicados y medidas · Respuesta extendida</span><span class="prog" aria-live="polite"></span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p class="intro">Porcentajes de la vida diaria y medidas. En lenguaje, la respuesta extendida y su primer examen de práctica.</p>
+    
+    <article class="dia" id="semana-4-dia-1">
+      <h3>Día 1</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-5-2.html" target="_blank" rel="noopener noreferrer">N2 · 5.2 Cambio porcentual: aumento y disminución</a></span><span class="marca"><input type="checkbox" id="s4d1a-1" data-k="s4d1a-1" /> <label for="s4d1a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>Artes del lenguaje</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-3/leccion-7-1.html" target="_blank" rel="noopener noreferrer">N3 · 7.1 Texto argumentado: tesis, razones con hechos y transiciones</a></span><span class="marca"><input type="checkbox" id="s4d1b-1" data-k="s4d1b-1" /> <label for="s4d1b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-4-dia-2">
+      <h3>Día 2</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-5-3.html" target="_blank" rel="noopener noreferrer">N2 · 5.3 Descuento, impuesto, propina y aplicaciones mixtas</a></span><span class="marca"><input type="checkbox" id="s4d2a-1" data-k="s4d2a-1" /> <label for="s4d2a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>Artes del lenguaje</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/artes-del-lenguaje/nivel-4/leccion-7-1.html" target="_blank" rel="noopener noreferrer">N4 · 7.1 Ensayo argumentativo: afirmación, contrargumento y refutación</a></span><span class="marca"><input type="checkbox" id="s4d2b-1" data-k="s4d2b-1" /> <label for="s4d2b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-4-dia-3">
+      <h3>Día 3</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-6-1.html" target="_blank" rel="noopener noreferrer">N2 · 6.1 Interés simple: la fórmula I = P × r × t</a></span><span class="marca"><input type="checkbox" id="s4d3a-1" data-k="s4d3a-1" /> <label for="s4d3a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>Artes del lenguaje</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/artes-del-lenguaje/evaluador.html" target="_blank" rel="noopener noreferrer">Respuesta extendida guiada con el evaluador</a></span><span class="marca"><input type="checkbox" id="s4d3b-1" data-k="s4d3b-1" /> <label for="s4d3b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-4-dia-4">
+      <h3>Día 4</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-1/leccion-6-1.html" target="_blank" rel="noopener noreferrer">N1 · 6.1 Sistema inglés: longitud, peso y capacidad</a></span><span class="marca"><input type="checkbox" id="s4d4a-1" data-k="s4d4a-1" /> <label for="s4d4a-1">Estudiado</label></span></li><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-6-3.html" target="_blank" rel="noopener noreferrer">N2 · 6.3 Conversiones entre el sistema inglés y el métrico</a></span><span class="marca"><input type="checkbox" id="s4d4a-2" data-k="s4d4a-2" /> <label for="s4d4a-2">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>Artes del lenguaje</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/artes-del-lenguaje/examen.html" target="_blank" rel="noopener noreferrer">Examen de práctica de Artes del lenguaje (parte 1)</a></span><span class="marca"><input type="checkbox" id="s4d4b-1" data-k="s4d4b-1" /> <label for="s4d4b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-4-dia-5">
+      <h3>Día 5</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt">Repaso y evaluación de las semanas 1 a 4</span><span class="marca"><input type="checkbox" id="s4d5a-1" data-k="s4d5a-1" /> <label for="s4d5a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>Artes del lenguaje</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/artes-del-lenguaje/examen.html" target="_blank" rel="noopener noreferrer">Examen de práctica de Artes del lenguaje (parte 2)</a></span><span class="marca"><input type="checkbox" id="s4d5b-1" data-k="s4d5b-1" /> <label for="s4d5b-1">Estudiado</label></span></li><li><span class="txt">Plan personal de repaso</span><span class="marca"><input type="checkbox" id="s4d5b-2" data-k="s4d5b-2" /> <label for="s4d5b-2">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <div class="notas"><label for="notas-4">Mis notas de la semana</label><textarea id="notas-4" data-n="notas-4" rows="4" placeholder="Escriba aquí dudas, palabras nuevas o lo que quiera repasar."></textarea></div>
+  </div>
+</details>
+<details class="semana sci" id="semana-5" data-sem="5">
+  <summary><span class="num" aria-hidden="true">5</span><span class="stit">Semana 5 · Datos, estadística y probabilidad · Prácticas científicas</span><span class="prog" aria-live="polite"></span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p class="intro">Tablas, gráficas, promedios y probabilidad: justo lo que necesitará en la clase de Ciencias de esta misma semana.</p>
+    
+    <article class="dia" id="semana-5-dia-1">
+      <h3>Día 1</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-1/leccion-8-1.html" target="_blank" rel="noopener noreferrer">N1 · 8.1 Leer e interpretar tablas de datos</a></span><span class="marca"><input type="checkbox" id="s5d1a-1" data-k="s5d1a-1" /> <label for="s5d1a-1">Estudiado</label></span></li><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-1/leccion-8-2.html" target="_blank" rel="noopener noreferrer">N1 · 8.2 Gráficas de barras y de líneas</a></span><span class="marca"><input type="checkbox" id="s5d1a-2" data-k="s5d1a-2" /> <label for="s5d1a-2">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-sci"><h4>Ciencias</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/ciencias/leccion-1-1.html" target="_blank" rel="noopener noreferrer">1.1 Del fenómeno a la hipótesis: la anatomía de una investigación</a></span><span class="marca"><input type="checkbox" id="s5d1b-1" data-k="s5d1b-1" /> <label for="s5d1b-1">Estudiado</label></span></li><li><span class="txt"><a href="https://www.learnged.com/es/ciencias/leccion-1-2.html" target="_blank" rel="noopener noreferrer">1.2 Variables, grupos de control y fuentes de error</a></span><span class="marca"><input type="checkbox" id="s5d1b-2" data-k="s5d1b-2" /> <label for="s5d1b-2">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-5-dia-2">
+      <h3>Día 2</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-8-1.html" target="_blank" rel="noopener noreferrer">N2 · 8.1 Media, mediana, moda, rango y media ponderada</a></span><span class="marca"><input type="checkbox" id="s5d2a-1" data-k="s5d2a-1" /> <label for="s5d2a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-sci"><h4>Ciencias</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/ciencias/leccion-2-2.html" target="_blank" rel="noopener noreferrer">2.2 De la tabla a la gráfica y de la gráfica al texto</a></span><span class="marca"><input type="checkbox" id="s5d2b-1" data-k="s5d2b-1" /> <label for="s5d2b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-5-dia-3">
+      <h3>Día 3</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-8-2.html" target="_blank" rel="noopener noreferrer">N2 · 8.2 Gráficos circulares: leer, interpretar y construir</a></span><span class="marca"><input type="checkbox" id="s5d3a-1" data-k="s5d3a-1" /> <label for="s5d3a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-sci"><h4>Ciencias</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/ciencias/leccion-2-3.html" target="_blank" rel="noopener noreferrer">2.3 Estadística y probabilidad de datos experimentales</a></span><span class="marca"><input type="checkbox" id="s5d3b-1" data-k="s5d3b-1" /> <label for="s5d3b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-5-dia-4">
+      <h3>Día 4</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-8-3.html" target="_blank" rel="noopener noreferrer">N2 · 8.3 Probabilidad simple</a></span><span class="marca"><input type="checkbox" id="s5d4a-1" data-k="s5d4a-1" /> <label for="s5d4a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-sci"><h4>Ciencias</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/ciencias/leccion-3-3.html" target="_blank" rel="noopener noreferrer">3.3 Sistemas del cuerpo humano, homeostasis y salud</a></span><span class="marca"><input type="checkbox" id="s5d4b-1" data-k="s5d4b-1" /> <label for="s5d4b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-5-dia-5">
+      <h3>Día 5</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-3/leccion-2-1.html" target="_blank" rel="noopener noreferrer">N3 · 2.1 Conversión decimal ↔ científica y órdenes de magnitud</a></span><span class="marca"><input type="checkbox" id="s5d5a-1" data-k="s5d5a-1" /> <label for="s5d5a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-sci"><h4>Ciencias</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/ciencias/leccion-4-2.html" target="_blank" rel="noopener noreferrer">4.2 Meiosis, cuadros de Punnett y probabilidad genética</a></span><span class="marca"><input type="checkbox" id="s5d5b-1" data-k="s5d5b-1" /> <label for="s5d5b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <div class="notas"><label for="notas-5">Mis notas de la semana</label><textarea id="notas-5" data-n="notas-5" rows="4" placeholder="Escriba aquí dudas, palabras nuevas o lo que quiera repasar."></textarea></div>
+  </div>
+</details>
+<details class="semana sci" id="semana-6" data-sem="6">
+  <summary><span class="num" aria-hidden="true">6</span><span class="stit">Semana 6 · Ecuaciones y fórmulas · Contenidos de ciencias</span><span class="prog" aria-live="polite"></span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p class="intro">Ecuaciones y fórmulas, que le permitirán calcular densidad, velocidad o energía en Ciencias. La semana termina con el examen de práctica de Ciencias.</p>
+    
+    <article class="dia" id="semana-6-dia-1">
+      <h3>Día 1</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-3/leccion-4-1.html" target="_blank" rel="noopener noreferrer">N3 · 4.1 Variables, expresiones algebraicas y traducción</a></span><span class="marca"><input type="checkbox" id="s6d1a-1" data-k="s6d1a-1" /> <label for="s6d1a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-sci"><h4>Ciencias</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/ciencias/leccion-4-3.html" target="_blank" rel="noopener noreferrer">4.3 Selección natural, evidencia evolutiva y ecosistemas</a></span><span class="marca"><input type="checkbox" id="s6d1b-1" data-k="s6d1b-1" /> <label for="s6d1b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-6-dia-2">
+      <h3>Día 2</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-3/leccion-4-2.html" target="_blank" rel="noopener noreferrer">N3 · 4.2 Resolver ecuaciones lineales: propiedades de igualdad y variables en ambos lados</a></span><span class="marca"><input type="checkbox" id="s6d2a-1" data-k="s6d2a-1" /> <label for="s6d2a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-sci"><h4>Ciencias</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/ciencias/leccion-5-2.html" target="_blank" rel="noopener noreferrer">5.2 Estados de la materia, densidad y disoluciones</a></span><span class="marca"><input type="checkbox" id="s6d2b-1" data-k="s6d2b-1" /> <label for="s6d2b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-6-dia-3">
+      <h3>Día 3</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-3/leccion-4-3.html" target="_blank" rel="noopener noreferrer">N3 · 4.3 Ecuaciones con coeficientes fraccionarios, decimales y casos especiales</a></span><span class="marca"><input type="checkbox" id="s6d3a-1" data-k="s6d3a-1" /> <label for="s6d3a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-sci"><h4>Ciencias</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/ciencias/leccion-6-2.html" target="_blank" rel="noopener noreferrer">6.2 Trabajo, energía y conservación</a></span><span class="marca"><input type="checkbox" id="s6d3b-1" data-k="s6d3b-1" /> <label for="s6d3b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-6-dia-4">
+      <h3>Día 4</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-3/leccion-5-1.html" target="_blank" rel="noopener noreferrer">N3 · 5.1 Resolver inecuaciones lineales y graficar en la recta numérica</a></span><span class="marca"><input type="checkbox" id="s6d4a-1" data-k="s6d4a-1" /> <label for="s6d4a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-sci"><h4>Ciencias</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/ciencias/leccion-7-2.html" target="_blank" rel="noopener noreferrer">7.2 La atmósfera, el tiempo y el clima</a></span><span class="marca"><input type="checkbox" id="s6d4b-1" data-k="s6d4b-1" /> <label for="s6d4b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-6-dia-5">
+      <h3>Día 5</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-3/leccion-5-3.html" target="_blank" rel="noopener noreferrer">N3 · 5.3 Despeje de fórmulas literales y estrategia general de resolución</a></span><span class="marca"><input type="checkbox" id="s6d5a-1" data-k="s6d5a-1" /> <label for="s6d5a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-sci"><h4>Ciencias</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/ciencias/examen.html" target="_blank" rel="noopener noreferrer">Examen de práctica de Ciencias</a></span><span class="marca"><input type="checkbox" id="s6d5b-1" data-k="s6d5b-1" /> <label for="s6d5b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <div class="notas"><label for="notas-6">Mis notas de la semana</label><textarea id="notas-6" data-n="notas-6" rows="4" placeholder="Escriba aquí dudas, palabras nuevas o lo que quiera repasar."></textarea></div>
+  </div>
+</details>
+<details class="semana soc" id="semana-7" data-sem="7">
+  <summary><span class="num" aria-hidden="true">7</span><span class="stit">Semana 7 · Geometría plana · Fuentes y gobierno</span><span class="prog" aria-live="polite"></span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p class="intro">Geometría: perímetro, área, círculo, teorema de Pitágoras y volumen. En Estudios sociales leerá documentos reales y estudiará la Declaración de Independencia y la Constitución.</p>
+    
+    <article class="dia" id="semana-7-dia-1">
+      <h3>Día 1</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-1/leccion-7-2.html" target="_blank" rel="noopener noreferrer">N1 · 7.2 Perímetro de polígonos</a></span><span class="marca"><input type="checkbox" id="s7d1a-1" data-k="s7d1a-1" /> <label for="s7d1a-1">Estudiado</label></span></li><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-1/leccion-7-3.html" target="_blank" rel="noopener noreferrer">N1 · 7.3 Área de rectángulos y triángulos</a></span><span class="marca"><input type="checkbox" id="s7d1a-2" data-k="s7d1a-2" /> <label for="s7d1a-2">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-soc"><h4>Estudios sociales</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/estudios-sociales/leccion-1-2.html" target="_blank" rel="noopener noreferrer">1.2 Fuentes primarias y secundarias: origen, propósito y contexto</a></span><span class="marca"><input type="checkbox" id="s7d1b-1" data-k="s7d1b-1" /> <label for="s7d1b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-7-dia-2">
+      <h3>Día 2</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-7-1.html" target="_blank" rel="noopener noreferrer">N2 · 7.1 Área de figuras compuestas</a></span><span class="marca"><input type="checkbox" id="s7d2a-1" data-k="s7d2a-1" /> <label for="s7d2a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-soc"><h4>Estudios sociales</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/estudios-sociales/leccion-1-3.html" target="_blank" rel="noopener noreferrer">1.3 Sesgo, punto de vista y lenguaje persuasivo</a></span><span class="marca"><input type="checkbox" id="s7d2b-1" data-k="s7d2b-1" /> <label for="s7d2b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-7-dia-3">
+      <h3>Día 3</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-7-2.html" target="_blank" rel="noopener noreferrer">N2 · 7.2 Circunferencia del círculo</a></span><span class="marca"><input type="checkbox" id="s7d3a-1" data-k="s7d3a-1" /> <label for="s7d3a-1">Estudiado</label></span></li><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-2/leccion-7-3.html" target="_blank" rel="noopener noreferrer">N2 · 7.3 Área del círculo y figuras compuestas con semicírculos</a></span><span class="marca"><input type="checkbox" id="s7d3a-2" data-k="s7d3a-2" /> <label for="s7d3a-2">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-soc"><h4>Estudios sociales</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/estudios-sociales/leccion-2-1.html" target="_blank" rel="noopener noreferrer">2.1 Gráficas, tablas y la calculadora TI-30XS</a></span><span class="marca"><input type="checkbox" id="s7d3b-1" data-k="s7d3b-1" /> <label for="s7d3b-1">Estudiado</label></span></li><li><span class="txt"><a href="https://www.learnged.com/es/estudios-sociales/leccion-2-3.html" target="_blank" rel="noopener noreferrer">2.3 Porcentajes, tasas, escalas de mapas y densidad de población</a></span><span class="marca"><input type="checkbox" id="s7d3b-2" data-k="s7d3b-2" /> <label for="s7d3b-2">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-7-dia-4">
+      <h3>Día 4</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-3/leccion-6-2.html" target="_blank" rel="noopener noreferrer">N3 · 6.2 Teorema de Pitágoras: demostración, aplicaciones y converso</a></span><span class="marca"><input type="checkbox" id="s7d4a-1" data-k="s7d4a-1" /> <label for="s7d4a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-soc"><h4>Estudios sociales</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/estudios-sociales/leccion-3-1.html" target="_blank" rel="noopener noreferrer">3.1 Del contrato social a la Declaración de Independencia</a></span><span class="marca"><input type="checkbox" id="s7d4b-1" data-k="s7d4b-1" /> <label for="s7d4b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-7-dia-5">
+      <h3>Día 5</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-3/leccion-7-1.html" target="_blank" rel="noopener noreferrer">N3 · 7.1 Volumen de prismas y cilindros</a></span><span class="marca"><input type="checkbox" id="s7d5a-1" data-k="s7d5a-1" /> <label for="s7d5a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-soc"><h4>Estudios sociales</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/estudios-sociales/leccion-3-2.html" target="_blank" rel="noopener noreferrer">3.2 La Constitución: estructura y principios</a></span><span class="marca"><input type="checkbox" id="s7d5b-1" data-k="s7d5b-1" /> <label for="s7d5b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <div class="notas"><label for="notas-7">Mis notas de la semana</label><textarea id="notas-7" data-n="notas-7" rows="4" placeholder="Escriba aquí dudas, palabras nuevas o lo que quiera repasar."></textarea></div>
+  </div>
+</details>
+<details class="semana soc" id="semana-8" data-sem="8">
+  <summary><span class="num" aria-hidden="true">8</span><span class="stit">Semana 8 · Volumen y plano cartesiano · Gobierno, historia y economía</span><span class="prog" aria-live="polite"></span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p class="intro">Volumen y plano cartesiano. Estudios sociales termina con historia, economía, geografía y su examen de práctica.</p>
+    
+    <article class="dia" id="semana-8-dia-1">
+      <h3>Día 1</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-4/leccion-2-1.html" target="_blank" rel="noopener noreferrer">N4 · 2.1 Volumen de esferas, conos y pirámides</a></span><span class="marca"><input type="checkbox" id="s8d1a-1" data-k="s8d1a-1" /> <label for="s8d1a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-soc"><h4>Estudios sociales</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/estudios-sociales/leccion-3-3.html" target="_blank" rel="noopener noreferrer">3.3 El federalismo en la práctica</a></span><span class="marca"><input type="checkbox" id="s8d1b-1" data-k="s8d1b-1" /> <label for="s8d1b-1">Estudiado</label></span></li><li><span class="txt"><a href="https://www.learnged.com/es/estudios-sociales/leccion-4-1.html" target="_blank" rel="noopener noreferrer">4.1 El poder legislativo: del proyecto a la ley</a></span><span class="marca"><input type="checkbox" id="s8d1b-2" data-k="s8d1b-2" /> <label for="s8d1b-2">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-8-dia-2">
+      <h3>Día 2</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-4/leccion-1-1.html" target="_blank" rel="noopener noreferrer">N4 · 1.1 El plano cartesiano: pares ordenados, distancia y punto medio</a></span><span class="marca"><input type="checkbox" id="s8d2a-1" data-k="s8d2a-1" /> <label for="s8d2a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-soc"><h4>Estudios sociales</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/estudios-sociales/leccion-5-1.html" target="_blank" rel="noopener noreferrer">5.1 La Carta de Derechos y la expansión de la ciudadanía</a></span><span class="marca"><input type="checkbox" id="s8d2b-1" data-k="s8d2b-1" /> <label for="s8d2b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-8-dia-3">
+      <h3>Día 3</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-4/leccion-1-2.html" target="_blank" rel="noopener noreferrer">N4 · 1.2 La pendiente: concepto, fórmula e interpretación</a></span><span class="marca"><input type="checkbox" id="s8d3a-1" data-k="s8d3a-1" /> <label for="s8d3a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-soc"><h4>Estudios sociales</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/estudios-sociales/leccion-6-1.html" target="_blank" rel="noopener noreferrer">6.1 Colonias, Revolución y construcción de la nación</a></span><span class="marca"><input type="checkbox" id="s8d3b-1" data-k="s8d3b-1" /> <label for="s8d3b-1">Estudiado</label></span></li><li><span class="txt"><a href="https://www.learnged.com/es/estudios-sociales/leccion-6-2.html" target="_blank" rel="noopener noreferrer">6.2 Expansión, esclavitud, Guerra Civil y Reconstrucción</a></span><span class="marca"><input type="checkbox" id="s8d3b-2" data-k="s8d3b-2" /> <label for="s8d3b-2">Estudiado</label></span></li><li><span class="txt"><a href="https://www.learnged.com/es/estudios-sociales/leccion-6-3.html" target="_blank" rel="noopener noreferrer">6.3 Del siglo XX a hoy: industrialización, guerras y derechos civiles</a></span><span class="marca"><input type="checkbox" id="s8d3b-3" data-k="s8d3b-3" /> <label for="s8d3b-3">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-8-dia-4">
+      <h3>Día 4</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-4/leccion-1-3.html" target="_blank" rel="noopener noreferrer">N4 · 1.3 Ecuaciones de la recta: pendiente-intercepto, punto-pendiente y forma estándar</a></span><span class="marca"><input type="checkbox" id="s8d4a-1" data-k="s8d4a-1" /> <label for="s8d4a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-soc"><h4>Estudios sociales</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/estudios-sociales/leccion-7-1.html" target="_blank" rel="noopener noreferrer">7.1 Oferta, demanda, mercados y el consumidor</a></span><span class="marca"><input type="checkbox" id="s8d4b-1" data-k="s8d4b-1" /> <label for="s8d4b-1">Estudiado</label></span></li><li><span class="txt"><a href="https://www.learnged.com/es/estudios-sociales/leccion-7-2.html" target="_blank" rel="noopener noreferrer">7.2 Población, migración y geografía humana</a></span><span class="marca"><input type="checkbox" id="s8d4b-2" data-k="s8d4b-2" /> <label for="s8d4b-2">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-8-dia-5">
+      <h3>Día 5</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt">Repaso y evaluación de las semanas 5 a 8</span><span class="marca"><input type="checkbox" id="s8d5a-1" data-k="s8d5a-1" /> <label for="s8d5a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-soc"><h4>Estudios sociales</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/estudios-sociales/examen.html" target="_blank" rel="noopener noreferrer">Examen de práctica de Estudios sociales</a></span><span class="marca"><input type="checkbox" id="s8d5b-1" data-k="s8d5b-1" /> <label for="s8d5b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <div class="notas"><label for="notas-8">Mis notas de la semana</label><textarea id="notas-8" data-n="notas-8" rows="4" placeholder="Escriba aquí dudas, palabras nuevas o lo que quiera repasar."></textarea></div>
+  </div>
+</details>
+<details class="semana math" id="semana-9" data-sem="9">
+  <summary><span class="num" aria-hidden="true">9</span><span class="stit">Semana 9 · Álgebra del GED</span><span class="prog" aria-live="polite"></span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p class="intro">Solo matemáticas: el álgebra que pide el GED. Practicará con la calculadora TI-30XS y la hoja de fórmulas.</p>
+    
+    <article class="dia" id="semana-9-dia-1">
+      <h3>Día 1</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-4/leccion-7-2.html" target="_blank" rel="noopener noreferrer">N4 · 7.2 Relaciones y funciones, notación f(x), dominio y rango</a></span><span class="marca"><input type="checkbox" id="s9d1a-1" data-k="s9d1a-1" /> <label for="s9d1a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-math"><h4>Matemáticas (taller)</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-4/leccion-7-3.html" target="_blank" rel="noopener noreferrer">N4 · 7.3 Tasa de cambio promedio e identificar tipos de funciones</a></span><span class="marca"><input type="checkbox" id="s9d1b-1" data-k="s9d1b-1" /> <label for="s9d1b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-9-dia-2">
+      <h3>Día 2</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-4/leccion-6-1.html" target="_blank" rel="noopener noreferrer">N4 · 6.1 Resolver sistemas de ecuaciones por sustitución</a></span><span class="marca"><input type="checkbox" id="s9d2a-1" data-k="s9d2a-1" /> <label for="s9d2a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-math"><h4>Matemáticas (taller)</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-4/leccion-6-2.html" target="_blank" rel="noopener noreferrer">N4 · 6.2 Resolver sistemas por eliminación y clasificar sistemas</a></span><span class="marca"><input type="checkbox" id="s9d2b-1" data-k="s9d2b-1" /> <label for="s9d2b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-9-dia-3">
+      <h3>Día 3</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-4/leccion-2-3.html" target="_blank" rel="noopener noreferrer">N4 · 2.3 Polinomios: clasificación, suma, resta y multiplicación básica</a></span><span class="marca"><input type="checkbox" id="s9d3a-1" data-k="s9d3a-1" /> <label for="s9d3a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-math"><h4>Matemáticas (taller)</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-4/leccion-3-1.html" target="_blank" rel="noopener noreferrer">N4 · 3.1 Multiplicación de binomios: FOIL e identidades notables</a></span><span class="marca"><input type="checkbox" id="s9d3b-1" data-k="s9d3b-1" /> <label for="s9d3b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-9-dia-4">
+      <h3>Día 4</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-4/leccion-3-2.html" target="_blank" rel="noopener noreferrer">N4 · 3.2 Factorización: factor común y diferencia de cuadrados</a></span><span class="marca"><input type="checkbox" id="s9d4a-1" data-k="s9d4a-1" /> <label for="s9d4a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-math"><h4>Matemáticas (taller)</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-4/leccion-3-3.html" target="_blank" rel="noopener noreferrer">N4 · 3.3 Factorización de trinomios (a = 1 y a ≠ 1)</a> <span class="aclara">(solo a = 1)</span></span><span class="marca"><input type="checkbox" id="s9d4b-1" data-k="s9d4b-1" /> <label for="s9d4b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-9-dia-5">
+      <h3>Día 5</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-4/leccion-4-1.html" target="_blank" rel="noopener noreferrer">N4 · 4.1 Resolver ecuaciones cuadráticas por factorización</a></span><span class="marca"><input type="checkbox" id="s9d5a-1" data-k="s9d5a-1" /> <label for="s9d5a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-math"><h4>Matemáticas (taller)</h4><ul><li><span class="txt">Taller: calculadora TI-30XS y hoja de fórmulas</span><span class="marca"><input type="checkbox" id="s9d5b-1" data-k="s9d5b-1" /> <label for="s9d5b-1">Estudiado</label></span></li><li><span class="txt">Evaluación de la semana</span><span class="marca"><input type="checkbox" id="s9d5b-2" data-k="s9d5b-2" /> <label for="s9d5b-2">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <div class="notas"><label for="notas-9">Mis notas de la semana</label><textarea id="notas-9" data-n="notas-9" rows="4" placeholder="Escriba aquí dudas, palabras nuevas o lo que quiera repasar."></textarea></div>
+  </div>
+</details>
+<details class="semana math" id="semana-10" data-sem="10">
+  <summary><span class="num" aria-hidden="true">10</span><span class="stit">Semana 10 · Integración y examen de práctica</span><span class="prog" aria-live="polite"></span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p class="intro">Últimos temas, el examen de práctica completo de Matemáticas y un repaso de lo que más le costó. Al final saldrá con su propio plan para seguir estudiando.</p>
+    
+    <article class="dia" id="semana-10-dia-1">
+      <h3>Día 1</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-3/leccion-8-1.html" target="_blank" rel="noopener noreferrer">N3 · 8.1 Principio fundamental del conteo, permutaciones y combinaciones</a></span><span class="marca"><input type="checkbox" id="s10d1a-1" data-k="s10d1a-1" /> <label for="s10d1a-1">Estudiado</label></span></li><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-3/leccion-8-2.html" target="_blank" rel="noopener noreferrer">N3 · 8.2 Probabilidad compuesta: con y sin reemplazo</a></span><span class="marca"><input type="checkbox" id="s10d1a-2" data-k="s10d1a-2" /> <label for="s10d1a-2">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-math"><h4>Matemáticas (taller)</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-3/leccion-7-2.html" target="_blank" rel="noopener noreferrer">N3 · 7.2 Diagramas de caja y bigotes</a></span><span class="marca"><input type="checkbox" id="s10d1b-1" data-k="s10d1b-1" /> <label for="s10d1b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-10-dia-2">
+      <h3>Día 2</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-4/leccion-8-1.html" target="_blank" rel="noopener noreferrer">N4 · 8.1 Funciones cuadráticas: la parábola, el vértice y los interceptos</a></span><span class="marca"><input type="checkbox" id="s10d2a-1" data-k="s10d2a-1" /> <label for="s10d2a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-math"><h4>Matemáticas (taller)</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-3/leccion-5-2.html" target="_blank" rel="noopener noreferrer">N3 · 5.2 Inecuaciones que requieren simplificación y problemas verbales</a></span><span class="marca"><input type="checkbox" id="s10d2b-1" data-k="s10d2b-1" /> <label for="s10d2b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-10-dia-3">
+      <h3>Día 3</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/examen.html" target="_blank" rel="noopener noreferrer">Examen de práctica de Matemáticas</a></span><span class="marca"><input type="checkbox" id="s10d3a-1" data-k="s10d3a-1" /> <label for="s10d3a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-math"><h4>Matemáticas (taller)</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/examen.html" target="_blank" rel="noopener noreferrer">Examen de práctica de Matemáticas (continuación)</a></span><span class="marca"><input type="checkbox" id="s10d3b-1" data-k="s10d3b-1" /> <label for="s10d3b-1">Estudiado</label></span></li><li><span class="txt">Análisis del informe</span><span class="marca"><input type="checkbox" id="s10d3b-2" data-k="s10d3b-2" /> <label for="s10d3b-2">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-10-dia-4">
+      <h3>Día 4</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt">Repaso dirigido por el informe</span><span class="marca"><input type="checkbox" id="s10d4a-1" data-k="s10d4a-1" /> <label for="s10d4a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-math"><h4>Matemáticas (taller)</h4><ul><li><span class="txt">Repaso dirigido (continuación)</span><span class="marca"><input type="checkbox" id="s10d4b-1" data-k="s10d4b-1" /> <label for="s10d4b-1">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="semana-10-dia-5">
+      <h3>Día 5</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Matemáticas</h4><ul><li><span class="txt"><a href="https://www.learnged.com/es/matematicas/nivel-4/leccion-8-3.html" target="_blank" rel="noopener noreferrer">N4 · 8.3 Proyecto final integrador y examen de prueba del GED</a></span><span class="marca"><input type="checkbox" id="s10d5a-1" data-k="s10d5a-1" /> <label for="s10d5a-1">Estudiado</label></span></li></ul></div>
+        <div class="bloque b-math"><h4>Matemáticas (taller)</h4><ul><li><span class="txt">Cierre: plan personal de estudio y próximos pasos</span><span class="marca"><input type="checkbox" id="s10d5b-1" data-k="s10d5b-1" /> <label for="s10d5b-1">Estudiado</label></span></li><li><span class="txt"><a href="https://www.learnged.com/es/rumbo-al-college/index.html" target="_blank" rel="noopener noreferrer">Rumbo al college</a></span><span class="marca"><input type="checkbox" id="s10d5b-2" data-k="s10d5b-2" /> <label for="s10d5b-2">Estudiado</label></span></li></ul></div>
+      </div>
+    </article>
+    <div class="notas"><label for="notas-10">Mis notas de la semana</label><textarea id="notas-10" data-n="notas-10" rows="4" placeholder="Escriba aquí dudas, palabras nuevas o lo que quiera repasar."></textarea></div>
+  </div>
+</details>
+</main>
+
+<footer>
+  <p>Materiales: <a href="https://www.learnged.com" target="_blank" rel="noopener noreferrer">LearnGED</a>, gratuitos y disponibles después del curso.</p>
+  <p>Elaborado por José M. Fernández, ABE/ASE Math Master Teacher · Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="license noopener noreferrer">CC BY-NC-SA 4.0</a>. GED® es una marca registrada del American Council on Education; este cuaderno no está afiliado ni respaldado por GED Testing Service.</p>
+</footer>
+
+<script>
+(function(){
+  var CLAVE = 'sta-cuaderno-es', DE = 'de';
+  var datos = {};
+  try { datos = JSON.parse(localStorage.getItem(CLAVE) || '{}') || {}; } catch(e) { datos = {}; }
+  function guardar(){ try { localStorage.setItem(CLAVE, JSON.stringify(datos)); } catch(e) {} }
+  var semanas = document.querySelectorAll('details.semana');
+
+  function progreso(sem){
+    var cajas = sem.querySelectorAll('input[type=checkbox]'), n = 0;
+    cajas.forEach(function(c){ if(c.checked) n++; c.closest('li').classList.toggle('hecho', c.checked); });
+    var p = sem.querySelector('.prog');
+    p.textContent = n + ' ' + DE + ' ' + cajas.length;
+    p.classList.toggle('lleno', n === cajas.length);
+  }
+  document.querySelectorAll('input[type=checkbox]').forEach(function(c){
+    c.checked = !!datos[c.dataset.k];
+    c.addEventListener('change', function(){
+      if(c.checked) datos[c.dataset.k] = 1; else delete datos[c.dataset.k];
+      guardar(); progreso(c.closest('details'));
+    });
+  });
+  document.querySelectorAll('textarea[data-n]').forEach(function(t){
+    t.value = datos[t.dataset.n] || '';
+    t.addEventListener('input', function(){
+      if(t.value.trim()) datos[t.dataset.n] = t.value; else delete datos[t.dataset.n];
+      guardar();
+    });
+  });
+  semanas.forEach(progreso);
+
+  document.getElementById('abrir').onclick = function(){ semanas.forEach(function(d){ d.open = true; }); };
+  document.getElementById('cerrar').onclick = function(){ semanas.forEach(function(d){ d.open = false; }); };
+  document.getElementById('imprimir').onclick = function(){ semanas.forEach(function(d){ d.open = true; }); window.print(); };
+  window.addEventListener('beforeprint', function(){ semanas.forEach(function(d){ d.open = true; }); });
+
+  var aviso = document.getElementById('aviso'), armado = false, t;
+  document.getElementById('borrar').onclick = function(){
+    if(!armado){ armado = true; aviso.classList.add('ver'); clearTimeout(t); t = setTimeout(function(){ armado = false; aviso.classList.remove('ver'); }, 6000); return; }
+    armado = false; aviso.classList.remove('ver'); datos = {}; guardar();
+    document.querySelectorAll('input[type=checkbox]').forEach(function(c){ c.checked = false; });
+    document.querySelectorAll('textarea[data-n]').forEach(function(x){ x.value = ''; });
+    semanas.forEach(progreso);
+  };
+
+  function abrirHash(){
+    var h = decodeURIComponent(location.hash.slice(1)); if(!h) return;
+    var el = document.getElementById(h); if(!el) return;
+    var d = el.tagName === 'DETAILS' ? el : el.closest('details');
+    if(d){ d.open = true; el.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', abrirHash);
+  if(location.hash) abrirHash(); else if(semanas[0]) semanas[0].open = true;
+})();
+</script>
+</body>
+</html>

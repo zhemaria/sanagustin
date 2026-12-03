@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<!--
+  Student workbook · Intensive GED preparation course · St. Augustine at Lewis University
+  José M. Fernández, ABE/ASE Math Master Teacher
+  CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Student workbook · Intensive GED preparation course</title>
+<meta name="author" content="José M. Fernández" />
+<meta name="license" content="CC BY-NC-SA 4.0" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<style>
+  :root{
+    --tinta:#1a1d24; --suave:#4a4f5a; --papel:#fff; --fondo:#f5f6f8; --linea:#d5d9e0;
+    --math:#1e3a8a; --math-c:#e8eefc; --lang:#7a1f2b; --lang-c:#fbeaec;
+    --sci:#166534; --sci-c:#e7f5ec; --soc:#5C3900; --soc-c:#fbf1e2; --ok:#166534; --radio:12px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:1.05rem;line-height:1.6;color:var(--tinta);background:var(--fondo)}
+  .saltar{position:absolute;left:-999px;top:0;background:var(--math);color:#fff;padding:8px 14px;z-index:10}
+  .saltar:focus{left:0}
+  header{background:var(--math);color:#fff;padding:26px 20px}
+  .env{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:22px}
+  .env img{flex:0 0 auto}
+  header p{margin:.15rem 0}
+  header h1{font-size:clamp(1.7rem,4vw,2.4rem);margin:.2rem 0;line-height:1.15}
+  .sobre{font-size:.92rem;letter-spacing:.04em;text-transform:uppercase}
+  header a{color:#fff;font-weight:700}
+  main{max-width:1000px;margin:0 auto;padding:22px 20px 36px}
+  section.caja{background:var(--papel);border:1px solid var(--linea);border-radius:var(--radio);padding:18px 24px;margin:0 0 18px}
+  section.caja h2{font-size:1.3rem;margin:0 0 .5rem;color:var(--math)}
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .tip{background:var(--math-c);border-radius:10px;padding:10px 14px;margin:.6rem 0 0}
+  a{color:#1d4ed8}
+  a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+  .barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+  .barra button{font:inherit;font-size:.95rem;border:1px solid var(--math);background:#fff;color:var(--math);border-radius:8px;padding:6px 14px;cursor:pointer}
+  .barra button:hover{background:var(--math-c)}
+  .barra .ir{margin-left:auto}
+  .barra .ir a{display:inline-block;min-width:1.9em;text-align:center}
+  .aviso{display:none;width:100%;background:#fff8e6;border:1px solid #e7c873;border-radius:8px;padding:8px 12px}
+  .aviso.ver{display:block}
+  details.semana{border:1px solid var(--linea);border-radius:var(--radio);margin:0 0 12px;background:#fff;scroll-margin-top:10px}
+  details.semana summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:var(--radio);font-weight:700}
+  details.semana summary::-webkit-details-marker{display:none}
+  details[open] summary{border-radius:var(--radio) var(--radio) 0 0}
+  .num{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff}
+  .stit{flex:1}
+  .prog{font-weight:600;font-size:.9rem;color:var(--suave);white-space:nowrap}
+  .prog.lleno{color:var(--ok)}
+  .chev{transition:transform .2s} details[open] .chev{transform:rotate(180deg)}
+  details.lang summary{background:var(--lang-c)} details.lang .num{background:var(--lang)}
+  details.sci summary{background:var(--sci-c)} details.sci .num{background:var(--sci)}
+  details.soc summary{background:var(--soc-c)} details.soc .num{background:var(--soc)}
+  details.math summary{background:var(--math-c)} details.math .num{background:var(--math)}
+  .cuerpo{padding:4px 18px 16px}
+  .intro{margin:.6rem 0 .8rem}
+  .dia{border-top:1px solid var(--linea);padding:10px 0;scroll-margin-top:10px}
+  .dia h3{margin:.2rem 0 .5rem;font-size:1.08rem}
+  .bloques{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .bloque{border-radius:10px;padding:8px 12px;border-left:5px solid}
+  .bloque h4{margin:0 0 .3rem;font-size:.95rem;text-transform:uppercase;letter-spacing:.03em}
+  .b-math{background:var(--math-c);border-color:var(--math)} .b-math h4{color:var(--math)}
+  .b-lang{background:var(--lang-c);border-color:var(--lang)} .b-lang h4{color:var(--lang)}
+  .b-sci{background:var(--sci-c);border-color:var(--sci)} .b-sci h4{color:var(--sci)}
+  .b-soc{background:var(--soc-c);border-color:var(--soc)} .b-soc h4{color:var(--soc)}
+  .bloque ul{list-style:none;margin:0;padding:0}
+  .bloque li{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:5px 0}
+  .bloque li + li{border-top:1px dashed rgba(0,0,0,.15)}
+  .marca{flex:0 0 auto;font-size:.88rem;color:var(--suave);white-space:nowrap;display:flex;align-items:center;gap:4px}
+  .marca input{width:20px;height:20px;accent-color:var(--ok);cursor:pointer;margin:0}
+  .marca label{cursor:pointer}
+  li.hecho .txt{opacity:.75}
+  li.hecho .marca{color:var(--ok);font-weight:700}
+  .aclara{color:var(--suave)}
+  .notas{margin-top:12px}
+  .notas label{display:block;font-weight:700;margin-bottom:4px}
+  .notas textarea{width:100%;font:inherit;font-size:1rem;border:1px solid var(--linea);border-radius:8px;padding:8px 10px;resize:vertical}
+  footer{max-width:1000px;margin:0 auto;padding:0 20px 36px;color:var(--suave);font-size:.9rem}
+  @media (max-width:720px){.dos,.bloques{grid-template-columns:1fr}.env{flex-direction:column;align-items:flex-start}.barra .ir{margin-left:0}}
+  @media print{
+    body{background:#fff}.saltar,.barra{display:none}
+    header{background:#fff;color:#000;border-bottom:3px solid #000} header a{color:#000}
+    details.semana,.dia{break-inside:avoid-page}
+    a{color:#000}
+  }
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Skip to content</a>
+<header>
+  <div class="env">
+    <img src="logo-sta.png" width="90" height="90" alt="St. Augustine at Lewis University" />
+    <div>
+      <p class="sobre">St. Augustine at Lewis University</p>
+      <h1>Student workbook</h1>
+      <p>Intensive GED preparation course · 10 weeks</p>
+      <p><a href="cuaderno-es.html" lang="es" hreflang="es">Versión en español</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+  <div class="dos">
+    <section class="caja" aria-labelledby="t-como">
+      <h2 id="t-como">How to use this workbook</h2>
+      <p>This workbook is your study log. Week by week and day by day, it shows what is taught in class, with a direct link to each LearnGED lesson.</p>
+<ul>
+<li><strong>Each day has two blocks:</strong> Math first, then the other subject for those weeks. In weeks 9 and 10, both blocks are Math.</li>
+<li><strong>Check "Done"</strong> when you finish a lesson. You will see how much of each week you have completed.</li>
+<li><strong>Write your notes</strong> at the end of each week: questions, new words, or anything you want to review.</li>
+<li>Your checkmarks and notes are saved <strong>only on this device and in this browser</strong>. If you switch phones or computers, they will not appear there.</li>
+</ul>
+    </section>
+    <section class="caja" aria-labelledby="t-falta">
+      <h2 id="t-falta">If you miss a class</h2>
+      <ol>
+<li>Find the week and day you missed in this workbook.</li>
+<li>Open that day's lessons and study them in order: Math first, then the other subject.</li>
+<li>Do the practice in each lesson. If you make a mistake, the lesson gives you a hint and then the solution.</li>
+<li>Write your questions in "My notes for the week" and ask them at the next class.</li>
+</ol>
+      <p class="tip">Every lesson is also available in Spanish. To see a lesson in the other language, use the LearnGED language button.</p>
+    </section>
+  </div>
+
+  <div class="barra">
+    <button type="button" id="abrir">Expand all</button>
+    <button type="button" id="cerrar">Collapse all</button>
+    <button type="button" id="imprimir">Print</button>
+    <button type="button" id="borrar">Clear my checkmarks</button>
+    <nav class="ir" aria-label="Go to week:"><strong>Go to week:</strong> <a href="#week-1">1</a> · <a href="#week-2">2</a> · <a href="#week-3">3</a> · <a href="#week-4">4</a> · <a href="#week-5">5</a> · <a href="#week-6">6</a> · <a href="#week-7">7</a> · <a href="#week-8">8</a> · <a href="#week-9">9</a> · <a href="#week-10">10</a></nav>
+    <p class="aviso" id="aviso" role="status">Are you sure you want to clear all your checkmarks and notes in this workbook? Click again to confirm.</p>
+  </div>
+
+<details class="semana lang" id="week-1" data-sem="1">
+  <summary><span class="num" aria-hidden="true">1</span><span class="stit">Week 1 · Number foundations · Understanding what you read</span><span class="prog" aria-live="polite"></span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p class="intro">We start with what all four tests use most: working with whole numbers and decimals, and finding the main idea of a text. On the first day you will take two placement tests. Do not worry about the score: they only show where you are starting.</p>
+    
+    <article class="dia" id="week-1-day-1">
+      <h3>Day 1</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/placement/math.html" target="_blank" rel="noopener noreferrer">Math placement test</a></span><span class="marca"><input type="checkbox" id="s1d1a-1" data-k="s1d1a-1" /> <label for="s1d1a-1">Done</label></span></li><li><span class="txt"><a href="https://www.learnged.com/math/level-1/lesson-1-1.html" target="_blank" rel="noopener noreferrer">L1 · 1.1 Place value and whole numbers</a></span><span class="marca"><input type="checkbox" id="s1d1a-2" data-k="s1d1a-2" /> <label for="s1d1a-2">Done</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>RLA</h4><ul><li><span class="txt"><a href="https://www.learnged.com/rla/index.html" target="_blank" rel="noopener noreferrer">RLA in LearnGED: how the course is organized</a></span><span class="marca"><input type="checkbox" id="s1d1b-1" data-k="s1d1b-1" /> <label for="s1d1b-1">Done</label></span></li><li><span class="txt"><a href="https://www.learnged.com/placement/reading-writing.html" target="_blank" rel="noopener noreferrer">Reading and writing placement test</a></span><span class="marca"><input type="checkbox" id="s1d1b-2" data-k="s1d1b-2" /> <label for="s1d1b-2">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-1-day-2">
+      <h3>Day 2</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-1/lesson-1-3.html" target="_blank" rel="noopener noreferrer">L1 · 1.3 Adding and subtracting in word problems</a></span><span class="marca"><input type="checkbox" id="s1d2a-1" data-k="s1d2a-1" /> <label for="s1d2a-1">Done</label></span></li><li><span class="txt"><a href="https://www.learnged.com/math/level-1/lesson-2-3.html" target="_blank" rel="noopener noreferrer">L1 · 2.3 Multiplication and division in word problems</a></span><span class="marca"><input type="checkbox" id="s1d2a-2" data-k="s1d2a-2" /> <label for="s1d2a-2">Done</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>RLA</h4><ul><li><span class="txt"><a href="https://www.learnged.com/rla/level-2/lesson-5-1.html" target="_blank" rel="noopener noreferrer">L2 · 5.1 The main idea of a paragraph</a></span><span class="marca"><input type="checkbox" id="s1d2b-1" data-k="s1d2b-1" /> <label for="s1d2b-1">Done</label></span></li><li><span class="txt"><a href="https://www.learnged.com/rla/level-2/lesson-5-2.html" target="_blank" rel="noopener noreferrer">L2 · 5.2 Supporting details</a></span><span class="marca"><input type="checkbox" id="s1d2b-2" data-k="s1d2b-2" /> <label for="s1d2b-2">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-1-day-3">
+      <h3>Day 3</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-1/lesson-3-1.html" target="_blank" rel="noopener noreferrer">L1 · 3.1 Decimals: read, write, compare, and round</a></span><span class="marca"><input type="checkbox" id="s1d3a-1" data-k="s1d3a-1" /> <label for="s1d3a-1">Done</label></span></li><li><span class="txt"><a href="https://www.learnged.com/math/level-1/lesson-3-2.html" target="_blank" rel="noopener noreferrer">L1 · 3.2 Operations with decimals</a></span><span class="marca"><input type="checkbox" id="s1d3a-2" data-k="s1d3a-2" /> <label for="s1d3a-2">Done</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>RLA</h4><ul><li><span class="txt"><a href="https://www.learnged.com/rla/level-3/lesson-4-1.html" target="_blank" rel="noopener noreferrer">L3 · 4.1 Making inferences</a></span><span class="marca"><input type="checkbox" id="s1d3b-1" data-k="s1d3b-1" /> <label for="s1d3b-1">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-1-day-4">
+      <h3>Day 4</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-1/lesson-3-3.html" target="_blank" rel="noopener noreferrer">L1 · 3.3 Decimals in context and equivalent forms</a></span><span class="marca"><input type="checkbox" id="s1d4a-1" data-k="s1d4a-1" /> <label for="s1d4a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>RLA</h4><ul><li><span class="txt"><a href="https://www.learnged.com/rla/level-3/lesson-4-2.html" target="_blank" rel="noopener noreferrer">L3 · 4.2 Citing text evidence</a></span><span class="marca"><input type="checkbox" id="s1d4b-1" data-k="s1d4b-1" /> <label for="s1d4b-1">Done</label></span></li><li><span class="txt"><a href="https://www.learnged.com/rla/level-3/lesson-4-3.html" target="_blank" rel="noopener noreferrer">L3 · 4.3 Drawing conclusions and making generalizations</a></span><span class="marca"><input type="checkbox" id="s1d4b-2" data-k="s1d4b-2" /> <label for="s1d4b-2">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-1-day-5">
+      <h3>Day 5</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-1/lesson-4-1.html" target="_blank" rel="noopener noreferrer">L1 · 4.1 Equivalent fractions: simplify and compare</a></span><span class="marca"><input type="checkbox" id="s1d5a-1" data-k="s1d5a-1" /> <label for="s1d5a-1">Done</label></span></li><li><span class="txt"><a href="https://www.learnged.com/math/level-1/lesson-4-1-gcf-lcm.html" target="_blank" rel="noopener noreferrer">L1 · 4.1 (complement) Factors, multiples, GCF, and LCM</a></span><span class="marca"><input type="checkbox" id="s1d5a-2" data-k="s1d5a-2" /> <label for="s1d5a-2">Done</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>RLA</h4><ul><li><span class="txt"><a href="https://www.learnged.com/rla/level-2/lesson-2-1.html" target="_blank" rel="noopener noreferrer">L2 · 2.1 Context clues: figure out new words</a></span><span class="marca"><input type="checkbox" id="s1d5b-1" data-k="s1d5b-1" /> <label for="s1d5b-1">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <div class="notas"><label for="notas-1">My notes for the week</label><textarea id="notas-1" data-n="notas-1" rows="4" placeholder="Write your questions, new words, or anything you want to review."></textarea></div>
+  </div>
+</details>
+<details class="semana lang" id="week-2" data-sem="2">
+  <summary><span class="num" aria-hidden="true">2</span><span class="stit">Week 2 · Fractions and integers · Structure and argument</span><span class="prog" aria-live="polite"></span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p class="intro">Fractions and signed numbers, the gateway to algebra. In reading, you will learn how a text is organized and what its author argues.</p>
+    
+    <article class="dia" id="week-2-day-1">
+      <h3>Day 1</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-1/lesson-4-2.html" target="_blank" rel="noopener noreferrer">L1 · 4.2 Adding and subtracting fractions</a></span><span class="marca"><input type="checkbox" id="s2d1a-1" data-k="s2d1a-1" /> <label for="s2d1a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>RLA</h4><ul><li><span class="txt"><a href="https://www.learnged.com/rla/level-3/lesson-5-1.html" target="_blank" rel="noopener noreferrer">L3 · 5.1 Patterns of organization</a></span><span class="marca"><input type="checkbox" id="s2d1b-1" data-k="s2d1b-1" /> <label for="s2d1b-1">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-2-day-2">
+      <h3>Day 2</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-1/lesson-4-3.html" target="_blank" rel="noopener noreferrer">L1 · 4.3 Multiplying and dividing fractions</a></span><span class="marca"><input type="checkbox" id="s2d2a-1" data-k="s2d2a-1" /> <label for="s2d2a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>RLA</h4><ul><li><span class="txt"><a href="https://www.learnged.com/rla/level-3/lesson-5-2.html" target="_blank" rel="noopener noreferrer">L3 · 5.2 Author&#x27;s purpose and point of view</a></span><span class="marca"><input type="checkbox" id="s2d2b-1" data-k="s2d2b-1" /> <label for="s2d2b-1">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-2-day-3">
+      <h3>Day 3</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-1/lesson-4-4.html" target="_blank" rel="noopener noreferrer">L1 · 4.4 Operations with mixed numbers</a></span><span class="marca"><input type="checkbox" id="s2d3a-1" data-k="s2d3a-1" /> <label for="s2d3a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>RLA</h4><ul><li><span class="txt"><a href="https://www.learnged.com/rla/level-3/lesson-7-1.html" target="_blank" rel="noopener noreferrer">L3 · 7.1 Claims, reasons, and evidence</a></span><span class="marca"><input type="checkbox" id="s2d3b-1" data-k="s2d3b-1" /> <label for="s2d3b-1">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-2-day-4">
+      <h3>Day 4</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-2/lesson-1-1.html" target="_blank" rel="noopener noreferrer">L2 · 1.1 The number line, absolute value, and opposites</a></span><span class="marca"><input type="checkbox" id="s2d4a-1" data-k="s2d4a-1" /> <label for="s2d4a-1">Done</label></span></li><li><span class="txt"><a href="https://www.learnged.com/math/level-2/lesson-1-2.html" target="_blank" rel="noopener noreferrer">L2 · 1.2 Adding and subtracting integers</a></span><span class="marca"><input type="checkbox" id="s2d4a-2" data-k="s2d4a-2" /> <label for="s2d4a-2">Done</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>RLA</h4><ul><li><span class="txt"><a href="https://www.learnged.com/rla/level-3/lesson-7-2.html" target="_blank" rel="noopener noreferrer">L3 · 7.2 Strong and weak evidence: facts and opinions</a></span><span class="marca"><input type="checkbox" id="s2d4b-1" data-k="s2d4b-1" /> <label for="s2d4b-1">Done</label></span></li><li><span class="txt"><a href="https://www.learnged.com/rla/level-3/lesson-7-3.html" target="_blank" rel="noopener noreferrer">L3 · 7.3 Faulty reasoning: common fallacies</a></span><span class="marca"><input type="checkbox" id="s2d4b-2" data-k="s2d4b-2" /> <label for="s2d4b-2">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-2-day-5">
+      <h3>Day 5</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-2/lesson-1-3.html" target="_blank" rel="noopener noreferrer">L2 · 1.3 Multiplying and dividing integers; applications</a></span><span class="marca"><input type="checkbox" id="s2d5a-1" data-k="s2d5a-1" /> <label for="s2d5a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>RLA</h4><ul><li><span class="txt"><a href="https://www.learnged.com/rla/level-4/lesson-6-1.html" target="_blank" rel="noopener noreferrer">L4 · 6.1 Paired passages: same topic, different views</a></span><span class="marca"><input type="checkbox" id="s2d5b-1" data-k="s2d5b-1" /> <label for="s2d5b-1">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <div class="notas"><label for="notas-2">My notes for the week</label><textarea id="notas-2" data-n="notas-2" rows="4" placeholder="Write your questions, new words, or anything you want to review."></textarea></div>
+  </div>
+</details>
+<details class="semana lang" id="week-3" data-sem="3">
+  <summary><span class="num" aria-hidden="true">3</span><span class="stit">Week 3 · Powers, proportions, and percents · Language conventions</span><span class="prog" aria-live="polite"></span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p class="intro">Powers, ratios, proportions, and percents: you will see them again in Science and Social Studies. In RLA, the writing errors the test will ask you to fix.</p>
+    
+    <article class="dia" id="week-3-day-1">
+      <h3>Day 1</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-2/lesson-2-2.html" target="_blank" rel="noopener noreferrer">L2 · 2.2 Positive integer exponents and powers of 10</a></span><span class="marca"><input type="checkbox" id="s3d1a-1" data-k="s3d1a-1" /> <label for="s3d1a-1">Done</label></span></li><li><span class="txt"><a href="https://www.learnged.com/math/level-2/lesson-2-3.html" target="_blank" rel="noopener noreferrer">L2 · 2.3 Square roots of perfect squares</a></span><span class="marca"><input type="checkbox" id="s3d1a-2" data-k="s3d1a-2" /> <label for="s3d1a-2">Done</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>RLA</h4><ul><li><span class="txt"><a href="https://www.learnged.com/rla/level-3/lesson-1-2.html" target="_blank" rel="noopener noreferrer">L3 · 1.2 Fragments and how to fix them</a></span><span class="marca"><input type="checkbox" id="s3d1b-1" data-k="s3d1b-1" /> <label for="s3d1b-1">Done</label></span></li><li><span class="txt"><a href="https://www.learnged.com/rla/level-3/lesson-1-3.html" target="_blank" rel="noopener noreferrer">L3 · 1.3 Run-ons and comma splices</a></span><span class="marca"><input type="checkbox" id="s3d1b-2" data-k="s3d1b-2" /> <label for="s3d1b-2">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-3-day-2">
+      <h3>Day 2</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-2/lesson-3-1.html" target="_blank" rel="noopener noreferrer">L2 · 3.1 Order of operations: review and nested parentheses</a></span><span class="marca"><input type="checkbox" id="s3d2a-1" data-k="s3d2a-1" /> <label for="s3d2a-1">Done</label></span></li><li><span class="txt"><a href="https://www.learnged.com/math/level-2/lesson-3-2.html" target="_blank" rel="noopener noreferrer">L2 · 3.2 PEMDAS with powers, roots, fractions, and signs</a></span><span class="marca"><input type="checkbox" id="s3d2a-2" data-k="s3d2a-2" /> <label for="s3d2a-2">Done</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>RLA</h4><ul><li><span class="txt"><a href="https://www.learnged.com/rla/level-3/lesson-1-1.html" target="_blank" rel="noopener noreferrer">L3 · 1.1 Clauses: independent and dependent</a></span><span class="marca"><input type="checkbox" id="s3d2b-1" data-k="s3d2b-1" /> <label for="s3d2b-1">Done</label></span></li><li><span class="txt"><a href="https://www.learnged.com/rla/level-2/lesson-3-1.html" target="_blank" rel="noopener noreferrer">L2 · 3.1 Subject–verb agreement</a></span><span class="marca"><input type="checkbox" id="s3d2b-2" data-k="s3d2b-2" /> <label for="s3d2b-2">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-3-day-3">
+      <h3>Day 3</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-2/lesson-4-1.html" target="_blank" rel="noopener noreferrer">L2 · 4.1 Ratios and unit rates</a></span><span class="marca"><input type="checkbox" id="s3d3a-1" data-k="s3d3a-1" /> <label for="s3d3a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>RLA</h4><ul><li><span class="txt"><a href="https://www.learnged.com/rla/level-4/lesson-1-2.html" target="_blank" rel="noopener noreferrer">L4 · 1.2 Parallel structure</a></span><span class="marca"><input type="checkbox" id="s3d3b-1" data-k="s3d3b-1" /> <label for="s3d3b-1">Done</label></span></li><li><span class="txt"><a href="https://www.learnged.com/rla/level-4/lesson-1-1.html" target="_blank" rel="noopener noreferrer">L4 · 1.1 Misplaced and dangling modifiers</a></span><span class="marca"><input type="checkbox" id="s3d3b-2" data-k="s3d3b-2" /> <label for="s3d3b-2">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-3-day-4">
+      <h3>Day 4</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-2/lesson-4-2.html" target="_blank" rel="noopener noreferrer">L2 · 4.2 Direct proportions: the rule of three</a></span><span class="marca"><input type="checkbox" id="s3d4a-1" data-k="s3d4a-1" /> <label for="s3d4a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>RLA</h4><ul><li><span class="txt"><a href="https://www.learnged.com/rla/level-3/lesson-2-1.html" target="_blank" rel="noopener noreferrer">L3 · 2.1 Commas in series, introductions, and compound sentences</a></span><span class="marca"><input type="checkbox" id="s3d4b-1" data-k="s3d4b-1" /> <label for="s3d4b-1">Done</label></span></li><li><span class="txt"><a href="https://www.learnged.com/rla/level-3/lesson-2-3.html" target="_blank" rel="noopener noreferrer">L3 · 2.3 Capital letters, apostrophes, and other punctuation traps</a></span><span class="marca"><input type="checkbox" id="s3d4b-2" data-k="s3d4b-2" /> <label for="s3d4b-2">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-3-day-5">
+      <h3>Day 5</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-2/lesson-5-1.html" target="_blank" rel="noopener noreferrer">L2 · 5.1 Percent: conversions and the three basic cases</a></span><span class="marca"><input type="checkbox" id="s3d5a-1" data-k="s3d5a-1" /> <label for="s3d5a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>RLA</h4><ul><li><span class="txt"><a href="https://www.learnged.com/rla/level-4/lesson-8-1.html" target="_blank" rel="noopener noreferrer">L4 · 8.1 GED item types and strategies</a></span><span class="marca"><input type="checkbox" id="s3d5b-1" data-k="s3d5b-1" /> <label for="s3d5b-1">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <div class="notas"><label for="notas-3">My notes for the week</label><textarea id="notas-3" data-n="notas-3" rows="4" placeholder="Write your questions, new words, or anything you want to review."></textarea></div>
+  </div>
+</details>
+<details class="semana lang" id="week-4" data-sem="4">
+  <summary><span class="num" aria-hidden="true">4</span><span class="stit">Week 4 · Applied percents and measurement · Extended response</span><span class="prog" aria-live="polite"></span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p class="intro">Everyday percents and measurement. In RLA, the extended response and your first practice test.</p>
+    
+    <article class="dia" id="week-4-day-1">
+      <h3>Day 1</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-2/lesson-5-2.html" target="_blank" rel="noopener noreferrer">L2 · 5.2 Percent change: increase and decrease</a></span><span class="marca"><input type="checkbox" id="s4d1a-1" data-k="s4d1a-1" /> <label for="s4d1a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>RLA</h4><ul><li><span class="txt"><a href="https://www.learnged.com/rla/level-4/lesson-7-1.html" target="_blank" rel="noopener noreferrer">L4 · 7.1 The extended response: the prompt and the two texts</a></span><span class="marca"><input type="checkbox" id="s4d1b-1" data-k="s4d1b-1" /> <label for="s4d1b-1">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-4-day-2">
+      <h3>Day 2</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-2/lesson-5-3.html" target="_blank" rel="noopener noreferrer">L2 · 5.3 Discount, tax, tip, and mixed applications</a></span><span class="marca"><input type="checkbox" id="s4d2a-1" data-k="s4d2a-1" /> <label for="s4d2a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>RLA</h4><ul><li><span class="txt"><a href="https://www.learnged.com/rla/level-4/lesson-7-2.html" target="_blank" rel="noopener noreferrer">L4 · 7.2 Planning and writing the response</a></span><span class="marca"><input type="checkbox" id="s4d2b-1" data-k="s4d2b-1" /> <label for="s4d2b-1">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-4-day-3">
+      <h3>Day 3</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-2/lesson-6-1.html" target="_blank" rel="noopener noreferrer">L2 · 6.1 Simple interest: I = P × r × t</a></span><span class="marca"><input type="checkbox" id="s4d3a-1" data-k="s4d3a-1" /> <label for="s4d3a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>RLA</h4><ul><li><span class="txt"><a href="https://www.learnged.com/rla/level-4/lesson-7-3.html" target="_blank" rel="noopener noreferrer">L4 · 7.3 Revising and scoring with the rubric</a></span><span class="marca"><input type="checkbox" id="s4d3b-1" data-k="s4d3b-1" /> <label for="s4d3b-1">Done</label></span></li><li><span class="txt"><a href="https://www.learnged.com/rla/evaluator.html" target="_blank" rel="noopener noreferrer">Extended response evaluator</a></span><span class="marca"><input type="checkbox" id="s4d3b-2" data-k="s4d3b-2" /> <label for="s4d3b-2">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-4-day-4">
+      <h3>Day 4</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-1/lesson-6-1.html" target="_blank" rel="noopener noreferrer">L1 · 6.1 U.S. customary units: length, weight, and capacity</a></span><span class="marca"><input type="checkbox" id="s4d4a-1" data-k="s4d4a-1" /> <label for="s4d4a-1">Done</label></span></li><li><span class="txt"><a href="https://www.learnged.com/math/level-2/lesson-6-3.html" target="_blank" rel="noopener noreferrer">L2 · 6.3 Converting between U.S. customary and metric units</a></span><span class="marca"><input type="checkbox" id="s4d4a-2" data-k="s4d4a-2" /> <label for="s4d4a-2">Done</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>RLA</h4><ul><li><span class="txt"><a href="https://www.learnged.com/rla/practice-exam.html" target="_blank" rel="noopener noreferrer">RLA practice test (part 1)</a></span><span class="marca"><input type="checkbox" id="s4d4b-1" data-k="s4d4b-1" /> <label for="s4d4b-1">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-4-day-5">
+      <h3>Day 5</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt">Review and check, weeks 1 to 4</span><span class="marca"><input type="checkbox" id="s4d5a-1" data-k="s4d5a-1" /> <label for="s4d5a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-lang"><h4>RLA</h4><ul><li><span class="txt"><a href="https://www.learnged.com/rla/practice-exam.html" target="_blank" rel="noopener noreferrer">RLA practice test (part 2)</a></span><span class="marca"><input type="checkbox" id="s4d5b-1" data-k="s4d5b-1" /> <label for="s4d5b-1">Done</label></span></li><li><span class="txt">Personal review plan</span><span class="marca"><input type="checkbox" id="s4d5b-2" data-k="s4d5b-2" /> <label for="s4d5b-2">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <div class="notas"><label for="notas-4">My notes for the week</label><textarea id="notas-4" data-n="notas-4" rows="4" placeholder="Write your questions, new words, or anything you want to review."></textarea></div>
+  </div>
+</details>
+<details class="semana sci" id="week-5" data-sem="5">
+  <summary><span class="num" aria-hidden="true">5</span><span class="stit">Week 5 · Data, statistics, and probability · Science practices</span><span class="prog" aria-live="polite"></span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p class="intro">Tables, graphs, averages, and probability: exactly what you will need in this week's Science class.</p>
+    
+    <article class="dia" id="week-5-day-1">
+      <h3>Day 1</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-1/lesson-8-1.html" target="_blank" rel="noopener noreferrer">L1 · 8.1 Reading and understanding data tables</a></span><span class="marca"><input type="checkbox" id="s5d1a-1" data-k="s5d1a-1" /> <label for="s5d1a-1">Done</label></span></li><li><span class="txt"><a href="https://www.learnged.com/math/level-1/lesson-8-2.html" target="_blank" rel="noopener noreferrer">L1 · 8.2 Bar graphs and line graphs</a></span><span class="marca"><input type="checkbox" id="s5d1a-2" data-k="s5d1a-2" /> <label for="s5d1a-2">Done</label></span></li></ul></div>
+        <div class="bloque b-sci"><h4>Science</h4><ul><li><span class="txt"><a href="https://www.learnged.com/science/lesson-1-1.html" target="_blank" rel="noopener noreferrer">1.1 From a phenomenon to a hypothesis: the anatomy of an investigation</a></span><span class="marca"><input type="checkbox" id="s5d1b-1" data-k="s5d1b-1" /> <label for="s5d1b-1">Done</label></span></li><li><span class="txt"><a href="https://www.learnged.com/science/lesson-1-2.html" target="_blank" rel="noopener noreferrer">1.2 Variables, control groups, and sources of error</a></span><span class="marca"><input type="checkbox" id="s5d1b-2" data-k="s5d1b-2" /> <label for="s5d1b-2">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-5-day-2">
+      <h3>Day 2</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-2/lesson-8-1.html" target="_blank" rel="noopener noreferrer">L2 · 8.1 Mean, median, mode, range, and weighted mean</a></span><span class="marca"><input type="checkbox" id="s5d2a-1" data-k="s5d2a-1" /> <label for="s5d2a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-sci"><h4>Science</h4><ul><li><span class="txt"><a href="https://www.learnged.com/science/lesson-2-2.html" target="_blank" rel="noopener noreferrer">2.2 From the table to the graph, and from the graph to the text</a></span><span class="marca"><input type="checkbox" id="s5d2b-1" data-k="s5d2b-1" /> <label for="s5d2b-1">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-5-day-3">
+      <h3>Day 3</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-2/lesson-8-2.html" target="_blank" rel="noopener noreferrer">L2 · 8.2 Circle graphs: read, interpret, and make</a></span><span class="marca"><input type="checkbox" id="s5d3a-1" data-k="s5d3a-1" /> <label for="s5d3a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-sci"><h4>Science</h4><ul><li><span class="txt"><a href="https://www.learnged.com/science/lesson-2-3.html" target="_blank" rel="noopener noreferrer">2.3 Statistics and probability with experimental data</a></span><span class="marca"><input type="checkbox" id="s5d3b-1" data-k="s5d3b-1" /> <label for="s5d3b-1">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-5-day-4">
+      <h3>Day 4</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-2/lesson-8-3.html" target="_blank" rel="noopener noreferrer">L2 · 8.3 Simple probability</a></span><span class="marca"><input type="checkbox" id="s5d4a-1" data-k="s5d4a-1" /> <label for="s5d4a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-sci"><h4>Science</h4><ul><li><span class="txt"><a href="https://www.learnged.com/science/lesson-3-3.html" target="_blank" rel="noopener noreferrer">3.3 Human body systems, homeostasis, and health</a></span><span class="marca"><input type="checkbox" id="s5d4b-1" data-k="s5d4b-1" /> <label for="s5d4b-1">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-5-day-5">
+      <h3>Day 5</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-3/lesson-2-1.html" target="_blank" rel="noopener noreferrer">L3 · 2.1 Scientific notation and orders of magnitude</a></span><span class="marca"><input type="checkbox" id="s5d5a-1" data-k="s5d5a-1" /> <label for="s5d5a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-sci"><h4>Science</h4><ul><li><span class="txt"><a href="https://www.learnged.com/science/lesson-4-2.html" target="_blank" rel="noopener noreferrer">4.2 Meiosis, Punnett squares, and genetic probability</a></span><span class="marca"><input type="checkbox" id="s5d5b-1" data-k="s5d5b-1" /> <label for="s5d5b-1">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <div class="notas"><label for="notas-5">My notes for the week</label><textarea id="notas-5" data-n="notas-5" rows="4" placeholder="Write your questions, new words, or anything you want to review."></textarea></div>
+  </div>
+</details>
+<details class="semana sci" id="week-6" data-sem="6">
+  <summary><span class="num" aria-hidden="true">6</span><span class="stit">Week 6 · Equations and formulas · Science content</span><span class="prog" aria-live="polite"></span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p class="intro">Equations and formulas, which let you calculate density, speed, or energy in Science. The week ends with the Science practice test.</p>
+    
+    <article class="dia" id="week-6-day-1">
+      <h3>Day 1</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-3/lesson-4-1.html" target="_blank" rel="noopener noreferrer">L3 · 4.1 Variables, algebraic expressions, and translating</a></span><span class="marca"><input type="checkbox" id="s6d1a-1" data-k="s6d1a-1" /> <label for="s6d1a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-sci"><h4>Science</h4><ul><li><span class="txt"><a href="https://www.learnged.com/science/lesson-4-3.html" target="_blank" rel="noopener noreferrer">4.3 Natural selection, evidence for evolution, and ecosystems</a></span><span class="marca"><input type="checkbox" id="s6d1b-1" data-k="s6d1b-1" /> <label for="s6d1b-1">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-6-day-2">
+      <h3>Day 2</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-3/lesson-4-2.html" target="_blank" rel="noopener noreferrer">L3 · 4.2 Solving linear equations: properties of equality and variables on both sides</a></span><span class="marca"><input type="checkbox" id="s6d2a-1" data-k="s6d2a-1" /> <label for="s6d2a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-sci"><h4>Science</h4><ul><li><span class="txt"><a href="https://www.learnged.com/science/lesson-5-2.html" target="_blank" rel="noopener noreferrer">5.2 States of matter, density, and solutions</a></span><span class="marca"><input type="checkbox" id="s6d2b-1" data-k="s6d2b-1" /> <label for="s6d2b-1">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-6-day-3">
+      <h3>Day 3</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-3/lesson-4-3.html" target="_blank" rel="noopener noreferrer">L3 · 4.3 Equations with fractions, decimals, and special cases</a></span><span class="marca"><input type="checkbox" id="s6d3a-1" data-k="s6d3a-1" /> <label for="s6d3a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-sci"><h4>Science</h4><ul><li><span class="txt"><a href="https://www.learnged.com/science/lesson-6-2.html" target="_blank" rel="noopener noreferrer">6.2 Work, energy, and conservation</a></span><span class="marca"><input type="checkbox" id="s6d3b-1" data-k="s6d3b-1" /> <label for="s6d3b-1">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-6-day-4">
+      <h3>Day 4</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-3/lesson-5-1.html" target="_blank" rel="noopener noreferrer">L3 · 5.1 Solving linear inequalities and graphing them on the number line</a></span><span class="marca"><input type="checkbox" id="s6d4a-1" data-k="s6d4a-1" /> <label for="s6d4a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-sci"><h4>Science</h4><ul><li><span class="txt"><a href="https://www.learnged.com/science/lesson-7-2.html" target="_blank" rel="noopener noreferrer">7.2 The atmosphere, weather, and climate</a></span><span class="marca"><input type="checkbox" id="s6d4b-1" data-k="s6d4b-1" /> <label for="s6d4b-1">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-6-day-5">
+      <h3>Day 5</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-3/lesson-5-3.html" target="_blank" rel="noopener noreferrer">L3 · 5.3 Solving literal formulas, and a general strategy</a></span><span class="marca"><input type="checkbox" id="s6d5a-1" data-k="s6d5a-1" /> <label for="s6d5a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-sci"><h4>Science</h4><ul><li><span class="txt"><a href="https://www.learnged.com/science/practice-exam.html" target="_blank" rel="noopener noreferrer">Science practice test</a></span><span class="marca"><input type="checkbox" id="s6d5b-1" data-k="s6d5b-1" /> <label for="s6d5b-1">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <div class="notas"><label for="notas-6">My notes for the week</label><textarea id="notas-6" data-n="notas-6" rows="4" placeholder="Write your questions, new words, or anything you want to review."></textarea></div>
+  </div>
+</details>
+<details class="semana soc" id="week-7" data-sem="7">
+  <summary><span class="num" aria-hidden="true">7</span><span class="stit">Week 7 · Plane geometry · Sources and government</span><span class="prog" aria-live="polite"></span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p class="intro">Geometry: perimeter, area, circles, the Pythagorean theorem, and volume. In Social Studies, you will read real documents and study the Declaration of Independence and the Constitution.</p>
+    
+    <article class="dia" id="week-7-day-1">
+      <h3>Day 1</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-1/lesson-7-2.html" target="_blank" rel="noopener noreferrer">L1 · 7.2 Perimeter of polygons</a></span><span class="marca"><input type="checkbox" id="s7d1a-1" data-k="s7d1a-1" /> <label for="s7d1a-1">Done</label></span></li><li><span class="txt"><a href="https://www.learnged.com/math/level-1/lesson-7-3.html" target="_blank" rel="noopener noreferrer">L1 · 7.3 Area of rectangles and triangles</a></span><span class="marca"><input type="checkbox" id="s7d1a-2" data-k="s7d1a-2" /> <label for="s7d1a-2">Done</label></span></li></ul></div>
+        <div class="bloque b-soc"><h4>Social Studies</h4><ul><li><span class="txt"><a href="https://www.learnged.com/social-studies/lesson-1-2.html" target="_blank" rel="noopener noreferrer">1.2 Primary and secondary sources: origin, purpose, and context</a></span><span class="marca"><input type="checkbox" id="s7d1b-1" data-k="s7d1b-1" /> <label for="s7d1b-1">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-7-day-2">
+      <h3>Day 2</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-2/lesson-7-1.html" target="_blank" rel="noopener noreferrer">L2 · 7.1 Area of composite figures</a></span><span class="marca"><input type="checkbox" id="s7d2a-1" data-k="s7d2a-1" /> <label for="s7d2a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-soc"><h4>Social Studies</h4><ul><li><span class="txt"><a href="https://www.learnged.com/social-studies/lesson-1-3.html" target="_blank" rel="noopener noreferrer">1.3 Bias, point of view, and persuasive language</a></span><span class="marca"><input type="checkbox" id="s7d2b-1" data-k="s7d2b-1" /> <label for="s7d2b-1">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-7-day-3">
+      <h3>Day 3</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-2/lesson-7-2.html" target="_blank" rel="noopener noreferrer">L2 · 7.2 Circumference of a circle</a></span><span class="marca"><input type="checkbox" id="s7d3a-1" data-k="s7d3a-1" /> <label for="s7d3a-1">Done</label></span></li><li><span class="txt"><a href="https://www.learnged.com/math/level-2/lesson-7-3.html" target="_blank" rel="noopener noreferrer">L2 · 7.3 Area of a circle and figures with semicircles</a></span><span class="marca"><input type="checkbox" id="s7d3a-2" data-k="s7d3a-2" /> <label for="s7d3a-2">Done</label></span></li></ul></div>
+        <div class="bloque b-soc"><h4>Social Studies</h4><ul><li><span class="txt"><a href="https://www.learnged.com/social-studies/lesson-2-1.html" target="_blank" rel="noopener noreferrer">2.1 Graphs, tables, and the TI-30XS calculator</a></span><span class="marca"><input type="checkbox" id="s7d3b-1" data-k="s7d3b-1" /> <label for="s7d3b-1">Done</label></span></li><li><span class="txt"><a href="https://www.learnged.com/social-studies/lesson-2-3.html" target="_blank" rel="noopener noreferrer">2.3 Percents, rates, map scales, and population density</a></span><span class="marca"><input type="checkbox" id="s7d3b-2" data-k="s7d3b-2" /> <label for="s7d3b-2">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-7-day-4">
+      <h3>Day 4</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-3/lesson-6-2.html" target="_blank" rel="noopener noreferrer">L3 · 6.2 The Pythagorean theorem: proof, applications, and converse</a></span><span class="marca"><input type="checkbox" id="s7d4a-1" data-k="s7d4a-1" /> <label for="s7d4a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-soc"><h4>Social Studies</h4><ul><li><span class="txt"><a href="https://www.learnged.com/social-studies/lesson-3-1.html" target="_blank" rel="noopener noreferrer">3.1 From the social contract to the Declaration of Independence</a></span><span class="marca"><input type="checkbox" id="s7d4b-1" data-k="s7d4b-1" /> <label for="s7d4b-1">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-7-day-5">
+      <h3>Day 5</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-3/lesson-7-1.html" target="_blank" rel="noopener noreferrer">L3 · 7.1 Volume of prisms and cylinders</a></span><span class="marca"><input type="checkbox" id="s7d5a-1" data-k="s7d5a-1" /> <label for="s7d5a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-soc"><h4>Social Studies</h4><ul><li><span class="txt"><a href="https://www.learnged.com/social-studies/lesson-3-2.html" target="_blank" rel="noopener noreferrer">3.2 The Constitution: structure and principles</a></span><span class="marca"><input type="checkbox" id="s7d5b-1" data-k="s7d5b-1" /> <label for="s7d5b-1">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <div class="notas"><label for="notas-7">My notes for the week</label><textarea id="notas-7" data-n="notas-7" rows="4" placeholder="Write your questions, new words, or anything you want to review."></textarea></div>
+  </div>
+</details>
+<details class="semana soc" id="week-8" data-sem="8">
+  <summary><span class="num" aria-hidden="true">8</span><span class="stit">Week 8 · Volume and the coordinate plane · Government, history, and economics</span><span class="prog" aria-live="polite"></span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p class="intro">Volume and the coordinate plane. Social Studies ends with history, economics, geography, and its practice test.</p>
+    
+    <article class="dia" id="week-8-day-1">
+      <h3>Day 1</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-4/lesson-2-1.html" target="_blank" rel="noopener noreferrer">L4 · 2.1 Volume of spheres, cones, and pyramids</a></span><span class="marca"><input type="checkbox" id="s8d1a-1" data-k="s8d1a-1" /> <label for="s8d1a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-soc"><h4>Social Studies</h4><ul><li><span class="txt"><a href="https://www.learnged.com/social-studies/lesson-3-3.html" target="_blank" rel="noopener noreferrer">3.3 Federalism in practice</a></span><span class="marca"><input type="checkbox" id="s8d1b-1" data-k="s8d1b-1" /> <label for="s8d1b-1">Done</label></span></li><li><span class="txt"><a href="https://www.learnged.com/social-studies/lesson-4-1.html" target="_blank" rel="noopener noreferrer">4.1 The legislative branch: how a bill becomes a law</a></span><span class="marca"><input type="checkbox" id="s8d1b-2" data-k="s8d1b-2" /> <label for="s8d1b-2">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-8-day-2">
+      <h3>Day 2</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-4/lesson-1-1.html" target="_blank" rel="noopener noreferrer">L4 · 1.1 The coordinate plane: ordered pairs, distance, and midpoint</a></span><span class="marca"><input type="checkbox" id="s8d2a-1" data-k="s8d2a-1" /> <label for="s8d2a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-soc"><h4>Social Studies</h4><ul><li><span class="txt"><a href="https://www.learnged.com/social-studies/lesson-5-1.html" target="_blank" rel="noopener noreferrer">5.1 The Bill of Rights and the expansion of citizenship</a></span><span class="marca"><input type="checkbox" id="s8d2b-1" data-k="s8d2b-1" /> <label for="s8d2b-1">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-8-day-3">
+      <h3>Day 3</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-4/lesson-1-2.html" target="_blank" rel="noopener noreferrer">L4 · 1.2 Slope: idea, formula, and meaning</a></span><span class="marca"><input type="checkbox" id="s8d3a-1" data-k="s8d3a-1" /> <label for="s8d3a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-soc"><h4>Social Studies</h4><ul><li><span class="txt"><a href="https://www.learnged.com/social-studies/lesson-6-1.html" target="_blank" rel="noopener noreferrer">6.1 Colonies, the Revolution, and building a nation</a></span><span class="marca"><input type="checkbox" id="s8d3b-1" data-k="s8d3b-1" /> <label for="s8d3b-1">Done</label></span></li><li><span class="txt"><a href="https://www.learnged.com/social-studies/lesson-6-2.html" target="_blank" rel="noopener noreferrer">6.2 Expansion, slavery, the Civil War, and Reconstruction</a></span><span class="marca"><input type="checkbox" id="s8d3b-2" data-k="s8d3b-2" /> <label for="s8d3b-2">Done</label></span></li><li><span class="txt"><a href="https://www.learnged.com/social-studies/lesson-6-3.html" target="_blank" rel="noopener noreferrer">6.3 From the 20th century to today: industrialization, wars, and civil rights</a></span><span class="marca"><input type="checkbox" id="s8d3b-3" data-k="s8d3b-3" /> <label for="s8d3b-3">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-8-day-4">
+      <h3>Day 4</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-4/lesson-1-3.html" target="_blank" rel="noopener noreferrer">L4 · 1.3 Equations of a line: slope-intercept, point-slope, and standard form</a></span><span class="marca"><input type="checkbox" id="s8d4a-1" data-k="s8d4a-1" /> <label for="s8d4a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-soc"><h4>Social Studies</h4><ul><li><span class="txt"><a href="https://www.learnged.com/social-studies/lesson-7-1.html" target="_blank" rel="noopener noreferrer">7.1 Supply, demand, markets, and the consumer</a></span><span class="marca"><input type="checkbox" id="s8d4b-1" data-k="s8d4b-1" /> <label for="s8d4b-1">Done</label></span></li><li><span class="txt"><a href="https://www.learnged.com/social-studies/lesson-7-2.html" target="_blank" rel="noopener noreferrer">7.2 Population, migration, and human geography</a></span><span class="marca"><input type="checkbox" id="s8d4b-2" data-k="s8d4b-2" /> <label for="s8d4b-2">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-8-day-5">
+      <h3>Day 5</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt">Review and check, weeks 5 to 8</span><span class="marca"><input type="checkbox" id="s8d5a-1" data-k="s8d5a-1" /> <label for="s8d5a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-soc"><h4>Social Studies</h4><ul><li><span class="txt"><a href="https://www.learnged.com/social-studies/practice-exam.html" target="_blank" rel="noopener noreferrer">Social Studies practice test</a></span><span class="marca"><input type="checkbox" id="s8d5b-1" data-k="s8d5b-1" /> <label for="s8d5b-1">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <div class="notas"><label for="notas-8">My notes for the week</label><textarea id="notas-8" data-n="notas-8" rows="4" placeholder="Write your questions, new words, or anything you want to review."></textarea></div>
+  </div>
+</details>
+<details class="semana math" id="week-9" data-sem="9">
+  <summary><span class="num" aria-hidden="true">9</span><span class="stit">Week 9 · GED algebra</span><span class="prog" aria-live="polite"></span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p class="intro">Math only: the algebra the GED requires. You will practice with the TI-30XS calculator and the formula sheet.</p>
+    
+    <article class="dia" id="week-9-day-1">
+      <h3>Day 1</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-4/lesson-7-2.html" target="_blank" rel="noopener noreferrer">L4 · 7.2 Relations and functions, f(x) notation, and domain and range</a></span><span class="marca"><input type="checkbox" id="s9d1a-1" data-k="s9d1a-1" /> <label for="s9d1a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-math"><h4>Math (workshop)</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-4/lesson-7-3.html" target="_blank" rel="noopener noreferrer">L4 · 7.3 Average rate of change and kinds of functions</a></span><span class="marca"><input type="checkbox" id="s9d1b-1" data-k="s9d1b-1" /> <label for="s9d1b-1">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-9-day-2">
+      <h3>Day 2</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-4/lesson-6-1.html" target="_blank" rel="noopener noreferrer">L4 · 6.1 Solving systems of equations by substitution</a></span><span class="marca"><input type="checkbox" id="s9d2a-1" data-k="s9d2a-1" /> <label for="s9d2a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-math"><h4>Math (workshop)</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-4/lesson-6-2.html" target="_blank" rel="noopener noreferrer">L4 · 6.2 Solving systems by elimination and classifying systems</a></span><span class="marca"><input type="checkbox" id="s9d2b-1" data-k="s9d2b-1" /> <label for="s9d2b-1">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-9-day-3">
+      <h3>Day 3</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-4/lesson-2-3.html" target="_blank" rel="noopener noreferrer">L4 · 2.3 Polynomials: types, adding, subtracting, and multiplying</a></span><span class="marca"><input type="checkbox" id="s9d3a-1" data-k="s9d3a-1" /> <label for="s9d3a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-math"><h4>Math (workshop)</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-4/lesson-3-1.html" target="_blank" rel="noopener noreferrer">L4 · 3.1 Multiplying binomials: FOIL and special products</a></span><span class="marca"><input type="checkbox" id="s9d3b-1" data-k="s9d3b-1" /> <label for="s9d3b-1">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-9-day-4">
+      <h3>Day 4</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-4/lesson-3-2.html" target="_blank" rel="noopener noreferrer">L4 · 3.2 Factoring: common factor and difference of squares</a></span><span class="marca"><input type="checkbox" id="s9d4a-1" data-k="s9d4a-1" /> <label for="s9d4a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-math"><h4>Math (workshop)</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-4/lesson-3-3.html" target="_blank" rel="noopener noreferrer">L4 · 3.3 Factoring trinomials (a = 1 and a ≠ 1)</a> <span class="aclara">(a = 1 only)</span></span><span class="marca"><input type="checkbox" id="s9d4b-1" data-k="s9d4b-1" /> <label for="s9d4b-1">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-9-day-5">
+      <h3>Day 5</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-4/lesson-4-1.html" target="_blank" rel="noopener noreferrer">L4 · 4.1 Solving quadratic equations by factoring</a></span><span class="marca"><input type="checkbox" id="s9d5a-1" data-k="s9d5a-1" /> <label for="s9d5a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-math"><h4>Math (workshop)</h4><ul><li><span class="txt">Workshop: TI-30XS calculator and formula sheet</span><span class="marca"><input type="checkbox" id="s9d5b-1" data-k="s9d5b-1" /> <label for="s9d5b-1">Done</label></span></li><li><span class="txt">Weekly check</span><span class="marca"><input type="checkbox" id="s9d5b-2" data-k="s9d5b-2" /> <label for="s9d5b-2">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <div class="notas"><label for="notas-9">My notes for the week</label><textarea id="notas-9" data-n="notas-9" rows="4" placeholder="Write your questions, new words, or anything you want to review."></textarea></div>
+  </div>
+</details>
+<details class="semana math" id="week-10" data-sem="10">
+  <summary><span class="num" aria-hidden="true">10</span><span class="stit">Week 10 · Integration and practice test</span><span class="prog" aria-live="polite"></span><span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="cuerpo">
+    <p class="intro">Final topics, the full Math practice test, and a review of what was hardest for you. You will leave with your own plan to keep studying.</p>
+    
+    <article class="dia" id="week-10-day-1">
+      <h3>Day 1</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-3/lesson-8-1.html" target="_blank" rel="noopener noreferrer">L3 · 8.1 The counting principle, permutations, and combinations</a></span><span class="marca"><input type="checkbox" id="s10d1a-1" data-k="s10d1a-1" /> <label for="s10d1a-1">Done</label></span></li><li><span class="txt"><a href="https://www.learnged.com/math/level-3/lesson-8-2.html" target="_blank" rel="noopener noreferrer">L3 · 8.2 Compound probability: with and without replacement</a></span><span class="marca"><input type="checkbox" id="s10d1a-2" data-k="s10d1a-2" /> <label for="s10d1a-2">Done</label></span></li></ul></div>
+        <div class="bloque b-math"><h4>Math (workshop)</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-3/lesson-7-2.html" target="_blank" rel="noopener noreferrer">L3 · 7.2 Box plots</a></span><span class="marca"><input type="checkbox" id="s10d1b-1" data-k="s10d1b-1" /> <label for="s10d1b-1">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-10-day-2">
+      <h3>Day 2</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-4/lesson-8-1.html" target="_blank" rel="noopener noreferrer">L4 · 8.1 Quadratic functions: the parabola, the vertex, and the intercepts</a></span><span class="marca"><input type="checkbox" id="s10d2a-1" data-k="s10d2a-1" /> <label for="s10d2a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-math"><h4>Math (workshop)</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-3/lesson-5-2.html" target="_blank" rel="noopener noreferrer">L3 · 5.2 Inequalities that need simplifying, and word problems</a></span><span class="marca"><input type="checkbox" id="s10d2b-1" data-k="s10d2b-1" /> <label for="s10d2b-1">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-10-day-3">
+      <h3>Day 3</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/practice-exam.html" target="_blank" rel="noopener noreferrer">Math practice test</a></span><span class="marca"><input type="checkbox" id="s10d3a-1" data-k="s10d3a-1" /> <label for="s10d3a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-math"><h4>Math (workshop)</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/practice-exam.html" target="_blank" rel="noopener noreferrer">Math practice test (continued)</a></span><span class="marca"><input type="checkbox" id="s10d3b-1" data-k="s10d3b-1" /> <label for="s10d3b-1">Done</label></span></li><li><span class="txt">Report analysis</span><span class="marca"><input type="checkbox" id="s10d3b-2" data-k="s10d3b-2" /> <label for="s10d3b-2">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-10-day-4">
+      <h3>Day 4</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt">Targeted review based on the report</span><span class="marca"><input type="checkbox" id="s10d4a-1" data-k="s10d4a-1" /> <label for="s10d4a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-math"><h4>Math (workshop)</h4><ul><li><span class="txt">Targeted review (continued)</span><span class="marca"><input type="checkbox" id="s10d4b-1" data-k="s10d4b-1" /> <label for="s10d4b-1">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <article class="dia" id="week-10-day-5">
+      <h3>Day 5</h3>
+      <div class="bloques">
+        <div class="bloque b-math"><h4>Math</h4><ul><li><span class="txt"><a href="https://www.learnged.com/math/level-4/lesson-8-3.html" target="_blank" rel="noopener noreferrer">L4 · 8.3 Final project and practice GED math test</a></span><span class="marca"><input type="checkbox" id="s10d5a-1" data-k="s10d5a-1" /> <label for="s10d5a-1">Done</label></span></li></ul></div>
+        <div class="bloque b-math"><h4>Math (workshop)</h4><ul><li><span class="txt">Closing: personal study plan and next steps</span><span class="marca"><input type="checkbox" id="s10d5b-1" data-k="s10d5b-1" /> <label for="s10d5b-1">Done</label></span></li><li><span class="txt"><a href="https://www.learnged.com/college/index.html" target="_blank" rel="noopener noreferrer">Road to college</a></span><span class="marca"><input type="checkbox" id="s10d5b-2" data-k="s10d5b-2" /> <label for="s10d5b-2">Done</label></span></li></ul></div>
+      </div>
+    </article>
+    <div class="notas"><label for="notas-10">My notes for the week</label><textarea id="notas-10" data-n="notas-10" rows="4" placeholder="Write your questions, new words, or anything you want to review."></textarea></div>
+  </div>
+</details>
+</main>
+
+<footer>
+  <p>Materials: <a href="https://www.learnged.com" target="_blank" rel="noopener noreferrer">LearnGED</a>, free and available after the course ends.</p>
+  <p>Prepared by José M. Fernández, ABE/ASE Math Master Teacher · License <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener noreferrer">CC BY-NC-SA 4.0</a>. GED® is a registered trademark of the American Council on Education; this workbook is not affiliated with or endorsed by GED Testing Service.</p>
+</footer>
+
+<script>
+(function(){
+  var CLAVE = 'sta-cuaderno-en', DE = 'of';
+  var datos = {};
+  try { datos = JSON.parse(localStorage.getItem(CLAVE) || '{}') || {}; } catch(e) { datos = {}; }
+  function guardar(){ try { localStorage.setItem(CLAVE, JSON.stringify(datos)); } catch(e) {} }
+  var semanas = document.querySelectorAll('details.semana');
+
+  function progreso(sem){
+    var cajas = sem.querySelectorAll('input[type=checkbox]'), n = 0;
+    cajas.forEach(function(c){ if(c.checked) n++; c.closest('li').classList.toggle('hecho', c.checked); });
+    var p = sem.querySelector('.prog');
+    p.textContent = n + ' ' + DE + ' ' + cajas.length;
+    p.classList.toggle('lleno', n === cajas.length);
+  }
+  document.querySelectorAll('input[type=checkbox]').forEach(function(c){
+    c.checked = !!datos[c.dataset.k];
+    c.addEventListener('change', function(){
+      if(c.checked) datos[c.dataset.k] = 1; else delete datos[c.dataset.k];
+      guardar(); progreso(c.closest('details'));
+    });
+  });
+  document.querySelectorAll('textarea[data-n]').forEach(function(t){
+    t.value = datos[t.dataset.n] || '';
+    t.addEventListener('input', function(){
+      if(t.value.trim()) datos[t.dataset.n] = t.value; else delete datos[t.dataset.n];
+      guardar();
+    });
+  });
+  semanas.forEach(progreso);
+
+  document.getElementById('abrir').onclick = function(){ semanas.forEach(function(d){ d.open = true; }); };
+  document.getElementById('cerrar').onclick = function(){ semanas.forEach(function(d){ d.open = false; }); };
+  document.getElementById('imprimir').onclick = function(){ semanas.forEach(function(d){ d.open = true; }); window.print(); };
+  window.addEventListener('beforeprint', function(){ semanas.forEach(function(d){ d.open = true; }); });
+
+  var aviso = document.getElementById('aviso'), armado = false, t;
+  document.getElementById('borrar').onclick = function(){
+    if(!armado){ armado = true; aviso.classList.add('ver'); clearTimeout(t); t = setTimeout(function(){ armado = false; aviso.classList.remove('ver'); }, 6000); return; }
+    armado = false; aviso.classList.remove('ver'); datos = {}; guardar();
+    document.querySelectorAll('input[type=checkbox]').forEach(function(c){ c.checked = false; });
+    document.querySelectorAll('textarea[data-n]').forEach(function(x){ x.value = ''; });
+    semanas.forEach(progreso);
+  };
+
+  function abrirHash(){
+    var h = decodeURIComponent(location.hash.slice(1)); if(!h) return;
+    var el = document.getElementById(h); if(!el) return;
+    var d = el.tagName === 'DETAILS' ? el : el.closest('details');
+    if(d){ d.open = true; el.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', abrirHash);
+  if(location.hash) abrirHash(); else if(semanas[0]) semanas[0].open = true;
+})();
+</script>
+</body>
+</html>
